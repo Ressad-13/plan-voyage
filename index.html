@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1A24">
+<title>Plan Voyage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Icônes SVG (jeu unique, trait fin) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-explore" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-plan" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></symbol>
+  <symbol id="i-trip" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-budget" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+</svg>
+
+<div class="app" id="app">
+
+  <header class="topbar glass" id="topbar">
+    <div class="brand serif">Plan Voyage</div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="langBtn" aria-label="Langue"><svg><use href="#i-globe"/></svg><span id="langLabel">FR</span></button>
+      <button class="icon-btn" id="themeBtn" aria-label="Thème"><svg><use href="#i-moon"/></svg></button>
+    </div>
+  </header>
+
+  <main class="screens">
+
+    <!-- EXPLORER -->
+    <section class="screen active" id="s-explore" data-screen="explore">
+      <div class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-shade"></div>
+        <h1 class="serif hero-title" data-i18n="hero_title">Où partez-vous&nbsp;?</h1>
+      </div>
+      <div class="pad pull-up">
+        <button class="search glass" id="searchBtn">
+          <svg><use href="#i-search"/></svg>
+          <span class="muted" data-i18n="search_ph">Destination, dates, voyageurs</span>
+        </button>
+        <div class="chips reveal" id="interestChips" role="group"></div>
+        <h2 class="serif section-title reveal" data-i18n="inspiration">Inspiration</h2>
+        <div class="cards" id="cards"></div>
+      </div>
+    </section>
+
+    <!-- PLANIFIER -->
+    <section class="screen" id="s-plan" data-screen="plan">
+      <div class="pad top-pad">
+        <h1 class="serif page-title" data-i18n="nav_plan">Planifier</h1>
+        <p class="muted" id="stepLabel">Étape 1 sur 3</p>
+        <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+        <form id="planForm" class="stack" autocomplete="off">
+          <div class="step active" data-step="1">
+            <label class="field glass"><span class="muted" data-i18n="f_nat">Nationalité</span>
+              <input name="nat" value="Algérienne"></label>
+            <label class="field glass"><span class="muted" data-i18n="f_from">Départ</span>
+              <input name="from" value="Djerba"></label>
+            <label class="field glass"><span class="muted" data-i18n="f_trav">Voyageurs</span>
+              <input name="trav" type="number" min="1" value="2"></label>
+          </div>
+          <div class="step" data-step="2">
+            <label class="field glass"><span class="muted" data-i18n="f_dates">Début</span>
+              <input name="d1" type="date"></label>
+            <label class="field glass"><span class="muted">Fin</span>
+              <input name="d2" type="date"></label>
+            <label class="field glass"><span class="muted" data-i18n="f_budget">Budget (DA)</span>
+              <input name="budget" id="budgetInput" type="number" min="0" step="1000" value="200000"></label>
+          </div>
+          <div class="step" data-step="3">
+            <p class="muted" data-i18n="f_interests">Centres d’intérêt</p>
+            <div class="chips" id="planChips"></div>
+          </div>
+          <div class="row">
+            <button type="button" class="btn ghost" id="prevBtn" hidden data-i18n="back">Retour</button>
+            <button type="submit" class="btn gold" id="nextBtn" data-i18n="next">Continuer</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- MON VOYAGE -->
+    <section class="screen" id="s-trip" data-screen="trip">
+      <div class="trip-hero"><div class="hero-bg alt"></div><div class="hero-shade"></div>
+        <div class="trip-hero-text"><div class="muted small" id="tripMeta">5 jours · 2 voyageurs</div>
+        <h1 class="serif page-title" id="tripTitle">Votre séjour</h1></div>
+      </div>
+      <div class="pad" id="tripBody"></div>
+    </section>
+
+    <!-- BUDGET -->
+    <section class="screen" id="s-budget" data-screen="budget">
+      <div class="pad top-pad">
+        <h1 class="serif page-title" data-i18n="nav_budget">Budget</h1>
+        <div class="donut-wrap">
+          <svg viewBox="0 0 176 176" class="donut" aria-hidden="true">
+            <circle cx="88" cy="88" r="76" class="donut-bg"/>
+            <circle cx="88" cy="88" r="76" class="donut-fg" id="donutFg"/>
+          </svg>
+          <div class="donut-center"><div class="muted small" data-i18n="total">Budget total</div>
+            <div class="serif big" id="budgetTotal">200 000 DA</div></div>
+        </div>
+        <div id="bars"></div>
+        <p class="muted small" data-i18n="indicative">Répartition indicative · données d’exemple</p>
+      </div>
+    </section>
+
+    <!-- PROFIL -->
+    <section class="screen" id="s-profile" data-screen="profile">
+      <div class="pad top-pad">
+        <h1 class="serif page-title" data-i18n="nav_profile">Profil</h1>
+        <div class="glass list-item"><span class="muted" data-i18n="f_nat">Nationalité</span><b id="pNat">Algérienne</b></div>
+        <div class="glass list-item"><span class="muted" data-i18n="f_from">Départ</span><b id="pFrom">Djerba</b></div>
+        <div class="glass list-item"><span class="muted" data-i18n="f_trav">Voyageurs</span><b id="pTrav">2</b></div>
+        <p class="muted small">Les infos de visa, vols, hôtels et météo doivent venir de services réels (voir README).</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav glass" id="nav" aria-label="Navigation">
+    <span class="nav-indicator" id="navInd"></span>
+    <button data-go="explore" class="active"><svg><use href="#i-explore"/></svg><span data-i18n="nav_explore">Explorer</span></button>
+    <button data-go="plan"><svg><use href="#i-plan"/></svg><span data-i18n="nav_plan">Planifier</span></button>
+    <button data-go="trip"><svg><use href="#i-trip"/></svg><span data-i18n="nav_trip">Mon voyage</span></button>
+    <button data-go="budget"><svg><use href="#i-budget"/></svg><span data-i18n="nav_budget">Budget</span></button>
+    <button data-go="profile"><svg><use href="#i-user"/></svg><span data-i18n="nav_profile">Profil</span></button>
+  </nav>
+
+  <!-- Bottom sheet -->
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="grab" id="grab"></div>
+    <div class="sheet-photo" id="sheetPhoto"></div>
+    <div class="sheet-body">
+      <h2 class="serif" id="sheetTitle"></h2>
+      <p class="muted" id="sheetText"></p>
+      <ul class="facts" id="sheetFacts"></ul>
+      <button class="btn gold block" id="sheetCta" data-i18n="plan_here">Planifier ici</button>
+    </div>
+  </div>
+
+  <div class="toast glass" id="toast" role="status"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
