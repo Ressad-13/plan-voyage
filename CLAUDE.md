@@ -1,6 +1,6 @@
 # Plan Voyage — guide pour Claude Code
 
-Application mobile-first (iPhone en priorité), HTML/CSS/JS pur, sans build. Lancer : `python3 -m http.server 8080`.
+Application mobile-first (iPhone en priorité), HTML/CSS/JS pur, sans build. Lancer : `python3 server/app.py` (front + backend) ou `python3 -m http.server 8080` (front seul, mode local). Tests backend : `python3 -m unittest server/test_app.py`.
 
 ## Règles du projet
 - Aucune fausse donnée présentée comme officielle : toute valeur d'exemple porte l'étiquette « donnée d'exemple ».
@@ -9,9 +9,12 @@ Application mobile-first (iPhone en priorité), HTML/CSS/JS pur, sans build. Lan
 - Langues : `js/i18n.js` (FR, EN, ES, DE, IT, AR avec RTL). Toute nouvelle chaîne = une clé dans les 6 langues.
 - Design : fond nuit #0E1A24, accent or #D8B26E, Cormorant Garamond + Inter, cibles tactiles >= 44 px, respect de prefers-reduced-motion.
 - Données d'exemple : `js/data.js`.
+- Backend : `server/app.py` (Python standard, SQLite, aucune dépendance). Les clés d'API restent côté serveur (variables d'environnement), jamais dans le front ni dans git.
+- Le front doit toujours fonctionner sans backend (mode local, repli Google Flights).
+- Vols : n'afficher que des résultats d'API, étiquetés « En direct » ou « Test Amadeus, non réel » ; jamais de prix inventé.
+- Photos : chaque photo a son crédit dans `PHOTO_CREDITS` (`js/data.js`) et `assets/photos/CREDITS.md`.
 
 ## À faire ensuite
-- Vols avec prix/horaires (API Amadeus ou équivalent) dans `js/services/flights.js`
+- Accès Amadeus Enterprise (portail Self-Service fermé le 17/07/2026) ou autre fournisseur de vols : remplacer la classe `Amadeus` de `server/app.py`
 - Visa fiable dans `js/services/visa.js` ; vrai taux de change dans `js/services/fx.js`
-- Vraies photos libres de droits (remplacer les SVG de `assets/photos/`, créditer les photographes)
-- Comptes utilisateurs et synchronisation des voyages (backend) ; aujourd'hui, sauvegarde locale sur l'appareil
+- Backend en production : HTTPS, vérification d'e-mail, réinitialisation du mot de passe, sauvegardes de la base
