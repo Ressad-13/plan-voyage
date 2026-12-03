@@ -201,3 +201,12 @@ button{cursor:pointer;border:0;background:none}
 .fx-note a{color:var(--gold);text-decoration:none}
 .fx-equiv{display:flex;justify-content:center;align-items:center;gap:8px;margin:-14px 0 22px;color:var(--muted);min-height:20px}
 .fx-note+.fx-note{margin-top:4px}
+
+/* Itinéraire : lieux */
+.day{align-items:flex-start}
+.day-body{min-width:0;flex:1}
+.place{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:6px 0;color:inherit;text-decoration:none;border-top:1px solid var(--line)}
+.place:first-of-type{border-top:0}
+.place .pn{color:var(--gold);font-weight:500}
+.center{text-align:center}
+#budgetPpd{margin:-12px 0 22px}

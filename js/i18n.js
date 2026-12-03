@@ -9,13 +9,11 @@ window.I18N = {
     step: "Étape {n} sur 3", created: "Plan créé", days: "jours", sample: "Donnée d’exemple", live: "En direct",
     unknown: "À vérifier", weather: "Météo", fx: "Change", visa: "Visa", best_period: "Meilleure période",
     hotels: "Hôtels sur Booking.com", villas: "Appartements et villas sur Airbnb", open_map: "Voir sur la carte",
-    visa_note: "Vérifiez auprès de l’ambassade ou du site officiel", itin_note: "Itinéraire d’exemple.",
+    visa_note: "Vérifiez auprès de l’ambassade ou du site officiel",
     profile_note: "Visa, vols, hôtels et météo doivent venir de services réels (voir README).",
     int_beach: "Plages", int_culture: "Culture", int_food: "Gastronomie", int_nature: "Nature", int_city: "Ville", int_adventure: "Aventure",
     b_transport: "Transport", b_stay: "Hébergement", b_activities: "Activités", b_meals: "Repas",
-    day: "JOUR", d1t: "Arrivée et installation", d1s: "Transfert, hébergement, premier dîner",
-    d2t: "Découverte du centre historique", d2s: "Balade guidée, point de vue",
-    d3t: "Excursion nature ou mer", d3s: "Journée complète selon vos intérêts",
+    day: "JOUR",
     c_clear: "Dégagé", c_cloud: "Nuageux", c_rain: "Pluie", from_to: "1 {to} ≈ {rate} DA" },
   en: { hero_title: "Where to next?", search_ph: "Destination, dates, travellers", inspiration: "Inspiration",
     nav_explore: "Explore", nav_plan: "Plan", nav_trip: "My trip", nav_budget: "Budget", nav_profile: "Profile",
@@ -25,13 +23,11 @@ window.I18N = {
     step: "Step {n} of 3", created: "Plan created", days: "days", sample: "Sample data", live: "Live",
     unknown: "To be checked", weather: "Weather", fx: "Exchange", visa: "Visa", best_period: "Best time to go",
     hotels: "Hotels on Booking.com", villas: "Apartments and villas on Airbnb", open_map: "View on map",
-    visa_note: "Check with the embassy or the official site", itin_note: "Sample itinerary.",
+    visa_note: "Check with the embassy or the official site",
     profile_note: "Visa, flights, hotels and weather must come from real services (see README).",
     int_beach: "Beaches", int_culture: "Culture", int_food: "Food", int_nature: "Nature", int_city: "City", int_adventure: "Adventure",
     b_transport: "Transport", b_stay: "Stay", b_activities: "Activities", b_meals: "Meals",
-    day: "DAY", d1t: "Arrival and check-in", d1s: "Transfer, stay, first dinner",
-    d2t: "Historic centre discovery", d2s: "Guided walk, viewpoint",
-    d3t: "Nature or sea excursion", d3s: "Full day based on your interests",
+    day: "DAY",
     c_clear: "Clear", c_cloud: "Cloudy", c_rain: "Rain", from_to: "1 {to} ≈ {rate} DZD" },
   es: { hero_title: "¿A dónde vas?", search_ph: "Destino, fechas, viajeros", inspiration: "Inspiración",
     nav_explore: "Explorar", nav_plan: "Planificar", nav_trip: "Mi viaje", nav_budget: "Presupuesto", nav_profile: "Perfil",
@@ -41,13 +37,11 @@ window.I18N = {
     step: "Paso {n} de 3", created: "Plan creado", days: "días", sample: "Dato de ejemplo", live: "En directo",
     unknown: "Por verificar", weather: "Clima", fx: "Cambio", visa: "Visado", best_period: "Mejor época",
     hotels: "Hoteles en Booking.com", villas: "Apartamentos y villas en Airbnb", open_map: "Ver en el mapa",
-    visa_note: "Consulta la embajada o el sitio oficial", itin_note: "Itinerario de ejemplo.",
+    visa_note: "Consulta la embajada o el sitio oficial",
     profile_note: "Visado, vuelos, hoteles y clima deben venir de servicios reales (ver README).",
     int_beach: "Playas", int_culture: "Cultura", int_food: "Gastronomía", int_nature: "Naturaleza", int_city: "Ciudad", int_adventure: "Aventura",
     b_transport: "Transporte", b_stay: "Alojamiento", b_activities: "Actividades", b_meals: "Comidas",
-    day: "DÍA", d1t: "Llegada e instalación", d1s: "Traslado, alojamiento, primera cena",
-    d2t: "Descubrimiento del centro histórico", d2s: "Paseo guiado, mirador",
-    d3t: "Excursión de naturaleza o mar", d3s: "Día completo según tus intereses",
+    day: "DÍA",
     c_clear: "Despejado", c_cloud: "Nublado", c_rain: "Lluvia", from_to: "1 {to} ≈ {rate} DZD" },
   de: { hero_title: "Wohin soll es gehen?", search_ph: "Ziel, Daten, Reisende", inspiration: "Inspiration",
     nav_explore: "Entdecken", nav_plan: "Planen", nav_trip: "Meine Reise", nav_budget: "Budget", nav_profile: "Profil",
@@ -57,13 +51,11 @@ window.I18N = {
     step: "Schritt {n} von 3", created: "Plan erstellt", days: "Tage", sample: "Beispieldaten", live: "Live",
     unknown: "Zu prüfen", weather: "Wetter", fx: "Wechselkurs", visa: "Visum", best_period: "Beste Reisezeit",
     hotels: "Hotels auf Booking.com", villas: "Apartments und Villen auf Airbnb", open_map: "Auf der Karte ansehen",
-    visa_note: "Bitte bei der Botschaft oder auf der offiziellen Seite prüfen", itin_note: "Beispiel-Reiseplan.",
+    visa_note: "Bitte bei der Botschaft oder auf der offiziellen Seite prüfen",
     profile_note: "Visum, Flüge, Hotels und Wetter müssen aus echten Diensten kommen (siehe README).",
     int_beach: "Strände", int_culture: "Kultur", int_food: "Kulinarik", int_nature: "Natur", int_city: "Stadt", int_adventure: "Abenteuer",
     b_transport: "Transport", b_stay: "Unterkunft", b_activities: "Aktivitäten", b_meals: "Essen",
-    day: "TAG", d1t: "Ankunft und Einchecken", d1s: "Transfer, Unterkunft, erstes Abendessen",
-    d2t: "Die Altstadt entdecken", d2s: "Geführter Spaziergang, Aussichtspunkt",
-    d3t: "Ausflug in die Natur oder aufs Meer", d3s: "Ganzer Tag nach deinen Interessen",
+    day: "TAG",
     c_clear: "Klar", c_cloud: "Bewölkt", c_rain: "Regen", from_to: "1 {to} ≈ {rate} DZD" },
   it: { hero_title: "Dove vai?", search_ph: "Destinazione, date, viaggiatori", inspiration: "Ispirazione",
     nav_explore: "Esplora", nav_plan: "Pianifica", nav_trip: "Il mio viaggio", nav_budget: "Budget", nav_profile: "Profilo",
@@ -73,13 +65,11 @@ window.I18N = {
     step: "Passo {n} di 3", created: "Piano creato", days: "giorni", sample: "Dato di esempio", live: "Dal vivo",
     unknown: "Da verificare", weather: "Meteo", fx: "Cambio", visa: "Visto", best_period: "Periodo migliore",
     hotels: "Hotel su Booking.com", villas: "Appartamenti e ville su Airbnb", open_map: "Vedi sulla mappa",
-    visa_note: "Verifica con l’ambasciata o il sito ufficiale", itin_note: "Itinerario di esempio.",
+    visa_note: "Verifica con l’ambasciata o il sito ufficiale",
     profile_note: "Visto, voli, hotel e meteo devono arrivare da servizi reali (vedi README).",
     int_beach: "Spiagge", int_culture: "Cultura", int_food: "Gastronomia", int_nature: "Natura", int_city: "Città", int_adventure: "Avventura",
     b_transport: "Trasporti", b_stay: "Alloggio", b_activities: "Attività", b_meals: "Pasti",
-    day: "GIORNO", d1t: "Arrivo e sistemazione", d1s: "Trasferimento, alloggio, prima cena",
-    d2t: "Scoperta del centro storico", d2s: "Passeggiata guidata, belvedere",
-    d3t: "Escursione nella natura o in mare", d3s: "Giornata intera secondo i tuoi interessi",
+    day: "GIORNO",
     c_clear: "Sereno", c_cloud: "Nuvoloso", c_rain: "Pioggia", from_to: "1 {to} ≈ {rate} DZD" },
   ar: { hero_title: "إلى أين تسافر؟", search_ph: "الوجهة، التواريخ، المسافرون", inspiration: "إلهام",
     nav_explore: "استكشاف", nav_plan: "تخطيط", nav_trip: "رحلتي", nav_budget: "الميزانية", nav_profile: "الملف",
@@ -89,13 +79,11 @@ window.I18N = {
     step: "الخطوة {n} من 3", created: "تم إنشاء الخطة", days: "أيام", sample: "بيانات تجريبية", live: "مباشر",
     unknown: "يجب التحقق", weather: "الطقس", fx: "الصرف", visa: "التأشيرة", best_period: "أفضل فترة",
     hotels: "فنادق على Booking.com", villas: "شقق وفيلات على Airbnb", open_map: "عرض على الخريطة",
-    visa_note: "تحقق لدى السفارة أو الموقع الرسمي", itin_note: "برنامج تجريبي.",
+    visa_note: "تحقق لدى السفارة أو الموقع الرسمي",
     profile_note: "يجب أن تأتي التأشيرة والرحلات والفنادق والطقس من خدمات حقيقية (انظر README).",
     int_beach: "شواطئ", int_culture: "ثقافة", int_food: "مأكولات", int_nature: "طبيعة", int_city: "مدينة", int_adventure: "مغامرة",
     b_transport: "النقل", b_stay: "الإقامة", b_activities: "الأنشطة", b_meals: "الوجبات",
-    day: "اليوم", d1t: "الوصول والاستقرار", d1s: "النقل، الإقامة، أول عشاء",
-    d2t: "اكتشاف المركز التاريخي", d2s: "جولة مرشدة ونقطة مشاهدة",
-    d3t: "رحلة في الطبيعة أو البحر", d3s: "يوم كامل حسب اهتماماتك",
+    day: "اليوم",
     c_clear: "صافٍ", c_cloud: "غائم", c_rain: "مطر", from_to: "1 {to} ≈ {rate} دج" }
 };
 
@@ -208,3 +196,11 @@ Object.assign(I18N.es, {"visa_free_days": "Sin visado · {n} días", "visa_visa_
 Object.assign(I18N.de, {"visa_free_days": "Visumfrei · {n} Tage", "visa_visa_free": "Visumfrei", "visa_on_arrival": "Visum bei Ankunft", "visa_eta": "Elektronische Reisegenehmigung", "visa_e_visa": "E-Visum erforderlich", "visa_required": "Visum erforderlich", "visa_no_admission": "Einreise nicht erlaubt", "visa_same": "Dein Land", "visa_unknown": "Zu prüfen", "indicative_tag": "Richtwert", "visa_source": "Visum: {p}, Stand {d} (keine amtliche Quelle).", "visa_official": "Immer auf der offiziellen Website prüfen: {l}."});
 Object.assign(I18N.it, {"visa_free_days": "Senza visto · {n} giorni", "visa_visa_free": "Senza visto", "visa_on_arrival": "Visto all’arrivo", "visa_eta": "Autorizzazione elettronica", "visa_e_visa": "e-Visa necessario", "visa_required": "Visto obbligatorio", "visa_no_admission": "Ingresso non consentito", "visa_same": "Il tuo paese", "visa_unknown": "Da verificare", "indicative_tag": "Indicativo", "visa_source": "Visto: {p}, dati al {d} (fonte non ufficiale).", "visa_official": "Verifica sempre sul sito ufficiale: {l}."});
 Object.assign(I18N.ar, {"visa_free_days": "بدون تأشيرة · {n} يومًا", "visa_visa_free": "بدون تأشيرة", "visa_on_arrival": "تأشيرة عند الوصول", "visa_eta": "تصريح سفر إلكتروني", "visa_e_visa": "تأشيرة إلكترونية مطلوبة", "visa_required": "التأشيرة مطلوبة", "visa_no_admission": "الدخول غير مسموح", "visa_same": "بلدك", "visa_unknown": "يجب التحقق", "indicative_tag": "إرشادي", "visa_source": "التأشيرة: {p}، بيانات بتاريخ {d} (مصدر غير رسمي).", "visa_official": "تحقق دائمًا من الموقع الرسمي: {l}."});
+
+// Clés ajoutées : itinéraire généré, budget par personne et par jour.
+Object.assign(I18N.fr, {"it_arrive": "Arrivée et installation", "it_leave": "Dernière visite et départ", "it_free": "Journée libre", "it_free_s": "Repos, shopping ou une excursion de votre choix.", "it_capped": "Itinéraire proposé pour les {n} premiers jours.", "it_note": "Suggestion d’itinéraire : lieux réels, horaires et tarifs à vérifier avant de partir.", "budget_ppd": "≈ {v} par personne et par jour ({d} jours · {p} voyageurs)"});
+Object.assign(I18N.en, {"it_arrive": "Arrival and check-in", "it_leave": "Last visit and departure", "it_free": "Free day", "it_free_s": "Rest, shopping or an outing of your choice.", "it_capped": "Itinerary suggested for the first {n} days.", "it_note": "Suggested itinerary: real places; check opening hours and prices before you go.", "budget_ppd": "≈ {v} per person per day ({d} days · {p} travellers)"});
+Object.assign(I18N.es, {"it_arrive": "Llegada e instalación", "it_leave": "Última visita y salida", "it_free": "Día libre", "it_free_s": "Descanso, compras o una excursión a tu elección.", "it_capped": "Itinerario propuesto para los primeros {n} días.", "it_note": "Itinerario sugerido: lugares reales; consulta horarios y precios antes de ir.", "budget_ppd": "≈ {v} por persona y día ({d} días · {p} viajeros)"});
+Object.assign(I18N.de, {"it_arrive": "Ankunft und Check-in", "it_leave": "Letzter Besuch und Abreise", "it_free": "Freier Tag", "it_free_s": "Erholung, Shopping oder ein Ausflug nach Wahl.", "it_capped": "Reiseplan für die ersten {n} Tage.", "it_note": "Vorgeschlagener Reiseplan: echte Orte; Öffnungszeiten und Preise vorher prüfen.", "budget_ppd": "≈ {v} pro Person und Tag ({d} Tage · {p} Reisende)"});
+Object.assign(I18N.it, {"it_arrive": "Arrivo e sistemazione", "it_leave": "Ultima visita e partenza", "it_free": "Giornata libera", "it_free_s": "Riposo, shopping o un'escursione a scelta.", "it_capped": "Itinerario proposto per i primi {n} giorni.", "it_note": "Itinerario suggerito: luoghi reali; verifica orari e prezzi prima di partire.", "budget_ppd": "≈ {v} a persona al giorno ({d} giorni · {p} viaggiatori)"});
+Object.assign(I18N.ar, {"it_arrive": "الوصول والإقامة", "it_leave": "زيارة أخيرة والمغادرة", "it_free": "يوم حر", "it_free_s": "راحة أو تسوق أو نزهة من اختيارك.", "it_capped": "برنامج مقترح لأول {n} يومًا.", "it_note": "برنامج مقترح: أماكن حقيقية؛ تحقق من المواعيد والأسعار قبل السفر.", "budget_ppd": "≈ {v} للشخص في اليوم ({d} أيام · {p} مسافرين)"});

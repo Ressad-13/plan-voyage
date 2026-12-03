@@ -233,16 +233,42 @@
     if (plan.d1 && plan.d2) { const n = Math.round((new Date(plan.d2) - new Date(plan.d1)) / 864e5) + 1; if (n > 0) return n; }
     return 5;
   }
+  /* ---------- Itinéraire : lieux réels (js/places.js) choisis selon les centres d'intérêt ---------- */
+  const MAX_DAYS = 14;
+  const placeName = p => lang === "ar" ? p.ar : (typeof p.n === "string" ? p.n : L(p.n));
+  function buildItinerary(dest, days) {
+    const places = (window.PLACES && PLACES[dest.id]) || [];
+    const score = p => p.i.filter(x => selected.has(x)).length;
+    const queue = places.map((p, k) => ({ p, k, s: score(p) })).sort((a, b) => b.s - a.s || a.k - b.k).map(x => x.p);
+    const take = pred => { const i = queue.findIndex(pred); return i < 0 ? [] : queue.splice(i, 1); };
+    const n = Math.min(days, MAX_DAYS), out = [];
+    for (let d = 1; d <= n; d++) {
+      if (d === 1) out.push({ kind: "arrive", places: take(p => p.i.includes("city")) });       // arrivée : une balade en ville
+      else if (d === n) out.push({ kind: "leave", places: take(() => true) });                // départ : une dernière visite
+      else { const ps = queue.splice(0, 2); out.push({ kind: ps.length ? "explore" : "free", places: ps }); }
+    }
+    return out;
+  }
+  function dayHtml(day, i, dest) {
+    // Titre d'une journée de visites : ses thèmes (en priorité ceux choisis par le voyageur).
+    const themes = [...new Set(day.places.map(p => p.i.find(x => selected.has(x)) || p.i[0]))];
+    const title = day.kind === "explore" ? themes.map(x => t("int_" + x)).join(" · ") : t("it_" + day.kind);
+    const lines = day.places.map(p => '<a class="place" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.q) +
+      '" target="_blank" rel="noopener noreferrer"><span class="pn">' + esc(placeName(p)) + '</span><span class="muted small">' + esc(L(p.t)) + "</span></a>").join("");
+    const pos = ["center", "20% 50%", "80% 50%", "50% 20%", "50% 80%"][i % 5];
+    return '<div class="day glass reveal" style="transition-delay:' + Math.min(i, 6) * 70 + 'ms"><div class="th" style="background-image:url(\'' + dest.photo + "'),"+ dest.gradient + ";background-position:" + pos + '"></div>' +
+      '<div class="day-body"><div class="k">' + t("day") + " " + (i + 1) + '</div><div class="tt serif">' + esc(title) + "</div>" + (day.kind === "free" ? '<div class="muted small">' + t("it_free_s") + "</div>" : lines) + "</div></div>";
+  }
+
   function renderTrip() {
-    const dest = destById(plan.dest), name = L(dest.name);
-    const items = [["1", "d1t", "d1s", dest.gradient], ["2", "d2t", "d2s", DESTINATIONS[1].gradient], ["3", "d3t", "d3s", DESTINATIONS[2].gradient]];
+    const dest = destById(plan.dest), name = L(dest.name), days = dayCount();
+    const itin = buildItinerary(dest, days);
     $("#tripMeta").textContent = dayCount() + " " + t("days") + " · " + plan.trav;
     $("#tripTitle").textContent = t("trip_to").replace("{d}", name);
     $(".hero-bg.alt").style.backgroundImage = "url('" + dest.photo + "')," + dest.gradient;
-    $("#tripBody").innerHTML = '<div style="height:18px"></div>' + items.map((x, i) =>
-      '<div class="day glass reveal" style="transition-delay:' + i * 90 + 'ms"><div class="th" style="background-image:' + x[3] + '"></div>' +
-      '<div><div class="k">' + t("day") + " " + x[0] + '</div><div class="tt serif">' + t(x[1]) + '</div><div class="muted small">' + t(x[2]) + "</div></div></div>").join("") +
-      '<div class="links" id="tripLinks"></div><p class="muted small">' + t("itin_note") + "</p>" +
+    $("#tripBody").innerHTML = '<div style="height:18px"></div>' + itin.map((d, i) => dayHtml(d, i, dest)).join("") +
+      (days > MAX_DAYS ? '<p class="muted small">' + t("it_capped").replace("{n}", MAX_DAYS) + "</p>" : "") +
+      '<p class="muted small">' + t("it_note") + '</p><div class="links" id="tripLinks"></div>' +
       '<div class="fl-head"><svg><use href="#i-plane"/></svg><h2 class="serif">' + t("fl_title") + '</h2></div><div id="tripFlights"></div>';
     setCredit($("#tripCredit"), dest.id);
     observeReveals();
@@ -440,6 +466,8 @@
   function animateBudget() {
     const total = plan.budget || 200000;
     budgetEquiv(total);
+    const days = dayCount(), trav = Math.max(1, plan.trav || 1);
+    $("#budgetPpd").textContent = t("budget_ppd").replace("{v}", fmt(total / days / trav) + " DA").replace("{d}", days).replace("{p}", trav);
     const el = $("#budgetTotal"), t0 = performance.now();
     (function tick(now) {
       const p = Math.min(1, (now - t0) / 1200), e = 1 - Math.pow(1 - p, 3);
