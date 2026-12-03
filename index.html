@@ -72,7 +72,7 @@
         <form id="planForm" class="stack" autocomplete="off">
           <div class="step active" data-step="1">
             <label class="field glass"><span class="muted" data-i18n="f_nat">Nationalité</span>
-              <input name="nat" value="Algérienne"></label>
+              <select name="nat" id="natSelect"></select></label>
             <label class="field glass"><span class="muted" data-i18n="f_from">Départ</span>
               <input name="from" value="Djerba"></label>
             <label class="field glass"><span class="muted" data-i18n="f_trav">Voyageurs</span>
@@ -130,7 +130,7 @@
     <section class="screen" id="s-profile" data-screen="profile">
       <div class="pad top-pad">
         <h1 class="serif page-title" data-i18n="nav_profile">Profil</h1>
-        <div class="glass list-item"><span class="muted" data-i18n="f_nat">Nationalité</span><b id="pNat">Algérienne</b></div>
+        <div class="glass list-item"><span class="muted" data-i18n="f_nat">Nationalité</span><b id="pNat"></b></div>
         <div class="glass list-item"><span class="muted" data-i18n="f_from">Départ</span><b id="pFrom">Djerba</b></div>
         <div class="glass list-item"><span class="muted" data-i18n="f_trav">Voyageurs</span><b id="pTrav">2</b></div>
         <h2 class="serif section-title" data-i18n="my_trips">Mes voyages</h2>
@@ -165,6 +165,7 @@
       <div class="sheet-map" id="sheetMap" hidden></div>
       <ul class="info" id="sheetInfo"></ul>
       <p class="muted small fx-note" id="sheetFxNote"></p>
+      <p class="muted small fx-note" id="sheetVisaNote"></p>
       <div class="links" id="sheetLinks"></div>
       <button class="btn gold block" id="sheetCta" data-i18n="plan_here">Planifier ici</button>
     </div>

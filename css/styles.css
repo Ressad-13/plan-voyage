@@ -74,7 +74,9 @@ button{cursor:pointer;border:0;background:none}
 .progress-bar{height:100%;width:33%;background:var(--gold);border-radius:4px;transition:width .5s var(--ease)}
 .step{display:none}.step.active{display:block;animation:enter .4s var(--ease)}
 .field{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 16px;margin-top:12px}
-.field input{background:none;border:0;outline:0;text-align:end;font-weight:500;max-width:55%}
+.field input,.field select{background:none;border:0;outline:0;text-align:end;font-weight:500;max-width:55%}
+.field select{min-height:44px;appearance:none;-webkit-appearance:none;text-align-last:end;cursor:pointer}
+.field select option{color:#1B2630}
 .field:focus-within{border-color:var(--gold)}
 .row{display:flex;gap:10px;margin-top:26px}
 .btn{height:56px;border-radius:var(--r);padding:0 22px;font-weight:600;font-size:15px;transition:transform .2s var(--ease),filter .2s}
@@ -198,3 +200,4 @@ button{cursor:pointer;border:0;background:none}
 .fx-note{margin:8px 0 0}
 .fx-note a{color:var(--gold);text-decoration:none}
 .fx-equiv{display:flex;justify-content:center;align-items:center;gap:8px;margin:-14px 0 22px;color:var(--muted);min-height:20px}
+.fx-note+.fx-note{margin-top:4px}

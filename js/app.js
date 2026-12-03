@@ -13,7 +13,9 @@
   let lang = store.get("pv_lang", "fr"); if (!LANGS.includes(lang)) lang = "fr";
   let theme = store.get("pv_theme", "dark");
   let step = 1, selected = new Set(["beach", "culture"]), currentDest = null, sheetToken = 0;
-  const plan = { nat: "Algérienne", from: "Djerba", trav: 2, d1: "", d2: "", budget: 200000, dest: DESTINATIONS[0].id };
+  const plan = { nat: "DZ", from: "Djerba", trav: 2, d1: "", d2: "", budget: 200000, dest: DESTINATIONS[0].id };
+  // Profil (nationalité, départ, voyageurs) gardé sur l'appareil ; ancienne nationalité en texte → DZ.
+  try { const pr = JSON.parse(store.get("pv_profile", "{}")) || {}; Object.assign(plan, { from: pr.from || plan.from, trav: +pr.trav || plan.trav, nat: /^[A-Z]{2}$/.test(pr.nat) ? pr.nat : plan.nat }); } catch (e) {}
   const destById = id => DESTINATIONS.find(x => x.id === id) || DESTINATIONS[0];
   const t = k => (I18N[lang] && I18N[lang][k]) || I18N.fr[k] || k;
   const L = o => o[lang] || o.fr;
@@ -36,6 +38,8 @@
     renderSaved();
     renderCredits();
     renderAccount();
+    renderNatSelect();
+    renderProfile();
     moveIndicator();
   }
   function applyTheme() {
@@ -105,7 +109,7 @@
     return '<span class="wx wx-cloud"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 5 5 0 019.6 1A3.5 3.5 0 0116.5 18z"/></svg></span>';
   }
   // live = donnée réelle en direct ; test = environnement de test Amadeus (non réel) ; sinon donnée d'exemple
-  const tag = src => '<span class="tag ' + (src === "live" ? "live" : "") + '">' + t(src === "live" ? "live" : src === "test" ? "test_data" : "sample") + "</span>";
+  const tag = src => '<span class="tag ' + (src === "live" ? "live" : "") + '">' + t(src === "live" ? "live" : src === "test" ? "test_data" : src === "indicative" ? "indicative_tag" : "sample") + "</span>";
 
   /* ---------- Crédits photos (licences CC BY-SA : auteur + licence + lien obligatoires) ---------- */
   function creditPlace(c) { return c.dest ? L(destById(c.dest).name) : L(c.place || { fr: "" }); }
@@ -161,7 +165,7 @@
     $("#sheetPhoto").style.backgroundImage = "url('" + d.photo + "')," + d.gradient;
     setCredit($("#sheetCredit"), d.id);
     const row = (lab, val) => '<li><span class="lab">' + lab + '</span><span class="val">' + val + "</span></li>";
-    $("#sheetFxNote").innerHTML = "";
+    $("#sheetFxNote").innerHTML = ""; $("#sheetVisaNote").innerHTML = "";
     $("#sheetInfo").innerHTML = row(t("best_period"), month(d.months[0]) + " – " + month(d.months[1])) +
       '<li><div class="skeleton" style="height:44px;width:100%;margin:0"></div></li>';
     sheet.classList.add("open"); scrim.classList.add("open");
@@ -170,14 +174,15 @@
     const [wx, fx, visa] = await Promise.allSettled([
       Services.call("weather", "current", d),
       Services.call("fx", "rate", { from: "DZD", to: d.currency }),
-      Services.call("visa", "check", { nationality: plan.nat, cc: d.cc })
+      Services.call("visa", "check", { nationality: plan.nat, cc: d.cc, officialUrl: d.visaUrl })
     ]);
     if (token !== sheetToken) return;
     let html = row(t("best_period"), esc(month(d.months[0]) + " – " + month(d.months[1])));
     if (wx.status === "fulfilled") html += row(t("weather"), wxIcon(wx.value.condition) + wx.value.tempC + "°C · " + t("c_" + wx.value.condition) + tag(wx.value.source));
     if (fx.status === "fulfilled" && fx.value.rate) html += row(t("fx"), esc(t("from_to").replace("{to}", d.currency).replace("{rate}", num(fx.value.rate))) + tag(fx.value.source));
     $("#sheetFxNote").innerHTML = fx.status === "fulfilled" ? fxNote(fx.value) : "";
-    if (visa.status === "fulfilled") html += row(t("visa"), t("unknown") + tag(visa.value.source));
+    if (visa.status === "fulfilled") html += row(t("visa"), esc(visaText(visa.value)) + tag(visa.value.source));
+    $("#sheetVisaNote").innerHTML = visa.status === "fulfilled" ? visaNote(visa.value) : "";
     $("#sheetInfo").innerHTML = html;
 
     const links = [];
@@ -216,8 +221,9 @@
     if (step < 3) { step++; showStep(); return; }
     const f = new FormData(e.target);
     plan.nat = f.get("nat"); plan.from = f.get("from"); plan.trav = +f.get("trav") || 1;
+    store.set("pv_profile", JSON.stringify({ nat: plan.nat, from: plan.from, trav: plan.trav }));
     plan.d1 = f.get("d1"); plan.d2 = f.get("d2"); plan.budget = +f.get("budget") || 0;
-    $("#pNat").textContent = plan.nat; $("#pFrom").textContent = plan.from; $("#pTrav").textContent = plan.trav;
+    renderProfile();
     buildTrip();
   };
 
@@ -268,7 +274,7 @@
       const plus = dayDiff(it.dep, it.arr), stops = it.stops ? t("fl_stops").replace("{n}", it.stops) : t("fl_direct");
       return '<div class="leg"><span class="k">' + t(i ? "fl_back" : "fl_out") + " · " + esc(dShort(it.dep)) + "</span>" +
         '<span class="times">' + esc(it.from + " " + hm(it.dep) + " → " + it.to + " " + hm(it.arr) + (plus > 0 ? " (+" + plus + ")" : "")) + "</span>" +
-        '<span class="muted small">' + esc([dur(it.duration), stops, it.carriers.join(", ")].filter(Boolean).join(" · ")) + "</span></div>";
+        '<span class="muted small">' + [dur(it.duration), stops, it.carriers.join(", ")].filter(Boolean).map(x => "<bdi>" + esc(x) + "</bdi>").join(" · ") + "</span></div>";
     }).join("");
     return '<div class="offer glass"><div class="offer-top"><b class="serif price">' + esc(money(o.price, o.currency)) + "</b>" + tag(source) + "</div>" + legs + "</div>";
   }
@@ -386,6 +392,30 @@
     const st = await Services.call("account", "status").catch(() => ({ available: false, user: null }));
     acct.available = st.available; acct.user = st.user; renderAccount();
     if (acct.user) doSync();
+  }
+
+  /* ---------- Visa : statut indicatif + lien officiel ---------- */
+  function visaText(v) {
+    if (v.status === "visa_free" && v.days) return t("visa_free_days").replace("{n}", v.days);
+    return t("visa_" + v.status) || t("unknown");
+  }
+  function visaNote(v) {
+    const a = (h, x) => '<a href="' + esc(h) + '" target="_blank" rel="noopener noreferrer">' + esc(x) + "</a>";
+    let s = v.source === "indicative" ? t("visa_source").replace("{p}", a(v.providerUrl, v.provider)).replace("{d}", esc(v.updatedAt ? dateFmt(v.updatedAt) : "?")) + " " : "";
+    if (v.officialUrl) s += t("visa_official").replace("{l}", a(v.officialUrl, new URL(v.officialUrl).hostname.replace(/^www\./, "")));
+    return s;
+  }
+
+  /* ---------- Profil + sélecteur de nationalité ---------- */
+  function renderNatSelect() {
+    const sel = $("#natSelect"); if (!sel) return;
+    const opts = COUNTRIES.map(cc => [cc, country(cc)]).sort((a, b) => a[1].localeCompare(b[1], lang));
+    sel.innerHTML = opts.map(o => '<option value="' + o[0] + '">' + esc(o[1]) + "</option>").join("");
+    sel.value = plan.nat;
+  }
+  function renderProfile() {
+    $("#pNat").textContent = country(plan.nat); $("#pFrom").textContent = plan.from; $("#pTrav").textContent = plan.trav;
+    const f = $("#planForm"); f.from.value = plan.from; f.trav.value = plan.trav;
   }
 
   /* ---------- Change : format du taux, source, avertissement DZD ---------- */
