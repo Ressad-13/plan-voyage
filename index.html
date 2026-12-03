@@ -127,6 +127,8 @@
         <div class="glass list-item"><span class="muted" data-i18n="f_nat">Nationalité</span><b id="pNat">Algérienne</b></div>
         <div class="glass list-item"><span class="muted" data-i18n="f_from">Départ</span><b id="pFrom">Djerba</b></div>
         <div class="glass list-item"><span class="muted" data-i18n="f_trav">Voyageurs</span><b id="pTrav">2</b></div>
+        <h2 class="serif section-title" data-i18n="my_trips">Mes voyages</h2>
+        <div id="savedTrips"></div>
         <p class="muted small" data-i18n="profile_note">Visa, vols, hôtels et météo doivent venir de services réels (voir README).</p>
       </div>
     </section>
@@ -149,6 +151,7 @@
     <div class="sheet-body">
       <h2 class="serif" id="sheetTitle"></h2>
       <p class="muted" id="sheetText"></p>
+      <div class="sheet-map" id="sheetMap" hidden></div>
       <ul class="info" id="sheetInfo"></ul>
       <div class="links" id="sheetLinks"></div>
       <button class="btn gold block" id="sheetCta" data-i18n="plan_here">Planifier ici</button>
@@ -166,6 +169,7 @@
 <script src="js/services/visa.js"></script>
 <script src="js/services/stays.js"></script>
 <script src="js/services/maps.js"></script>
+<script src="js/services/flights.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

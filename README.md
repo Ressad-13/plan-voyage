@@ -21,10 +21,10 @@ python3 -m http.server 8080     # puis ouvrir http://localhost:8080
 |---|---|---|
 | `weather` | Open-Meteo (réel, sans clé), repli « donnée d'exemple » | déjà branché |
 | `stays` | liens de recherche réels Booking.com (hôtels) et Airbnb (villas) | API partenaires pour prix et disponibilités |
-| `maps` | lien Google Maps | Google Maps JS API ou MapLibre (carte 3D) |
+| `maps` | lien Google Maps + carte 3D intégrée (MapLibre, tuiles OpenStreetMap, usage léger) | style de carte dédié ou fournisseur de tuiles commercial en production |
 | `fx` | taux d'EXEMPLE, étiquetés (le DZD n'est pas couvert par les API gratuites) | source officielle ou API de change |
 | `visa` | toujours « à vérifier », aucune donnée officielle embarquée | API visa ou base officielle |
-| vols | non branché | API de vols (ex. Amadeus) |
+| `flights` | lien de recherche réel Google Flights | API de vols (ex. Amadeus) pour prix et horaires |
 
 Aucune donnée d'exemple n'est présentée comme officielle : chaque valeur affiche une étiquette « donnée d'exemple » ou « en direct ».
 
@@ -34,6 +34,5 @@ Aucune donnée d'exemple n'est présentée comme officielle : chaque valeur affi
 (et `hero.svg` / `trip.svg` dans `css/styles.css`), puis créditer le photographe.
 
 ## Prochaines étapes
-- Brancher le service vols et un fournisseur visa fiable
-- Carte intégrée 3D
-- Comptes utilisateurs et sauvegarde des voyages (backend à ajouter)
+- Vols avec prix et horaires, fournisseur visa fiable, vrai taux de change
+- Comptes utilisateurs : les voyages sont sauvegardés localement sur l'appareil, un backend reste à ajouter

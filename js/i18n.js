@@ -98,3 +98,11 @@ window.I18N = {
     d3t: "رحلة في الطبيعة أو البحر", d3s: "يوم كامل حسب اهتماماتك",
     c_clear: "صافٍ", c_cloud: "غائم", c_rain: "مطر", from_to: "1 {to} ≈ {rate} دج" }
 };
+
+// Clés ajoutées : vols, voyages sauvegardés, carte.
+Object.assign(I18N.fr, { flights: "Vols sur Google Flights", my_trips: "Mes voyages", no_trips: "Aucun voyage sauvegardé pour l’instant.", trip_to: "Voyage à {d}", map_hint: "Carte (déplacer avec deux doigts)" });
+Object.assign(I18N.en, { flights: "Flights on Google Flights", my_trips: "My trips", no_trips: "No saved trips yet.", trip_to: "Trip to {d}", map_hint: "Map (use two fingers)" });
+Object.assign(I18N.es, { flights: "Vuelos en Google Flights", my_trips: "Mis viajes", no_trips: "Aún no hay viajes guardados.", trip_to: "Viaje a {d}", map_hint: "Mapa (usa dos dedos)" });
+Object.assign(I18N.de, { flights: "Flüge auf Google Flights", my_trips: "Meine Reisen", no_trips: "Noch keine gespeicherten Reisen.", trip_to: "Reise nach {d}", map_hint: "Karte (zwei Finger benutzen)" });
+Object.assign(I18N.it, { flights: "Voli su Google Flights", my_trips: "I miei viaggi", no_trips: "Nessun viaggio salvato.", trip_to: "Viaggio a {d}", map_hint: "Mappa (usa due dita)" });
+Object.assign(I18N.ar, { flights: "رحلات الطيران على Google Flights", my_trips: "رحلاتي", no_trips: "لا توجد رحلات محفوظة بعد.", trip_to: "رحلة إلى {d}", map_hint: "الخريطة (استخدم إصبعين)" });

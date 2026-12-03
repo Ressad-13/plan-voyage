@@ -13,7 +13,8 @@
   let lang = store.get("pv_lang", "fr"); if (!LANGS.includes(lang)) lang = "fr";
   let theme = store.get("pv_theme", "dark");
   let step = 1, selected = new Set(["beach", "culture"]), currentDest = null, sheetToken = 0;
-  const plan = { nat: "Algérienne", from: "Djerba", trav: 2, d1: "", d2: "", budget: 200000 };
+  const plan = { nat: "Algérienne", from: "Djerba", trav: 2, d1: "", d2: "", budget: 200000, dest: DESTINATIONS[0].id };
+  const destById = id => DESTINATIONS.find(x => x.id === id) || DESTINATIONS[0];
   const t = k => (I18N[lang] && I18N[lang][k]) || I18N.fr[k] || k;
   const L = o => o[lang] || o.fr;
   const country = cc => { try { return new Intl.DisplayNames([lang], { type: "region" }).of(cc); } catch (e) { return cc; } };
@@ -32,6 +33,7 @@
     if (sheet.classList.contains("open") && currentDest) openSheet(currentDest);
     if ($("#s-budget").classList.contains("active")) animateBudget();
     if (tripBuilt) renderTrip();
+    renderSaved();
     moveIndicator();
   }
   function applyTheme() {
@@ -102,6 +104,32 @@
   }
   const tag = src => '<span class="tag ' + (src === "live" ? "live" : "") + '">' + t(src === "live" ? "live" : "sample") + "</span>";
 
+  /* ---------- Carte 3D intégrée (MapLibre + OpenStreetMap, chargée à la demande) ---------- */
+  let mlPromise = null, mapObj = null;
+  function loadMapLib() {
+    if (window.maplibregl) return Promise.resolve();
+    if (mlPromise) return mlPromise;
+    mlPromise = new Promise((res, rej) => {
+      const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"; document.head.appendChild(l);
+      const s = document.createElement("script"); s.src = "https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js";
+      s.onload = res; s.onerror = () => { mlPromise = null; rej(new Error("map lib")); }; document.head.appendChild(s);
+    });
+    return mlPromise;
+  }
+  function destroyMap() { if (mapObj) { try { mapObj.remove(); } catch (e) {} mapObj = null; } }
+  async function showMap(d) {
+    const box = $("#sheetMap"); destroyMap(); box.hidden = false; box.setAttribute("aria-label", t("map_hint"));
+    try {
+      await loadMapLib();
+      if (!sheet.classList.contains("open") || currentDest !== d) return;
+      mapObj = new maplibregl.Map({
+        container: box, center: [d.lon, d.lat], zoom: 11, pitch: 60, bearing: -20, cooperativeGestures: true,
+        style: { version: 8, sources: { osm: { type: "raster", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize: 256, attribution: "© OpenStreetMap" } }, layers: [{ id: "osm", type: "raster", source: "osm" }] }
+      });
+      new maplibregl.Marker({ color: "#D8B26E" }).setLngLat([d.lon, d.lat]).addTo(mapObj);
+    } catch (e) { box.hidden = true; }
+  }
+
   /* ---------- Fiche destination (bottom sheet) + services ---------- */
   const sheet = $("#sheet"), scrim = $("#scrim");
   async function openSheet(d) {
@@ -114,6 +142,7 @@
     $("#sheetInfo").innerHTML = row(t("best_period"), month(d.months[0]) + " – " + month(d.months[1])) +
       '<li><div class="skeleton" style="height:44px;width:100%;margin:0"></div></li>';
     sheet.classList.add("open"); scrim.classList.add("open");
+    showMap(d);
 
     const [wx, fx, visa] = await Promise.allSettled([
       Services.call("weather", "current", d),
@@ -130,15 +159,17 @@
     const links = [];
     const stays = await Services.call("stays", "links", { city: name, d1: plan.d1, d2: plan.d2, adults: plan.trav }).catch(() => null);
     const map = await Services.call("maps", "link", { city: name }).catch(() => null);
+    const fl = await Services.call("flights", "links", { from: plan.from, to: name, d1: plan.d1, d2: plan.d2 }).catch(() => null);
     if (token !== sheetToken) return;
+    if (fl) links.push([fl.google, t("flights")]);
     if (stays) links.push([stays.booking, t("hotels")], [stays.airbnb, t("villas")]);
     if (map) links.push([map.url, t("open_map")]);
     $("#sheetLinks").innerHTML = links.map(l => '<a class="link-btn glass" href="' + esc(l[0]) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(l[1]) + '</span><svg><use href="#i-link"/></svg></a>').join("");
   }
-  function closeSheet() { sheetToken++; sheet.style.transform = ""; sheet.classList.remove("open"); scrim.classList.remove("open"); }
+  function closeSheet() { sheetToken++; destroyMap(); sheet.style.transform = ""; sheet.classList.remove("open"); scrim.classList.remove("open"); }
   scrim.onclick = closeSheet;
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
-  $("#sheetCta").onclick = () => { const n = L(currentDest.name); closeSheet(); go("plan"); toast(n); };
+  $("#sheetCta").onclick = () => { plan.dest = currentDest.id; const n = L(currentDest.name); closeSheet(); go("plan"); toast(n); };
   (function drag() {
     const grab = $("#grab"); let y0 = null, dy = 0;
     grab.addEventListener("pointerdown", e => { y0 = e.clientY; sheet.classList.add("dragging"); grab.setPointerCapture(e.pointerId); });
@@ -173,19 +204,48 @@
     return 5;
   }
   function renderTrip() {
-    const items = [["1", "d1t", "d1s", DESTINATIONS[0].gradient], ["2", "d2t", "d2s", DESTINATIONS[1].gradient], ["3", "d3t", "d3s", DESTINATIONS[2].gradient]];
+    const dest = destById(plan.dest), name = L(dest.name);
+    const items = [["1", "d1t", "d1s", dest.gradient], ["2", "d2t", "d2s", DESTINATIONS[1].gradient], ["3", "d3t", "d3s", DESTINATIONS[2].gradient]];
     $("#tripMeta").textContent = dayCount() + " " + t("days") + " · " + plan.trav;
-    $("#tripTitle").textContent = t("nav_trip");
+    $("#tripTitle").textContent = t("trip_to").replace("{d}", name);
+    $(".hero-bg.alt").style.backgroundImage = "url('" + dest.photo + "')," + dest.gradient;
     $("#tripBody").innerHTML = '<div style="height:18px"></div>' + items.map((x, i) =>
       '<div class="day glass reveal" style="transition-delay:' + i * 90 + 'ms"><div class="th" style="background-image:' + x[3] + '"></div>' +
       '<div><div class="k">' + t("day") + " " + x[0] + '</div><div class="tt serif">' + t(x[1]) + '</div><div class="muted small">' + t(x[2]) + "</div></div></div>").join("") +
-      '<p class="muted small">' + t("itin_note") + "</p>";
+      '<div class="links" id="tripLinks"></div><p class="muted small">' + t("itin_note") + "</p>";
     observeReveals();
+    Promise.all([
+      Services.call("flights", "links", { from: plan.from, to: name, d1: plan.d1, d2: plan.d2 }),
+      Services.call("stays", "links", { city: name, d1: plan.d1, d2: plan.d2, adults: plan.trav })
+    ]).then(([fl, st]) => {
+      const box = $("#tripLinks"); if (!box) return;
+      box.innerHTML = [[fl.google, t("flights")], [st.booking, t("hotels")], [st.airbnb, t("villas")]].map(l =>
+        '<a class="link-btn glass" href="' + esc(l[0]) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(l[1]) + '</span><svg><use href="#i-link"/></svg></a>').join("");
+    }).catch(() => {});
   }
   function buildTrip() {
     $("#tripBody").innerHTML = '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
     go("trip");
-    setTimeout(() => { tripBuilt = true; renderTrip(); toast(t("created")); }, 1100);
+    setTimeout(() => { tripBuilt = true; renderTrip(); saveTrip(); toast(t("created")); }, 1100);
+  }
+
+  /* ---------- Voyages sauvegardés (stockage local de l'appareil, pas de compte) ---------- */
+  function loadTrips() { try { return JSON.parse(store.get("pv_trips", "[]")); } catch (e) { return []; } }
+  function saveTrip() {
+    const trips = loadTrips();
+    trips.unshift({ id: Date.now(), dest: plan.dest, d1: plan.d1, d2: plan.d2, trav: plan.trav, budget: plan.budget });
+    store.set("pv_trips", JSON.stringify(trips.slice(0, 10))); renderSaved();
+  }
+  function renderSaved() {
+    const box = $("#savedTrips"), trips = loadTrips();
+    if (!trips.length) { box.innerHTML = '<p class="muted small">' + t("no_trips") + "</p>"; return; }
+    box.innerHTML = trips.map(x => '<button class="glass saved" data-id="' + x.id + '"><b>' + esc(t("trip_to").replace("{d}", L(destById(x.dest).name))) +
+      '</b><span class="muted small">' + (x.d1 ? esc(x.d1) : "") + " · " + x.trav + "</span></button>").join("");
+    $$(".saved", box).forEach(b => b.onclick = () => {
+      const x = trips.find(y => String(y.id) === b.dataset.id); if (!x) return;
+      Object.assign(plan, { dest: x.dest, d1: x.d1, d2: x.d2, trav: x.trav, budget: x.budget });
+      tripBuilt = true; renderTrip(); go("trip");
+    });
   }
 
   /* ---------- Budget animé ---------- */
