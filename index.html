@@ -25,6 +25,9 @@
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M10.5 13.5L3 11l1.5-1.5 8 .5 4-4.5a2 2 0 013 3l-4.5 4 .5 8L14 22l-2.5-7.5-3 2.5v3L7 21.5 5.5 18.5 2.5 17 4 15.5h3z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 12a8 8 0 01-14 5.3M4 12a8 8 0 0114-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
 </svg>
 
@@ -46,6 +49,7 @@
         <div class="hero-bg"></div>
         <div class="hero-shade"></div>
         <h1 class="serif hero-title" data-i18n="hero_title">Où partez-vous&nbsp;?</h1>
+        <a class="credit hero-credit" id="heroCredit" target="_blank" rel="noopener noreferrer"></a>
       </div>
       <div class="pad pull-up">
         <button class="search glass" id="searchBtn">
@@ -97,6 +101,7 @@
     <!-- MON VOYAGE -->
     <section class="screen" id="s-trip" data-screen="trip">
       <div class="trip-hero"><div class="hero-bg alt"></div><div class="hero-shade"></div>
+        <a class="credit trip-credit" id="tripCredit" target="_blank" rel="noopener noreferrer"></a>
         <div class="trip-hero-text"><div class="muted small" id="tripMeta">5 jours · 2 voyageurs</div>
         <h1 class="serif page-title" id="tripTitle">Votre séjour</h1></div>
       </div>
@@ -129,7 +134,12 @@
         <div class="glass list-item"><span class="muted" data-i18n="f_trav">Voyageurs</span><b id="pTrav">2</b></div>
         <h2 class="serif section-title" data-i18n="my_trips">Mes voyages</h2>
         <div id="savedTrips"></div>
+        <h2 class="serif section-title" data-i18n="account">Compte</h2>
+        <div id="account" class="glass account" aria-live="polite"></div>
         <p class="muted small" data-i18n="profile_note">Visa, vols, hôtels et météo doivent venir de services réels (voir README).</p>
+        <h2 class="serif section-title" data-i18n="photo_credits">Crédits photos</h2>
+        <ul class="credits" id="credits"></ul>
+        <p class="muted small" data-i18n="credits_note">Photos Wikimedia Commons, licences libres, redimensionnées.</p>
       </div>
     </section>
   </main>
@@ -147,7 +157,7 @@
   <div class="scrim" id="scrim"></div>
   <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="grab" id="grab"></div>
-    <div class="sheet-photo" id="sheetPhoto"></div>
+    <div class="sheet-photo" id="sheetPhoto"><a class="credit" id="sheetCredit" target="_blank" rel="noopener noreferrer"></a></div>
     <div class="sheet-body">
       <h2 class="serif" id="sheetTitle"></h2>
       <p class="muted" id="sheetText"></p>
@@ -164,12 +174,14 @@
 <script src="js/data.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/services/registry.js"></script>
+<script src="js/services/api.js"></script>
 <script src="js/services/weather.js"></script>
 <script src="js/services/fx.js"></script>
 <script src="js/services/visa.js"></script>
 <script src="js/services/stays.js"></script>
 <script src="js/services/maps.js"></script>
 <script src="js/services/flights.js"></script>
+<script src="js/services/account.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

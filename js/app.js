@@ -34,6 +34,8 @@
     if ($("#s-budget").classList.contains("active")) animateBudget();
     if (tripBuilt) renderTrip();
     renderSaved();
+    renderCredits();
+    renderAccount();
     moveIndicator();
   }
   function applyTheme() {
@@ -102,7 +104,26 @@
     if (c === "rain") return '<span class="wx wx-rain"><svg viewBox="0 0 24 24"><path d="M7 14a4 4 0 010-8 5 5 0 019.6 1A3.5 3.5 0 0116.5 14z"/><path class="drop" d="M8 17v2"/><path class="drop" d="M12 17v3"/><path class="drop" d="M16 17v2"/></svg></span>';
     return '<span class="wx wx-cloud"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 5 5 0 019.6 1A3.5 3.5 0 0116.5 18z"/></svg></span>';
   }
-  const tag = src => '<span class="tag ' + (src === "live" ? "live" : "") + '">' + t(src === "live" ? "live" : "sample") + "</span>";
+  // live = donnée réelle en direct ; test = environnement de test Amadeus (non réel) ; sinon donnée d'exemple
+  const tag = src => '<span class="tag ' + (src === "live" ? "live" : "") + '">' + t(src === "live" ? "live" : src === "test" ? "test_data" : "sample") + "</span>";
+
+  /* ---------- Crédits photos (licences CC BY-SA : auteur + licence + lien obligatoires) ---------- */
+  function creditPlace(c) { return c.dest ? L(destById(c.dest).name) : L(c.place || { fr: "" }); }
+  function setCredit(el, key) {
+    const c = window.PHOTO_CREDITS && PHOTO_CREDITS[key];
+    if (!el) return;
+    if (!c) { el.textContent = ""; el.removeAttribute("href"); return; }
+    el.textContent = t("photo_by").replace("{a}", c.author) + " · " + c.license;
+    el.href = c.source;
+  }
+  function renderCredits() {
+    setCredit($("#heroCredit"), "hero");
+    setCredit($("#tripCredit"), tripBuilt ? plan.dest : "trip");
+    const box = $("#credits"); if (!box || !window.PHOTO_CREDITS) return;
+    const a = (href, txt) => '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(txt) + "</a>";
+    box.innerHTML = Object.values(PHOTO_CREDITS).map(c =>
+      "<li><b>" + esc(creditPlace(c)) + "</b> · " + esc(c.author) + "<br>" + a(c.source, "Wikimedia Commons") + " · " + a(c.licenseUrl, c.license) + "</li>").join("");
+  }
 
   /* ---------- Carte 3D intégrée (MapLibre + OpenStreetMap, chargée à la demande) ---------- */
   let mlPromise = null, mapObj = null;
@@ -138,6 +159,7 @@
     $("#sheetTitle").textContent = name + ", " + country(d.cc);
     $("#sheetText").textContent = L(d.text);
     $("#sheetPhoto").style.backgroundImage = "url('" + d.photo + "')," + d.gradient;
+    setCredit($("#sheetCredit"), d.id);
     const row = (lab, val) => '<li><span class="lab">' + lab + '</span><span class="val">' + val + "</span></li>";
     $("#sheetInfo").innerHTML = row(t("best_period"), month(d.months[0]) + " – " + month(d.months[1])) +
       '<li><div class="skeleton" style="height:44px;width:100%;margin:0"></div></li>';
@@ -212,8 +234,11 @@
     $("#tripBody").innerHTML = '<div style="height:18px"></div>' + items.map((x, i) =>
       '<div class="day glass reveal" style="transition-delay:' + i * 90 + 'ms"><div class="th" style="background-image:' + x[3] + '"></div>' +
       '<div><div class="k">' + t("day") + " " + x[0] + '</div><div class="tt serif">' + t(x[1]) + '</div><div class="muted small">' + t(x[2]) + "</div></div></div>").join("") +
-      '<div class="links" id="tripLinks"></div><p class="muted small">' + t("itin_note") + "</p>";
+      '<div class="links" id="tripLinks"></div><p class="muted small">' + t("itin_note") + "</p>" +
+      '<div class="fl-head"><svg><use href="#i-plane"/></svg><h2 class="serif">' + t("fl_title") + '</h2></div><div id="tripFlights"></div>';
+    setCredit($("#tripCredit"), dest.id);
     observeReveals();
+    renderFlights(dest);
     Promise.all([
       Services.call("flights", "links", { from: plan.from, to: name, d1: plan.d1, d2: plan.d2 }),
       Services.call("stays", "links", { city: name, d1: plan.d1, d2: plan.d2, adults: plan.trav })
@@ -229,23 +254,136 @@
     setTimeout(() => { tripBuilt = true; renderTrip(); saveTrip(); toast(t("created")); }, 1100);
   }
 
-  /* ---------- Voyages sauvegardés (stockage local de l'appareil, pas de compte) ---------- */
-  function loadTrips() { try { return JSON.parse(store.get("pv_trips", "[]")); } catch (e) { return []; } }
+  /* ---------- Vols : prix et horaires (API via backend) ou repli Google Flights ---------- */
+  let flightToken = 0, flightCache = { key: "", res: null };
+  const money = (v, cur) => { try { return new Intl.NumberFormat(lang, { style: "currency", currency: cur, maximumFractionDigits: 0 }).format(+v); } catch (e) { return v + " " + cur; } };
+  const hm = iso => (iso || "").slice(11, 16);
+  const dayDiff = (a, b) => Math.round((new Date(b.slice(0, 10)) - new Date(a.slice(0, 10))) / 864e5);
+  const dShort = iso => { try { return new Intl.DateTimeFormat(lang, { day: "numeric", month: "short" }).format(new Date(iso.slice(0, 10) + "T12:00:00")); } catch (e) { return iso.slice(0, 10); } };
+  const dur = p => { const m = /PT(?:(\d+)H)?(?:(\d+)M)?/.exec(p || ""); return m ? (m[1] || 0) + " h " + String(m[2] || 0).padStart(2, "0") : ""; };
+  function offerHtml(o, source) {
+    const legs = o.itineraries.map((it, i) => {
+      const plus = dayDiff(it.dep, it.arr), stops = it.stops ? t("fl_stops").replace("{n}", it.stops) : t("fl_direct");
+      return '<div class="leg"><span class="k">' + t(i ? "fl_back" : "fl_out") + " · " + esc(dShort(it.dep)) + "</span>" +
+        '<span class="times">' + esc(it.from + " " + hm(it.dep) + " → " + it.to + " " + hm(it.arr) + (plus > 0 ? " (+" + plus + ")" : "")) + "</span>" +
+        '<span class="muted small">' + esc([dur(it.duration), stops, it.carriers.join(", ")].filter(Boolean).join(" · ")) + "</span></div>";
+    }).join("");
+    return '<div class="offer glass"><div class="offer-top"><b class="serif price">' + esc(money(o.price, o.currency)) + "</b>" + tag(source) + "</div>" + legs + "</div>";
+  }
+  async function renderFlights(dest) {
+    const box = $("#tripFlights"); if (!box) return;
+    const q = { from: plan.from, toIata: dest.iata, d1: plan.d1, d2: plan.d2, adults: plan.trav, currency: "EUR" };
+    const key = JSON.stringify(q), token = ++flightToken;
+    let r = flightCache.key === key ? flightCache.res : null;
+    if (!r) {
+      box.innerHTML = '<div class="skeleton" style="height:84px"></div>';
+      r = await Services.call("flights", "search", q).catch(() => ({ status: "error" }));
+      if (r.status !== "error") flightCache = { key, res: r };
+    }
+    const el = $("#tripFlights"); if (token !== flightToken || !el) return;
+    const msg = k => '<p class="fl-msg glass muted small">' + t(k) + "</p>";
+    if (r.status === "ok" && r.offers.length) el.innerHTML = r.offers.map(o => offerHtml(o, r.source)).join("") + '<p class="muted small">' + t("fl_note") + "</p>";
+    else el.innerHTML = msg({ ok: "fl_none", need_dates: "fl_need_dates", no_origin: "fl_no_origin", unavailable: "fl_unavailable" }[r.status] || "fl_error");
+  }
+
+  /* ---------- Voyages sauvegardés : local d'abord, synchronisés si un compte est connecté ---------- */
+  // Format : { id, updatedAt, deleted, data: { dest, d1, d2, trav, budget } } (ancien format converti).
+  function loadTrips() {
+    let raw; try { raw = JSON.parse(store.get("pv_trips", "[]")); } catch (e) { raw = []; }
+    if (!Array.isArray(raw)) raw = [];
+    return raw.filter(x => x && x.id != null).map(x => x.data ? x :
+      { id: String(x.id), updatedAt: +x.id || Date.now(), deleted: false, data: { dest: x.dest, d1: x.d1, d2: x.d2, trav: x.trav, budget: x.budget } });
+  }
+  function storeTrips(list) {
+    const live = list.filter(x => !x.deleted).sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 200);
+    const dead = list.filter(x => x.deleted).sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 100);
+    store.set("pv_trips", JSON.stringify(live.concat(dead)));
+  }
+  const newId = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
   function saveTrip() {
-    const trips = loadTrips();
-    trips.unshift({ id: Date.now(), dest: plan.dest, d1: plan.d1, d2: plan.d2, trav: plan.trav, budget: plan.budget });
-    store.set("pv_trips", JSON.stringify(trips.slice(0, 10))); renderSaved();
+    const list = loadTrips();
+    list.unshift({ id: newId(), updatedAt: Date.now(), deleted: false, data: { dest: plan.dest, d1: plan.d1, d2: plan.d2, trav: plan.trav, budget: plan.budget } });
+    storeTrips(list); renderSaved(); syncSoon();
+  }
+  function deleteTrip(id) {
+    const list = loadTrips(), x = list.find(y => y.id === id); if (!x) return;
+    Object.assign(x, { deleted: true, updatedAt: Date.now(), data: {} });
+    storeTrips(list); renderSaved(); syncSoon();
   }
   function renderSaved() {
-    const box = $("#savedTrips"), trips = loadTrips();
+    const box = $("#savedTrips"), trips = loadTrips().filter(x => !x.deleted && x.data.dest).sort((a, b) => b.updatedAt - a.updatedAt);
     if (!trips.length) { box.innerHTML = '<p class="muted small">' + t("no_trips") + "</p>"; return; }
-    box.innerHTML = trips.map(x => '<button class="glass saved" data-id="' + x.id + '"><b>' + esc(t("trip_to").replace("{d}", L(destById(x.dest).name))) +
-      '</b><span class="muted small">' + (x.d1 ? esc(x.d1) : "") + " · " + x.trav + "</span></button>").join("");
+    box.innerHTML = trips.map(x => '<div class="saved-row"><button class="glass saved" data-id="' + esc(x.id) + '"><b>' + esc(t("trip_to").replace("{d}", L(destById(x.data.dest).name))) +
+      '</b><span class="muted small">' + (x.data.d1 ? esc(x.data.d1) : "") + " · " + esc(x.data.trav) + "</span></button>" +
+      '<button class="icon-btn glass del" data-id="' + esc(x.id) + '" aria-label="' + esc(t("delete_trip")) + '"><svg><use href="#i-trash"/></svg></button></div>').join("");
     $$(".saved", box).forEach(b => b.onclick = () => {
-      const x = trips.find(y => String(y.id) === b.dataset.id); if (!x) return;
-      Object.assign(plan, { dest: x.dest, d1: x.d1, d2: x.d2, trav: x.trav, budget: x.budget });
+      const x = trips.find(y => y.id === b.dataset.id); if (!x) return;
+      Object.assign(plan, { dest: x.data.dest, d1: x.data.d1 || "", d2: x.data.d2 || "", trav: x.data.trav || 1, budget: x.data.budget || 0 });
       tripBuilt = true; renderTrip(); go("trip");
     });
+    $$(".del", box).forEach(b => b.onclick = () => deleteTrip(b.dataset.id));
+  }
+
+  /* ---------- Compte et synchronisation (backend facultatif) ---------- */
+  const acct = { available: false, user: null, lastSync: 0, busy: false, err: "" };
+  const errMsg = e => { const k = "err_" + (e && e.code); return I18N.fr[k] ? t(k) : t("err_generic"); };
+  function renderAccount() {
+    const box = $("#account"); if (!box) return;
+    const typed = { email: ($("input[name=email]", box) || {}).value || "", pw: ($("input[name=password]", box) || {}).value || "" };
+    const err = '<p class="err small" role="alert">' + esc(acct.err) + "</p>";
+    if (!acct.available) { box.innerHTML = '<p class="muted small" style="margin:0">' + t("acct_offline") + "</p>"; return; }
+    if (!acct.user) {
+      box.innerHTML = '<form novalidate><input name="email" type="email" inputmode="email" autocomplete="username" required placeholder="' + esc(t("email")) + '" aria-label="' + esc(t("email")) + '">' +
+        '<input name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="' + esc(t("password")) + '" aria-label="' + esc(t("password")) + '">' + err +
+        '<div class="row"><button type="button" class="btn ghost" data-act="register">' + t("sign_up") + '</button><button type="submit" class="btn gold" data-act="login">' + t("sign_in") + "</button></div>" +
+        '<p class="muted small" style="margin:0">' + t("acct_local") + "</p></form>";
+      $("input[name=email]", box).value = typed.email; $("input[name=password]", box).value = typed.pw;
+      const form = $("form", box);
+      const submit = act => async () => {
+        const email = form.email.value.trim(), password = form.password.value;
+        acct.busy = true; $$("button", form).forEach(b => b.disabled = true);
+        try { acct.user = await Services.call("account", act, { email, password }); acct.err = ""; }
+        catch (e) { acct.err = errMsg(e); }
+        acct.busy = false; renderAccount();
+        if (acct.user) { toast(t("acct_signed").replace("{e}", acct.user.email)); doSync(); }
+      };
+      form.onsubmit = e => { e.preventDefault(); submit("login")(); };
+      $("[data-act=register]", form).onclick = submit("register");
+      return;
+    }
+    const at = acct.lastSync ? t("synced_at").replace("{t}", new Intl.DateTimeFormat(lang, { hour: "2-digit", minute: "2-digit" }).format(acct.lastSync)) : "";
+    box.innerHTML = '<div class="who"><b>' + esc(t("acct_signed").replace("{e}", acct.user.email)) + '</b><span class="muted small">' + esc(at) + "</span></div>" + err +
+      '<div class="row"><button class="btn gold" data-act="sync"' + (acct.busy ? " disabled" : "") + ">" + t("sync_now") + '</button><button class="btn ghost" data-act="logout">' + t("sign_out") + "</button></div>" +
+      '<button class="btn text" data-act="delete">' + t("delete_account") + "</button>";
+    $("[data-act=sync]", box).onclick = doSync;
+    $("[data-act=logout]", box).onclick = async () => { await Services.call("account", "logout"); acct.user = null; acct.lastSync = 0; acct.err = ""; renderAccount(); };
+    $("[data-act=delete]", box).onclick = async () => {
+      if (!confirm(t("confirm_delete"))) return;
+      try { await Services.call("account", "deleteAccount"); acct.user = null; acct.err = ""; } catch (e) { acct.err = errMsg(e); }
+      renderAccount();
+    };
+  }
+  let syncTimer;
+  function syncSoon() { if (!acct.user) return; clearTimeout(syncTimer); syncTimer = setTimeout(doSync, 600); }
+  async function doSync() {
+    if (!acct.user || acct.busy) return;
+    acct.busy = true; renderAccount();
+    try {
+      const r = await Services.call("account", "sync", loadTrips());
+      // Fusion locale : on garde, pour chaque id, la version la plus récente (une modif faite pendant l'envoi n'est pas perdue).
+      const byId = new Map(loadTrips().map(x => [x.id, x]));
+      r.trips.forEach(x => { const l = byId.get(x.id); if (!l || x.updatedAt >= l.updatedAt) byId.set(x.id, x); });
+      storeTrips([...byId.values()]); acct.lastSync = r.at; acct.err = ""; renderSaved();
+    } catch (e) {
+      if (e && e.status === 401) acct.user = null;
+      acct.err = errMsg(e);
+    }
+    acct.busy = false; renderAccount();
+  }
+  async function initAccount() {
+    const st = await Services.call("account", "status").catch(() => ({ available: false, user: null }));
+    acct.available = st.available; acct.user = st.user; renderAccount();
+    if (acct.user) doSync();
   }
 
   /* ---------- Budget animé ---------- */
@@ -277,6 +415,6 @@
   function toast(msg) { const el = $("#toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2200); }
 
   /* ---------- Init ---------- */
-  applyTheme(); showStep(); applyLang(); observeReveals();
+  applyTheme(); showStep(); applyLang(); observeReveals(); initAccount();
   requestAnimationFrame(moveIndicator);
 })();
