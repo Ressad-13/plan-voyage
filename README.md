@@ -28,7 +28,7 @@ Configuration du backend (clés Amadeus, base, CORS) : voir `server/README.md`.
 | `weather` | Open-Meteo (réel, sans clé), repli « donnée d'exemple » | déjà branché |
 | `stays` | liens de recherche réels Booking.com (hôtels) et Airbnb (villas) | API partenaires pour prix et disponibilités |
 | `maps` | lien Google Maps + carte 3D intégrée (MapLibre, tuiles OpenStreetMap, usage léger) | style de carte dédié ou fournisseur de tuiles commercial en production |
-| `fx` | taux d'EXEMPLE, étiquetés (le DZD n'est pas couvert par les API gratuites) | source officielle ou API de change |
+| `fx` | vrais taux quotidiens : ExchangeRate-API (open.er-api.com, couvre le DZD), secours currency-api (jsDelivr), dernier taux en cache ; sinon valeur d'exemple étiquetée | déjà branché ; source payante ou banque centrale si besoin |
 | `visa` | toujours « à vérifier », aucune donnée officielle embarquée | API visa ou base officielle |
 | `flights` | prix et horaires via Amadeus (appelé par le backend, clés côté serveur) ; repli : lien Google Flights | accès Amadeus Enterprise (voir ci-dessous) |
 | `account` | comptes + synchronisation via `server/app.py` ; sans backend, voyages sur l'appareil | HTTPS, e-mail de vérification |
@@ -48,5 +48,5 @@ Pour changer une photo : déposer le `.jpg`, changer `photo` dans `js/data.js` e
 
 ## Prochaines étapes
 - Obtenir un accès Amadeus Enterprise (ou autre fournisseur de vols) et le configurer côté serveur
-- Fournisseur visa fiable, vrai taux de change (DZD)
+- Fournisseur visa fiable
 - Backend en production : HTTPS, vérification d'e-mail, mot de passe oublié, sauvegardes

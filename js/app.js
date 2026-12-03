@@ -161,6 +161,7 @@
     $("#sheetPhoto").style.backgroundImage = "url('" + d.photo + "')," + d.gradient;
     setCredit($("#sheetCredit"), d.id);
     const row = (lab, val) => '<li><span class="lab">' + lab + '</span><span class="val">' + val + "</span></li>";
+    $("#sheetFxNote").innerHTML = "";
     $("#sheetInfo").innerHTML = row(t("best_period"), month(d.months[0]) + " – " + month(d.months[1])) +
       '<li><div class="skeleton" style="height:44px;width:100%;margin:0"></div></li>';
     sheet.classList.add("open"); scrim.classList.add("open");
@@ -174,7 +175,8 @@
     if (token !== sheetToken) return;
     let html = row(t("best_period"), esc(month(d.months[0]) + " – " + month(d.months[1])));
     if (wx.status === "fulfilled") html += row(t("weather"), wxIcon(wx.value.condition) + wx.value.tempC + "°C · " + t("c_" + wx.value.condition) + tag(wx.value.source));
-    if (fx.status === "fulfilled" && fx.value.rate) html += row(t("fx"), esc(t("from_to").replace("{to}", d.currency).replace("{rate}", fx.value.rate)) + tag(fx.value.source));
+    if (fx.status === "fulfilled" && fx.value.rate) html += row(t("fx"), esc(t("from_to").replace("{to}", d.currency).replace("{rate}", num(fx.value.rate))) + tag(fx.value.source));
+    $("#sheetFxNote").innerHTML = fx.status === "fulfilled" ? fxNote(fx.value) : "";
     if (visa.status === "fulfilled") html += row(t("visa"), t("unknown") + tag(visa.value.source));
     $("#sheetInfo").innerHTML = html;
 
@@ -386,9 +388,28 @@
     if (acct.user) doSync();
   }
 
+  /* ---------- Change : format du taux, source, avertissement DZD ---------- */
+  const num = v => new Intl.NumberFormat(lang, { maximumFractionDigits: 2 }).format(v);
+  const dateFmt = ms => { try { return new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", year: "numeric" }).format(ms); } catch (e) { return ""; } };
+  function fxNote(fx) {
+    if (fx.source !== "live" || !fx.provider) return "";
+    const src = '<a href="' + esc(fx.providerUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(fx.provider) + "</a>";
+    return t("fx_source").replace("{p}", src).replace("{d}", esc(dateFmt(fx.updatedAt))) + (fx.from === "DZD" ? " " + t("fx_official") : "");
+  }
+
   /* ---------- Budget animé ---------- */
+  let budgetToken = 0;
+  async function budgetEquiv(total) {
+    const box = $("#budgetFx"), cur = destById(plan.dest).currency, token = ++budgetToken;
+    box.innerHTML = "";
+    const fx = await Services.call("fx", "rate", { from: "DZD", to: cur }).catch(() => null);
+    if (token !== budgetToken || !fx || !fx.rate) return;
+    let v; try { v = new Intl.NumberFormat(lang, { style: "currency", currency: cur, maximumFractionDigits: 0 }).format(total / fx.rate); } catch (e) { v = Math.round(total / fx.rate) + " " + cur; }
+    box.innerHTML = esc(t(fx.source === "live" ? "budget_equiv" : "budget_equiv_sample").replace("{v}", v)) + tag(fx.source);
+  }
   function animateBudget() {
     const total = plan.budget || 200000;
+    budgetEquiv(total);
     const el = $("#budgetTotal"), t0 = performance.now();
     (function tick(now) {
       const p = Math.min(1, (now - t0) / 1200), e = 1 - Math.pow(1 - p, 3);

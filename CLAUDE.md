@@ -12,9 +12,10 @@ Application mobile-first (iPhone en priorité), HTML/CSS/JS pur, sans build. Lan
 - Backend : `server/app.py` (Python standard, SQLite, aucune dépendance). Les clés d'API restent côté serveur (variables d'environnement), jamais dans le front ni dans git.
 - Le front doit toujours fonctionner sans backend (mode local, repli Google Flights).
 - Vols : n'afficher que des résultats d'API, étiquetés « En direct » ou « Test Amadeus, non réel » ; jamais de prix inventé.
+- Change : taux officiels (ExchangeRate-API, secours currency-api), source et date affichées ; pour le DZD, toujours signaler que le marché parallèle peut différer.
 - Photos : chaque photo a son crédit dans `PHOTO_CREDITS` (`js/data.js`) et `assets/photos/CREDITS.md`.
 
 ## À faire ensuite
 - Accès Amadeus Enterprise (portail Self-Service fermé le 17/07/2026) ou autre fournisseur de vols : remplacer la classe `Amadeus` de `server/app.py`
-- Visa fiable dans `js/services/visa.js` ; vrai taux de change dans `js/services/fx.js`
+- Visa fiable dans `js/services/visa.js`
 - Backend en production : HTTPS, vérification d'e-mail, réinitialisation du mot de passe, sauvegardes de la base

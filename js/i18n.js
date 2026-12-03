@@ -186,3 +186,17 @@ Object.assign(I18N.ar, { fl_title: "الرحلات الجوية", fl_need_dates:
   err_too_many: "محاولات كثيرة، حاول لاحقًا.", err_generic: "فشلت العملية، حاول مجددًا.", delete_trip: "حذف هذه الرحلة",
   delete_account: "حذف حسابي", confirm_delete: "حذف الحساب ورحلاته نهائيًا من الخادم؟",
   photo_credits: "حقوق الصور", photo_by: "صورة: {a}", credits_note: "صور من ويكيميديا كومنز، تراخيص حرة، بحجم مصغّر." });
+
+// Clés ajoutées : taux de change réels.
+Object.assign(I18N.fr, { fx_source: "Taux : {p}, mis à jour le {d}.", fx_official: "Taux officiel : le taux du marché parallèle en Algérie peut être très différent.", budget_equiv: "≈ {v} au taux du jour" });
+Object.assign(I18N.en, { fx_source: "Rate: {p}, updated {d}.", fx_official: "Official rate: the parallel market rate in Algeria can be very different.", budget_equiv: "≈ {v} at today’s rate" });
+Object.assign(I18N.es, { fx_source: "Tipo: {p}, actualizado el {d}.", fx_official: "Tipo oficial: el tipo del mercado paralelo en Argelia puede ser muy distinto.", budget_equiv: "≈ {v} al cambio de hoy" });
+Object.assign(I18N.de, { fx_source: "Kurs: {p}, aktualisiert am {d}.", fx_official: "Offizieller Kurs: Der Parallelmarktkurs in Algerien kann stark abweichen.", budget_equiv: "≈ {v} zum heutigen Kurs" });
+Object.assign(I18N.it, { fx_source: "Cambio: {p}, aggiornato il {d}.", fx_official: "Cambio ufficiale: il cambio del mercato parallelo in Algeria può essere molto diverso.", budget_equiv: "≈ {v} al cambio di oggi" });
+Object.assign(I18N.ar, { fx_source: "السعر: {p}، تم التحديث في {d}.", fx_official: "سعر رسمي: قد يختلف سعر السوق الموازية في الجزائر كثيرًا.", budget_equiv: "≈ {v} بسعر اليوم" });
+Object.assign(I18N.fr, { budget_equiv_sample: "≈ {v} (ordre de grandeur)" });
+Object.assign(I18N.en, { budget_equiv_sample: "≈ {v} (rough estimate)" });
+Object.assign(I18N.es, { budget_equiv_sample: "≈ {v} (orientativo)" });
+Object.assign(I18N.de, { budget_equiv_sample: "≈ {v} (grober Richtwert)" });
+Object.assign(I18N.it, { budget_equiv_sample: "≈ {v} (stima indicativa)" });
+Object.assign(I18N.ar, { budget_equiv_sample: "≈ {v} (تقدير تقريبي)" });
