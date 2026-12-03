@@ -103,7 +103,7 @@ Object.assign(I18N.fr, { fl_title: "Vols", fl_need_dates: "Choisissez vos dates 
   fl_out: "Aller", fl_back: "Retour", test_data: "Test Amadeus, non réel", fl_note: "Prix au moment de la recherche, à confirmer auprès de la compagnie.",
   account: "Compte", email: "E-mail", password: "Mot de passe (8 caractères min.)", sign_in: "Se connecter", sign_up: "Créer un compte",
   sign_out: "Se déconnecter", sync_now: "Synchroniser", synced_at: "Synchronisé à {t}", acct_signed: "Connecté : {e}",
-  acct_offline: "Comptes indisponibles (serveur non lancé) : vos voyages restent sur cet appareil.",
+  acct_offline: "Serveur injoignable (hors ligne ou non lancé) : vos voyages restent sur cet appareil.",
   acct_local: "Sans compte, vos voyages restent sur cet appareil.", err_bad_credentials: "E-mail ou mot de passe incorrect.",
   err_email_taken: "Un compte existe déjà avec cet e-mail.", err_bad_email: "Adresse e-mail invalide.", err_bad_password: "Mot de passe trop court (8 caractères min.).",
   err_too_many: "Trop de tentatives, réessayez plus tard.", err_generic: "Échec, réessayez.", delete_trip: "Supprimer ce voyage",
@@ -116,7 +116,7 @@ Object.assign(I18N.en, { fl_title: "Flights", fl_need_dates: "Pick your dates (s
   fl_out: "Outbound", fl_back: "Return", test_data: "Amadeus test, not real", fl_note: "Prices at search time, to be confirmed with the airline.",
   account: "Account", email: "Email", password: "Password (8 characters min.)", sign_in: "Sign in", sign_up: "Create account",
   sign_out: "Sign out", sync_now: "Sync", synced_at: "Synced at {t}", acct_signed: "Signed in: {e}",
-  acct_offline: "Accounts unavailable (server not running): your trips stay on this device.",
+  acct_offline: "Server unreachable (offline or not running): your trips stay on this device.",
   acct_local: "Without an account, your trips stay on this device.", err_bad_credentials: "Wrong email or password.",
   err_email_taken: "An account already exists with this email.", err_bad_email: "Invalid email address.", err_bad_password: "Password too short (8 characters min.).",
   err_too_many: "Too many attempts, try again later.", err_generic: "Failed, please try again.", delete_trip: "Delete this trip",
@@ -129,7 +129,7 @@ Object.assign(I18N.es, { fl_title: "Vuelos", fl_need_dates: "Elige tus fechas (p
   fl_out: "Ida", fl_back: "Vuelta", test_data: "Prueba Amadeus, no real", fl_note: "Precios en el momento de la búsqueda, a confirmar con la aerolínea.",
   account: "Cuenta", email: "Correo electrónico", password: "Contraseña (mín. 8 caracteres)", sign_in: "Iniciar sesión", sign_up: "Crear cuenta",
   sign_out: "Cerrar sesión", sync_now: "Sincronizar", synced_at: "Sincronizado a las {t}", acct_signed: "Sesión iniciada: {e}",
-  acct_offline: "Cuentas no disponibles (servidor no iniciado): tus viajes se quedan en este dispositivo.",
+  acct_offline: "Servidor inaccesible (sin conexión o no iniciado): tus viajes se quedan en este dispositivo.",
   acct_local: "Sin cuenta, tus viajes se quedan en este dispositivo.", err_bad_credentials: "Correo o contraseña incorrectos.",
   err_email_taken: "Ya existe una cuenta con este correo.", err_bad_email: "Correo electrónico no válido.", err_bad_password: "Contraseña demasiado corta (mín. 8 caracteres).",
   err_too_many: "Demasiados intentos, inténtalo más tarde.", err_generic: "Error, inténtalo de nuevo.", delete_trip: "Eliminar este viaje",
@@ -142,7 +142,7 @@ Object.assign(I18N.de, { fl_title: "Flüge", fl_need_dates: "Wähle deine Daten 
   fl_out: "Hinflug", fl_back: "Rückflug", test_data: "Amadeus-Test, nicht echt", fl_note: "Preise zum Zeitpunkt der Suche, bei der Airline bestätigen.",
   account: "Konto", email: "E-Mail", password: "Passwort (mind. 8 Zeichen)", sign_in: "Anmelden", sign_up: "Konto erstellen",
   sign_out: "Abmelden", sync_now: "Synchronisieren", synced_at: "Synchronisiert um {t}", acct_signed: "Angemeldet: {e}",
-  acct_offline: "Konten nicht verfügbar (Server nicht gestartet): deine Reisen bleiben auf diesem Gerät.",
+  acct_offline: "Server nicht erreichbar (offline oder nicht gestartet): deine Reisen bleiben auf diesem Gerät.",
   acct_local: "Ohne Konto bleiben deine Reisen auf diesem Gerät.", err_bad_credentials: "E-Mail oder Passwort falsch.",
   err_email_taken: "Mit dieser E-Mail gibt es bereits ein Konto.", err_bad_email: "Ungültige E-Mail-Adresse.", err_bad_password: "Passwort zu kurz (mind. 8 Zeichen).",
   err_too_many: "Zu viele Versuche, später erneut versuchen.", err_generic: "Fehlgeschlagen, bitte erneut versuchen.", delete_trip: "Diese Reise löschen",
@@ -155,7 +155,7 @@ Object.assign(I18N.it, { fl_title: "Voli", fl_need_dates: "Scegli le date (passo
   fl_out: "Andata", fl_back: "Ritorno", test_data: "Test Amadeus, non reale", fl_note: "Prezzi al momento della ricerca, da confermare con la compagnia.",
   account: "Account", email: "E-mail", password: "Password (min. 8 caratteri)", sign_in: "Accedi", sign_up: "Crea account",
   sign_out: "Esci", sync_now: "Sincronizza", synced_at: "Sincronizzato alle {t}", acct_signed: "Connesso: {e}",
-  acct_offline: "Account non disponibili (server non avviato): i tuoi viaggi restano su questo dispositivo.",
+  acct_offline: "Server non raggiungibile (offline o non avviato): i tuoi viaggi restano su questo dispositivo.",
   acct_local: "Senza account, i tuoi viaggi restano su questo dispositivo.", err_bad_credentials: "E-mail o password errate.",
   err_email_taken: "Esiste già un account con questa e-mail.", err_bad_email: "Indirizzo e-mail non valido.", err_bad_password: "Password troppo corta (min. 8 caratteri).",
   err_too_many: "Troppi tentativi, riprova più tardi.", err_generic: "Operazione non riuscita, riprova.", delete_trip: "Elimina questo viaggio",
@@ -168,7 +168,7 @@ Object.assign(I18N.ar, { fl_title: "الرحلات الجوية", fl_need_dates:
   fl_out: "ذهاب", fl_back: "عودة", test_data: "اختبار Amadeus، غير حقيقي", fl_note: "الأسعار وقت البحث، يجب تأكيدها لدى شركة الطيران.",
   account: "الحساب", email: "البريد الإلكتروني", password: "كلمة المرور (8 أحرف على الأقل)", sign_in: "تسجيل الدخول", sign_up: "إنشاء حساب",
   sign_out: "تسجيل الخروج", sync_now: "مزامنة", synced_at: "تمت المزامنة في {t}", acct_signed: "متصل: {e}",
-  acct_offline: "الحسابات غير متاحة (الخادم غير مشغّل): تبقى رحلاتك على هذا الجهاز.",
+  acct_offline: "تعذّر الوصول إلى الخادم (غير متصل أو غير مشغّل): تبقى رحلاتك على هذا الجهاز.",
   acct_local: "بدون حساب، تبقى رحلاتك على هذا الجهاز.", err_bad_credentials: "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
   err_email_taken: "يوجد حساب بهذا البريد الإلكتروني.", err_bad_email: "بريد إلكتروني غير صالح.", err_bad_password: "كلمة المرور قصيرة جدًا (8 أحرف على الأقل).",
   err_too_many: "محاولات كثيرة، حاول لاحقًا.", err_generic: "فشلت العملية، حاول مجددًا.", delete_trip: "حذف هذه الرحلة",
@@ -204,3 +204,11 @@ Object.assign(I18N.es, {"it_arrive": "Llegada e instalación", "it_leave": "Últ
 Object.assign(I18N.de, {"it_arrive": "Ankunft und Check-in", "it_leave": "Letzter Besuch und Abreise", "it_free": "Freier Tag", "it_free_s": "Erholung, Shopping oder ein Ausflug nach Wahl.", "it_capped": "Reiseplan für die ersten {n} Tage.", "it_note": "Vorgeschlagener Reiseplan: echte Orte; Öffnungszeiten und Preise vorher prüfen.", "budget_ppd": "≈ {v} pro Person und Tag ({d} Tage · {p} Reisende)"});
 Object.assign(I18N.it, {"it_arrive": "Arrivo e sistemazione", "it_leave": "Ultima visita e partenza", "it_free": "Giornata libera", "it_free_s": "Riposo, shopping o un'escursione a scelta.", "it_capped": "Itinerario proposto per i primi {n} giorni.", "it_note": "Itinerario suggerito: luoghi reali; verifica orari e prezzi prima di partire.", "budget_ppd": "≈ {v} a persona al giorno ({d} giorni · {p} viaggiatori)"});
 Object.assign(I18N.ar, {"it_arrive": "الوصول والإقامة", "it_leave": "زيارة أخيرة والمغادرة", "it_free": "يوم حر", "it_free_s": "راحة أو تسوق أو نزهة من اختيارك.", "it_capped": "برنامج مقترح لأول {n} يومًا.", "it_note": "برنامج مقترح: أماكن حقيقية؛ تحقق من المواعيد والأسعار قبل السفر.", "budget_ppd": "≈ {v} للشخص في اليوم ({d} أيام · {p} مسافرين)"});
+
+// Clés ajoutées : mot de passe oublié, vérification d'e-mail.
+Object.assign(I18N.fr, {"forgot": "Mot de passe oublié ?", "forgot_sent": "Si un compte existe pour cet e-mail, un lien vient d’être envoyé.", "reset_title": "Choisissez un nouveau mot de passe.", "reset_save": "Enregistrer", "reset_done": "Mot de passe modifié", "unverified": "E-mail non vérifié.", "resend": "Renvoyer le lien", "verify_sent": "Lien de vérification envoyé.", "verified": "E-mail vérifié", "err_bad_token": "Lien invalide ou expiré.", "err_mail_not_configured": "Envoi d’e-mails non configuré sur le serveur."});
+Object.assign(I18N.en, {"forgot": "Forgot password?", "forgot_sent": "If an account exists for this email, a link has been sent.", "reset_title": "Choose a new password.", "reset_save": "Save", "reset_done": "Password changed", "unverified": "Email not verified.", "resend": "Resend link", "verify_sent": "Verification link sent.", "verified": "Email verified", "err_bad_token": "Invalid or expired link.", "err_mail_not_configured": "Email sending is not configured on the server."});
+Object.assign(I18N.es, {"forgot": "¿Olvidaste la contraseña?", "forgot_sent": "Si existe una cuenta con este correo, se ha enviado un enlace.", "reset_title": "Elige una nueva contraseña.", "reset_save": "Guardar", "reset_done": "Contraseña cambiada", "unverified": "Correo no verificado.", "resend": "Reenviar enlace", "verify_sent": "Enlace de verificación enviado.", "verified": "Correo verificado", "err_bad_token": "Enlace no válido o caducado.", "err_mail_not_configured": "El envío de correos no está configurado en el servidor."});
+Object.assign(I18N.de, {"forgot": "Passwort vergessen?", "forgot_sent": "Falls ein Konto mit dieser E-Mail existiert, wurde ein Link gesendet.", "reset_title": "Wähle ein neues Passwort.", "reset_save": "Speichern", "reset_done": "Passwort geändert", "unverified": "E-Mail nicht bestätigt.", "resend": "Link erneut senden", "verify_sent": "Bestätigungslink gesendet.", "verified": "E-Mail bestätigt", "err_bad_token": "Ungültiger oder abgelaufener Link.", "err_mail_not_configured": "E-Mail-Versand ist auf dem Server nicht eingerichtet."});
+Object.assign(I18N.it, {"forgot": "Password dimenticata?", "forgot_sent": "Se esiste un account con questa e-mail, è stato inviato un link.", "reset_title": "Scegli una nuova password.", "reset_save": "Salva", "reset_done": "Password modificata", "unverified": "E-mail non verificata.", "resend": "Invia di nuovo il link", "verify_sent": "Link di verifica inviato.", "verified": "E-mail verificata", "err_bad_token": "Link non valido o scaduto.", "err_mail_not_configured": "L’invio di e-mail non è configurato sul server."});
+Object.assign(I18N.ar, {"forgot": "نسيت كلمة المرور؟", "forgot_sent": "إذا كان هناك حساب بهذا البريد، فقد أُرسل رابط.", "reset_title": "اختر كلمة مرور جديدة.", "reset_save": "حفظ", "reset_done": "تم تغيير كلمة المرور", "unverified": "البريد الإلكتروني غير مؤكد.", "resend": "إعادة إرسال الرابط", "verify_sent": "تم إرسال رابط التأكيد.", "verified": "تم تأكيد البريد الإلكتروني", "err_bad_token": "رابط غير صالح أو منتهي الصلاحية.", "err_mail_not_configured": "إرسال البريد غير مُعدّ على الخادم."});

@@ -359,37 +359,63 @@
   }
 
   /* ---------- Compte et synchronisation (backend facultatif) ---------- */
-  const acct = { available: false, user: null, lastSync: 0, busy: false, err: "" };
+  const acct = { available: false, user: null, mail: false, lastSync: 0, busy: false, err: "", resetToken: null };
   const errMsg = e => { const k = "err_" + (e && e.code); return I18N.fr[k] ? t(k) : t("err_generic"); };
   function renderAccount() {
     const box = $("#account"); if (!box) return;
     const typed = { email: ($("input[name=email]", box) || {}).value || "", pw: ($("input[name=password]", box) || {}).value || "" };
     const err = '<p class="err small" role="alert">' + esc(acct.err) + "</p>";
     if (!acct.available) { box.innerHTML = '<p class="muted small" style="margin:0">' + t("acct_offline") + "</p>"; return; }
+    if (acct.resetToken) {  // arrivé par le lien « mot de passe oublié » reçu par e-mail
+      box.innerHTML = '<form novalidate><p class="small" style="margin:0">' + t("reset_title") + "</p>" +
+        '<input name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="' + esc(t("password")) + '" aria-label="' + esc(t("password")) + '">' + err +
+        '<div class="row"><button type="button" class="btn ghost" data-act="cancel">' + t("back") + '</button><button type="submit" class="btn gold">' + t("reset_save") + "</button></div></form>";
+      const form = $("form", box);
+      form.onsubmit = async e => {
+        e.preventDefault(); $$("button", form).forEach(b => b.disabled = true);
+        try { acct.user = await Services.call("account", "reset", { token: acct.resetToken, password: form.password.value }); acct.resetToken = null; acct.err = ""; toast(t("reset_done")); doSync(); }
+        catch (er) { acct.err = errMsg(er); if (er && er.code === "bad_token") acct.resetToken = null; }
+        renderAccount();
+      };
+      $("[data-act=cancel]", form).onclick = () => { acct.resetToken = null; acct.err = ""; renderAccount(); };
+      return;
+    }
     if (!acct.user) {
       box.innerHTML = '<form novalidate><input name="email" type="email" inputmode="email" autocomplete="username" required placeholder="' + esc(t("email")) + '" aria-label="' + esc(t("email")) + '">' +
         '<input name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="' + esc(t("password")) + '" aria-label="' + esc(t("password")) + '">' + err +
         '<div class="row"><button type="button" class="btn ghost" data-act="register">' + t("sign_up") + '</button><button type="submit" class="btn gold" data-act="login">' + t("sign_in") + "</button></div>" +
+        (acct.mail ? '<button type="button" class="btn text" data-act="forgot">' + t("forgot") + "</button>" : "") +
         '<p class="muted small" style="margin:0">' + t("acct_local") + "</p></form>";
       $("input[name=email]", box).value = typed.email; $("input[name=password]", box).value = typed.pw;
       const form = $("form", box);
       const submit = act => async () => {
         const email = form.email.value.trim(), password = form.password.value;
         acct.busy = true; $$("button", form).forEach(b => b.disabled = true);
-        try { acct.user = await Services.call("account", act, { email, password }); acct.err = ""; }
+        try { acct.user = await Services.call("account", act, { email, password, lang }); acct.err = ""; }
         catch (e) { acct.err = errMsg(e); }
         acct.busy = false; renderAccount();
         if (acct.user) { toast(t("acct_signed").replace("{e}", acct.user.email)); doSync(); }
       };
       form.onsubmit = e => { e.preventDefault(); submit("login")(); };
       $("[data-act=register]", form).onclick = submit("register");
+      const fg = $("[data-act=forgot]", form);
+      if (fg) fg.onclick = async () => {
+        const email = form.email.value.trim();
+        if (!email) { acct.err = t("err_bad_email"); renderAccount(); return; }
+        try { await Services.call("account", "forgot", { email, lang }); acct.err = ""; toast(t("forgot_sent")); }
+        catch (e) { acct.err = errMsg(e); }
+        renderAccount();
+      };
       return;
     }
     const at = acct.lastSync ? t("synced_at").replace("{t}", new Intl.DateTimeFormat(lang, { hour: "2-digit", minute: "2-digit" }).format(acct.lastSync)) : "";
     box.innerHTML = '<div class="who"><b>' + esc(t("acct_signed").replace("{e}", acct.user.email)) + '</b><span class="muted small">' + esc(at) + "</span></div>" + err +
+      (acct.mail && acct.user.verified === false ? '<p class="small unverified">' + t("unverified") + ' <button class="btn text" data-act="resend">' + t("resend") + "</button></p>" : "") +
       '<div class="row"><button class="btn gold" data-act="sync"' + (acct.busy ? " disabled" : "") + ">" + t("sync_now") + '</button><button class="btn ghost" data-act="logout">' + t("sign_out") + "</button></div>" +
       '<button class="btn text" data-act="delete">' + t("delete_account") + "</button>";
     $("[data-act=sync]", box).onclick = doSync;
+    const rs = $("[data-act=resend]", box);
+    if (rs) rs.onclick = async () => { try { await Services.call("account", "resendVerification", { lang }); toast(t("verify_sent")); } catch (e) { acct.err = errMsg(e); renderAccount(); } };
     $("[data-act=logout]", box).onclick = async () => { await Services.call("account", "logout"); acct.user = null; acct.lastSync = 0; acct.err = ""; renderAccount(); };
     $("[data-act=delete]", box).onclick = async () => {
       if (!confirm(t("confirm_delete"))) return;
@@ -416,8 +442,22 @@
   }
   async function initAccount() {
     const st = await Services.call("account", "status").catch(() => ({ available: false, user: null }));
-    acct.available = st.available; acct.user = st.user; renderAccount();
+    acct.available = st.available; acct.user = st.user; acct.mail = st.mail; renderAccount();
     if (acct.user) doSync();
+    handleEmailLink();
+  }
+  window.addEventListener("hashchange", handleEmailLink);
+  // Retour du réseau : on revérifie le serveur et on resynchronise.
+  window.addEventListener("online", () => { Api.resetHealth(); initAccount(); });
+  // Liens reçus par e-mail : #verify=<jeton> ou #reset=<jeton> (retirés de l'adresse aussitôt lus).
+  async function handleEmailLink() {
+    const m = /^#(verify|reset)=([\w-]{20,})$/.exec(location.hash);
+    if (!m || !acct.available) return;
+    history.replaceState(null, "", location.pathname + location.search);
+    if (m[1] === "reset") { acct.resetToken = m[2]; acct.err = ""; renderAccount(); go("profile"); return; }
+    try { await Services.call("account", "verify", { token: m[2] }); if (acct.user) acct.user.verified = true; toast(t("verified")); }
+    catch (e) { toast(errMsg(e)); }
+    renderAccount();
   }
 
   /* ---------- Visa : statut indicatif + lien officiel ---------- */
@@ -495,5 +535,7 @@
 
   /* ---------- Init ---------- */
   applyTheme(); showStep(); applyLang(); observeReveals(); initAccount();
+  // Mode hors ligne (PWA) : seulement en http(s), pas en ouvrant le fichier directement.
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
   requestAnimationFrame(moveIndicator);
 })();

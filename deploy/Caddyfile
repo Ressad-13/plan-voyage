@@ -1,0 +1,11 @@
+# Caddy : HTTPS automatique (certificat Let's Encrypt) devant le backend.
+# Remplacer le domaine, puis : caddy run --config deploy/Caddyfile
+plan-voyage.exemple.com {
+	encode gzip zstd
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Frame-Options "DENY"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+	}
+	reverse_proxy 127.0.0.1:8080
+}

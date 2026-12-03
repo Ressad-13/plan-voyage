@@ -9,6 +9,7 @@ python3 server/app.py           # front + backend (comptes, synchro, vols) → h
 python3 -m http.server 8080     # front seul : mode local, tout reste sur l'appareil
 python3 -m unittest server/test_app.py   # tests du backend
 ```
+Mise en ligne (HTTPS, e-mails, sauvegardes, Docker) : voir `server/README.md`.
 Configuration du backend (clés Amadeus, base, CORS) : voir `server/README.md`.
 
 ## Structure
@@ -16,11 +17,14 @@ Configuration du backend (clés Amadeus, base, CORS) : voir `server/README.md`.
 - `css/styles.css` : design system (sombre/clair, verre dépoli, animations, RTL)
 - `js/app.js` : navigation, transitions, formulaire, budget animé, fiche destination
 - `js/i18n.js` : traductions (ajouter une langue = un bloc + son code dans `LANGS`)
-- `js/data.js` : destinations et budget d'EXEMPLE
+- `js/data.js` : destinations, crédits photos, liens visa officiels, liste des pays
+- `js/places.js` : lieux réels de chaque destination (6 langues), pour l'itinéraire
 - `js/services/` : un fichier par service, tous remplaçables via `Services.register(nom, fournisseur)`
 - `js/services/api.js` : client du backend ; détecte s'il est présent (`/api/health`), sinon mode local
 - `server/app.py` : backend Python standard (SQLite) : comptes, synchronisation des voyages, proxy Amadeus
-- `assets/photos/` : photos libres de droits + `CREDITS.md`
+- `assets/photos/` : photos libres de droits + `CREDITS.md` ; `assets/icons/` : icônes de l'app
+- `sw.js` + `manifest.webmanifest` : installation sur l'écran d'accueil et ouverture hors connexion
+- `Dockerfile`, `deploy/` : mise en production (HTTPS avec Caddy, systemd, sauvegardes)
 
 ## Services
 | Service | État actuel | Pour passer en réel |
@@ -29,7 +33,7 @@ Configuration du backend (clés Amadeus, base, CORS) : voir `server/README.md`.
 | `stays` | liens de recherche réels Booking.com (hôtels) et Airbnb (villas) | API partenaires pour prix et disponibilités |
 | `maps` | lien Google Maps + carte 3D intégrée (MapLibre, tuiles OpenStreetMap, usage léger) | style de carte dédié ou fournisseur de tuiles commercial en production |
 | `fx` | vrais taux quotidiens : ExchangeRate-API (open.er-api.com, couvre le DZD), secours currency-api (jsDelivr), dernier taux en cache ; sinon valeur d'exemple étiquetée | déjà branché ; source payante ou banque centrale si besoin |
-| `visa` | toujours « à vérifier », aucune donnée officielle embarquée | API visa ou base officielle |
+| `visa` | jeu de données ouvert Passport Index Data (fév. 2026, non officiel) étiqueté « Indicatif » + lien vers le site officiel du pays | API visa payante si besoin |
 | `flights` | prix et horaires via Amadeus (appelé par le backend, clés côté serveur) ; repli : lien Google Flights | accès Amadeus Enterprise (voir ci-dessous) |
 | `account` | comptes + synchronisation via `server/app.py` ; sans backend, voyages sur l'appareil | HTTPS, e-mail de vérification |
 
@@ -46,7 +50,17 @@ Photos réelles de Wikimedia Commons (licences CC BY-SA), redimensionnées à 12
 lien) est affiché sur chaque photo et dans Profil → Crédits photos ; détails dans `assets/photos/CREDITS.md`.
 Pour changer une photo : déposer le `.jpg`, changer `photo` dans `js/data.js` et mettre à jour `PHOTO_CREDITS`.
 
+## Itinéraire et budget
+L'itinéraire compte un jour par date du séjour (14 au maximum) : arrivée, visites choisies parmi 8 lieux réels par
+destination selon les centres d'intérêt, journées libres, départ. Aucun horaire ni tarif n'est inventé.
+Le budget affiche le montant par personne et par jour et son équivalent dans la devise de la destination ;
+la répartition par poste reste indicative (étiquetée).
+
+## Hors ligne
+Après une première visite, l'app s'ouvre sans réseau (service worker) ; taux de change et visa utilisent leur
+dernier résultat, toujours affiché avec sa date. Les comptes et la recherche de vols demandent le réseau.
+
 ## Prochaines étapes
-- Obtenir un accès Amadeus Enterprise (ou autre fournisseur de vols) et le configurer côté serveur
-- Fournisseur visa fiable
-- Backend en production : HTTPS, vérification d'e-mail, mot de passe oublié, sauvegardes
+- Obtenir un accès Amadeus Enterprise (ou un autre fournisseur de vols) et le configurer côté serveur
+- Mettre en ligne : domaine, serveur, compte SMTP (voir `server/README.md`)
+- Ajouter des destinations : une entrée dans `js/data.js`, ses lieux dans `js/places.js`, sa photo créditée

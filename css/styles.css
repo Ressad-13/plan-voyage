@@ -210,3 +210,4 @@ button{cursor:pointer;border:0;background:none}
 .place .pn{color:var(--gold);font-weight:500}
 .center{text-align:center}
 #budgetPpd{margin:-12px 0 22px}
+.unverified{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 0;color:var(--gold)}

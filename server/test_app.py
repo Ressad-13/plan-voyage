@@ -114,6 +114,50 @@ class BackendTest(unittest.TestCase):
         self.assertEqual(self.call("POST", "/api/auth/register", {"email": "b@exemple.com", "password": "court"})[1]["error"], "bad_password")
         self.assertEqual(self.call("GET", "/api/flights/search?origin=DJ&destination=JTR&departureDate=2027-05-02")[0], 400)
 
+    def test_email_verify_and_reset(self):
+        sent = []
+        m = self.app.MAILER
+        old = (m.dev, m.send_async)
+        m.dev, m.send_async = True, lambda to, subj, text: sent.append((to, subj, text))
+        try:
+            self.assertTrue(self.call("GET", "/api/health")[1]["mail"])
+            s, j = self.call("POST", "/api/auth/register", {"email": "c@exemple.com", "password": "motdepasse1", "lang": "en"})
+            tok = j["token"]
+            self.assertFalse(j["user"]["verified"])
+            to, subj, text = sent[-1]
+            self.assertEqual((to, subj), ("c@exemple.com", "Plan Voyage: confirm your email"))
+            vtok = text.split("#verify=")[1].split()[0]
+            self.assertEqual(self.call("POST", "/api/auth/verify", {"token": vtok})[0], 200)
+            self.assertEqual(self.call("POST", "/api/auth/verify", {"token": vtok})[1]["error"], "bad_token")  # usage unique
+            self.assertTrue(self.call("GET", "/api/me", token=tok)[1]["user"]["verified"])
+
+            # Mot de passe oublié : même réponse pour un e-mail inconnu, aucun e-mail envoyé.
+            n = len(sent)
+            self.assertEqual(self.call("POST", "/api/auth/forgot", {"email": "inconnu@exemple.com"}), (200, {"ok": True}))
+            self.assertEqual(len(sent), n)
+            self.assertEqual(self.call("POST", "/api/auth/forgot", {"email": "c@exemple.com", "lang": "fr"})[0], 200)
+            rtok = sent[-1][2].split("#reset=")[1].split()[0]
+            self.assertTrue(sent[-1][2].count("http://localhost:"))  # jamais l'en-tête Host
+            self.assertEqual(self.call("POST", "/api/auth/reset", {"token": rtok, "password": "court"})[1]["error"], "bad_password")
+            s, j = self.call("POST", "/api/auth/reset", {"token": rtok, "password": "nouveaumdp1"})
+            self.assertEqual(s, 200)
+            self.assertEqual(self.call("GET", "/api/me", token=tok)[0], 401)  # anciennes sessions fermées
+            self.assertEqual(self.call("POST", "/api/auth/login", {"email": "c@exemple.com", "password": "nouveaumdp1"})[0], 200)
+            self.assertEqual(self.call("POST", "/api/auth/reset", {"token": rtok, "password": "autremdp12"})[1]["error"], "bad_token")
+        finally:
+            m.dev, m.send_async = old
+
+    def test_mail_disabled(self):
+        self.assertEqual(self.call("POST", "/api/auth/forgot", {"email": "x@exemple.com"})[1]["error"], "mail_not_configured")
+
+    def test_backup(self):
+        dest = os.path.join(self.tmp, "sauvegarde.db")
+        self.app.backup(dest)
+        import sqlite3
+        c = sqlite3.connect(dest)
+        self.assertIn("users", [r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")])
+        c.close()
+
     def test_flights_proxy(self):
         s, j = self.call("GET", "/api/flights/locations?keyword=Djerba")
         self.assertEqual(j["locations"][0]["iata"], "DJE")
