@@ -539,6 +539,7 @@
   /* ---------- Init ---------- */
   applyTheme(); showStep(); applyLang(); observeReveals(); initAccount();
   // Mode hors ligne (PWA) : seulement en http(s), pas en ouvrant le fichier directement.
-  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
+  // (try : dans un cadre isolé, par ex. une visionneuse, l'accès au service worker peut lever une erreur.)
+  try { if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {}
   requestAnimationFrame(moveIndicator);
 })();
