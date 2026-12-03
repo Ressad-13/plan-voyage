@@ -15,6 +15,7 @@ Application mobile-first (iPhone en priorité), HTML/CSS/JS pur, sans build. Lan
 - Change : taux officiels (ExchangeRate-API, secours currency-api), source et date affichées ; pour le DZD, toujours signaler que le marché parallèle peut différer.
 - Visa : jeu de données non officiel → étiquette « Indicatif », date des données et lien vers le site officiel.
 - Hors ligne : `sw.js` ne met jamais en cache /api/ ni les API externes ; augmenter `VERSION` à chaque mise en production.
+- Sécurité : CSP dans `index.html` (voir `SECURITY.md`). Toute nouvelle API ou nouveau CDN doit y être ajouté ; bibliothèques externes avec empreinte SRI.
 - E-mails : liens construits avec `PV_PUBLIC_URL`, jamais avec l'en-tête Host.
 - Photos : chaque photo a son crédit dans `PHOTO_CREDITS` (`js/data.js`) et `assets/photos/CREDITS.md`.
 

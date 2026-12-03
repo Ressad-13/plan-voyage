@@ -3,9 +3,9 @@
 plan-voyage.exemple.com {
 	encode gzip zstd
 	header {
+		# Le serveur Python envoie déjà les autres en-têtes de sécurité ; HSTS n'a de sens qu'en HTTPS, donc ici.
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
-		X-Frame-Options "DENY"
-		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
 	}
 	reverse_proxy 127.0.0.1:8080
 }

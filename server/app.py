@@ -339,8 +339,13 @@ class Handler(SimpleHTTPRequestHandler):
         return full
 
     def end_headers(self):
+        # En-têtes de sécurité (la liste des origines autorisées est dans la CSP de index.html ; voir SECURITY.md).
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Content-Security-Policy", "frame-ancestors 'none'; object-src 'none'; base-uri 'self'")
+        self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=()")
+        self.send_header("Cross-Origin-Opener-Policy", "same-origin")
         if self.path.startswith("/api/"):
             self.send_header("Cache-Control", "no-store")
             origin = self.headers.get("Origin")

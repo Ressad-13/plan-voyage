@@ -135,8 +135,11 @@
     if (window.maplibregl) return Promise.resolve();
     if (mlPromise) return mlPromise;
     mlPromise = new Promise((res, rej) => {
-      const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"; document.head.appendChild(l);
+      // Intégrité (SRI) : le navigateur refuse le fichier s'il ne correspond pas exactement à la version 4.7.1 publiée.
+      const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css";
+      l.integrity = "sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V"; l.crossOrigin = "anonymous"; document.head.appendChild(l);
       const s = document.createElement("script"); s.src = "https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js";
+      s.integrity = "sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj"; s.crossOrigin = "anonymous";
       s.onload = res; s.onerror = () => { mlPromise = null; rej(new Error("map lib")); }; document.head.appendChild(s);
     });
     return mlPromise;

@@ -9,7 +9,7 @@ python3 server/app.py           # front + backend (comptes, synchro, vols) → h
 python3 -m http.server 8080     # front seul : mode local, tout reste sur l'appareil
 python3 -m unittest server/test_app.py   # tests du backend
 ```
-Mise en ligne (HTTPS, e-mails, sauvegardes, Docker) : voir `server/README.md`.
+Mise en ligne (HTTPS, e-mails, sauvegardes, Docker) : voir `server/README.md`. Règles de sécurité : `SECURITY.md`.
 Configuration du backend (clés Amadeus, base, CORS) : voir `server/README.md`.
 
 ## Structure
