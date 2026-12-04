@@ -7,9 +7,13 @@ Rôle :
   * synchronisation des voyages (fusion « dernière modification gagne ») ;
   * proxy vers l'API de vols Amadeus : les clés restent côté serveur, jamais dans le navigateur.
 
-Lancer :  python3 server/app.py            (http://localhost:8080)
+  * e-mails de vérification et de réinitialisation du mot de passe (SMTP).
+
+Lancer :      python3 server/app.py                      (http://localhost:8080)
+Sauvegarder : python3 server/app.py backup [fichier]     (copie cohérente de la base, même en marche)
 Config (variables d'environnement, voir server/README.md) :
-  PORT, PV_DB, PV_ALLOWED_ORIGIN, AMADEUS_CLIENT_ID, AMADEUS_CLIENT_SECRET, AMADEUS_BASE_URL, AMADEUS_ENV
+  PORT, PV_DB, PV_ALLOWED_ORIGIN, PV_PUBLIC_URL, PV_TRUST_PROXY, PV_SMTP_*, PV_MAIL_FROM, PV_DEV_MAIL,
+  AMADEUS_CLIENT_ID, AMADEUS_CLIENT_SECRET, AMADEUS_BASE_URL, AMADEUS_ENV
 """
 import hashlib
 import hmac
@@ -17,6 +21,7 @@ import json
 import os
 import re
 import secrets
+import smtplib
 import sqlite3
 import sys
 import threading
@@ -24,18 +29,23 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from email.message import EmailMessage
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB_PATH = os.environ.get("PV_DB", os.path.join(ROOT, "server", "data", "plan-voyage.db"))
 PORT = int(os.environ.get("PORT", "8080"))
 ALLOWED_ORIGIN = os.environ.get("PV_ALLOWED_ORIGIN", "")  # vide = même origine uniquement
+PUBLIC_URL = os.environ.get("PV_PUBLIC_URL", "").rstrip("/")  # adresse publique, pour les liens des e-mails
+TRUST_PROXY = os.environ.get("PV_TRUST_PROXY") == "1"         # derrière Caddy/nginx : IP réelle via X-Forwarded-For
 
 TOKEN_TTL = 30 * 24 * 3600          # 30 jours
+RESET_TTL = 3600                    # lien « mot de passe oublié » : 1 heure
+VERIFY_TTL = 7 * 24 * 3600          # lien de vérification d'e-mail : 7 jours
 PBKDF2_ITER = 600_000
-MAX_BODY = 1_000_000                # 1 Mo
+MAX_BODY = 4_000_000                # 4 Mo (voyages avec itinéraire et dépenses)
 MAX_TRIPS = 200
-MAX_TRIP_BYTES = 20_000
+MAX_TRIP_BYTES = 40_000             # un voyage : itinéraire, documents, jusqu'à 150 dépenses
 EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]{1,190}\.[^@\s]{2,}$")
 IATA_RE = re.compile(r"^[A-Z]{3}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -69,8 +79,14 @@ def init_db():
           user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, id TEXT NOT NULL,
           updated_at INTEGER NOT NULL, deleted INTEGER NOT NULL DEFAULT 0, data TEXT NOT NULL,
           PRIMARY KEY (user_id, id));
+        CREATE TABLE IF NOT EXISTS email_tokens (
+          token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+          kind TEXT NOT NULL, expires_at INTEGER NOT NULL);
         """
     )
+    cols = [r[1] for r in c.execute("PRAGMA table_info(users)")]
+    if "verified" not in cols:  # migration douce des bases existantes
+        c.execute("ALTER TABLE users ADD COLUMN verified INTEGER NOT NULL DEFAULT 0")
     c.commit()
     c.close()
 
@@ -117,7 +133,113 @@ def rate_limited(key, limit=10, window=600):
         lst = [t for t in _attempts.get(key, []) if now - t < window]
         lst.append(now)
         _attempts[key] = lst
+        if len(_attempts) > 10000:  # la mémoire ne grossit pas sans fin : clés inactives depuis 1 h purgées
+            for k in [k for k, v in _attempts.items() if now - v[-1] > 3600]:
+                del _attempts[k]
         return len(lst) > limit
+
+
+# --------------------------------------------------------------------------- e-mails (SMTP)
+class Mailer:
+    """Envoi SMTP (STARTTLS, ou SSL sur le port 465). Actif si PV_SMTP_HOST, PV_MAIL_FROM (ou PV_SMTP_USER)
+    et PV_PUBLIC_URL sont définis. Sinon désactivé, sauf PV_DEV_MAIL=1 qui écrit les e-mails dans la
+    console (développement uniquement)."""
+
+    def __init__(self):
+        self.host = os.environ.get("PV_SMTP_HOST", "")
+        self.port = int(os.environ.get("PV_SMTP_PORT", "587"))
+        self.user = os.environ.get("PV_SMTP_USER", "")
+        self.password = os.environ.get("PV_SMTP_PASSWORD", "")
+        self.sender = os.environ.get("PV_MAIL_FROM", self.user)
+        self.dev = os.environ.get("PV_DEV_MAIL") == "1"
+
+    @property
+    def enabled(self):
+        # En production, PV_PUBLIC_URL est obligatoire : les liens ne doivent jamais dépendre de l'en-tête Host.
+        return bool(self.host and self.sender and PUBLIC_URL) or self.dev
+
+    def send(self, to, subject, text):
+        if not self.host:
+            if self.dev:
+                sys.stderr.write("\n--- e-mail (PV_DEV_MAIL) à %s ---\n%s\n\n%s\n---\n" % (to, subject, text))
+            return
+        msg = EmailMessage()
+        msg["From"], msg["To"], msg["Subject"] = self.sender, to, subject
+        msg.set_content(text)
+        smtp_cls = smtplib.SMTP_SSL if self.port == 465 else smtplib.SMTP
+        with smtp_cls(self.host, self.port, timeout=20) as smtp:
+            if self.port != 465:
+                smtp.starttls()
+            if self.user:
+                smtp.login(self.user, self.password)
+            smtp.send_message(msg)
+
+    def send_async(self, *a):
+        def run():
+            try:
+                self.send(*a)
+            except Exception as e:  # l'échec d'envoi ne doit pas casser la requête
+                sys.stderr.write("Échec d'envoi d'e-mail : %r\n" % e)
+        threading.Thread(target=run, daemon=True).start()
+
+
+MAILER = Mailer()
+
+# Textes des e-mails dans les 6 langues de l'app. {link} = lien à ouvrir.
+MAILS = {
+    "verify": {
+        "fr": ("Plan Voyage : confirmez votre e-mail", "Bonjour,\n\nConfirmez votre adresse en ouvrant ce lien (valable 7 jours) :\n{link}\n\nSi vous n'avez pas créé de compte, ignorez ce message."),
+        "en": ("Plan Voyage: confirm your email", "Hello,\n\nConfirm your address by opening this link (valid for 7 days):\n{link}\n\nIf you did not create an account, ignore this message."),
+        "es": ("Plan Voyage: confirma tu correo", "Hola:\n\nConfirma tu dirección abriendo este enlace (válido 7 días):\n{link}\n\nSi no has creado una cuenta, ignora este mensaje."),
+        "de": ("Plan Voyage: E-Mail bestätigen", "Hallo,\n\nbestätige deine Adresse über diesen Link (7 Tage gültig):\n{link}\n\nWenn du kein Konto erstellt hast, ignoriere diese Nachricht."),
+        "it": ("Plan Voyage: conferma la tua e-mail", "Ciao,\n\nconferma il tuo indirizzo aprendo questo link (valido 7 giorni):\n{link}\n\nSe non hai creato un account, ignora questo messaggio."),
+        "ar": ("Plan Voyage: أكّد بريدك الإلكتروني", "مرحبًا،\n\nأكّد عنوانك بفتح هذا الرابط (صالح 7 أيام):\n{link}\n\nإذا لم تنشئ حسابًا، تجاهل هذه الرسالة."),
+    },
+    "reset": {
+        "fr": ("Plan Voyage : nouveau mot de passe", "Bonjour,\n\nPour choisir un nouveau mot de passe, ouvrez ce lien (valable 1 heure) :\n{link}\n\nSi vous n'avez rien demandé, ignorez ce message : votre mot de passe ne change pas."),
+        "en": ("Plan Voyage: new password", "Hello,\n\nTo choose a new password, open this link (valid for 1 hour):\n{link}\n\nIf you did not ask for this, ignore this message: your password stays the same."),
+        "es": ("Plan Voyage: nueva contraseña", "Hola:\n\nPara elegir una nueva contraseña, abre este enlace (válido 1 hora):\n{link}\n\nSi no lo has pedido, ignora este mensaje: tu contraseña no cambia."),
+        "de": ("Plan Voyage: neues Passwort", "Hallo,\n\num ein neues Passwort zu wählen, öffne diesen Link (1 Stunde gültig):\n{link}\n\nWenn du das nicht angefordert hast, ignoriere diese Nachricht: dein Passwort bleibt gleich."),
+        "it": ("Plan Voyage: nuova password", "Ciao,\n\nper scegliere una nuova password, apri questo link (valido 1 ora):\n{link}\n\nSe non l'hai richiesto, ignora questo messaggio: la password non cambia."),
+        "ar": ("Plan Voyage: كلمة مرور جديدة", "مرحبًا،\n\nلاختيار كلمة مرور جديدة، افتح هذا الرابط (صالح لمدة ساعة):\n{link}\n\nإذا لم تطلب ذلك، تجاهل هذه الرسالة: كلمة مرورك لا تتغير."),
+    },
+}
+
+
+def mail_link(h, kind, user_id, email, lang):
+    """Crée un jeton à usage unique et envoie le lien {PUBLIC_URL}/#<kind>=<jeton>."""
+    tok = secrets.token_urlsafe(32)
+    ttl = RESET_TTL if kind == "reset" else VERIFY_TTL
+    db().execute("DELETE FROM email_tokens WHERE (user_id=? AND kind=?) OR expires_at<?", (user_id, kind, int(time.time())))
+    db().execute("INSERT INTO email_tokens VALUES (?,?,?,?)", (token_hash(tok), user_id, kind, int(time.time()) + ttl))
+    db().commit()
+    base = PUBLIC_URL or "http://localhost:%d" % PORT  # jamais l'en-tête Host (falsifiable)
+    subject, text = MAILS[kind].get(lang) or MAILS[kind]["fr"]
+    MAILER.send_async(email, subject, text.format(link="%s/#%s=%s" % (base, kind, tok)))
+
+
+def use_email_token(tok, kind):
+    """Consomme un jeton d'e-mail valide ; renvoie l'id utilisateur."""
+    th = token_hash(str(tok))
+    row = db().execute("SELECT user_id FROM email_tokens WHERE token_hash=? AND kind=? AND expires_at>?",
+                       (th, kind, int(time.time()))).fetchone()
+    if not row:
+        raise ApiError(400, "bad_token")
+    db().execute("DELETE FROM email_tokens WHERE token_hash=?", (th,))
+    return row["user_id"]
+
+
+# --------------------------------------------------------------------------- sauvegarde
+def backup(dest=None):
+    """Copie cohérente de la base (API de sauvegarde SQLite), utilisable pendant que le serveur tourne."""
+    dest = dest or os.path.join(os.path.dirname(DB_PATH), "backup-%s.db" % time.strftime("%Y%m%d-%H%M%S"))
+    src = sqlite3.connect(DB_PATH)
+    out = sqlite3.connect(dest)
+    with out:
+        src.backup(out)
+    out.close()
+    src.close()
+    return dest
 
 
 # --------------------------------------------------------------------------- Amadeus (vols)
@@ -220,8 +342,13 @@ class Handler(SimpleHTTPRequestHandler):
         return full
 
     def end_headers(self):
+        # En-têtes de sécurité (la liste des origines autorisées est dans la CSP de index.html ; voir SECURITY.md).
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Content-Security-Policy", "frame-ancestors 'none'; object-src 'none'; base-uri 'self'")
+        self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=()")
+        self.send_header("Cross-Origin-Opener-Policy", "same-origin")
         if self.path.startswith("/api/"):
             self.send_header("Cache-Control", "no-store")
             origin = self.headers.get("Origin")
@@ -245,7 +372,12 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def body(self):
-        n = int(self.headers.get("Content-Length") or 0)
+        try:
+            n = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            raise ApiError(400, "bad_length")
+        if n < 0:
+            raise ApiError(400, "bad_length")
         if n > MAX_BODY:
             raise ApiError(413, "too_large")
         try:
@@ -258,11 +390,18 @@ class Handler(SimpleHTTPRequestHandler):
         if not h.startswith("Bearer "):
             raise ApiError(401, "auth_required")
         row = db().execute(
-            "SELECT u.id, u.email FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash=? AND s.expires_at>?",
+            "SELECT u.id, u.email, u.verified FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash=? AND s.expires_at>?",
             (token_hash(h[7:].strip()), int(time.time()))).fetchone()
         if not row:
             raise ApiError(401, "auth_required")
         return row
+
+    def ip(self):
+        if TRUST_PROXY:
+            fwd = self.headers.get("X-Forwarded-For", "")
+            if fwd:
+                return fwd.split(",")[-1].strip()
+        return self.client_address[0]
 
     # -- routage
     def do_OPTIONS(self):
@@ -320,43 +459,107 @@ class ApiError(Exception):
 
 # --------------------------------------------------------------------------- routes
 def r_health(h, qs):
-    return 200, {"ok": True, "accounts": True,
+    return 200, {"ok": True, "accounts": True, "mail": MAILER.enabled,
                  "flights": AMADEUS.env if AMADEUS.enabled else None}
 
 
-def _credentials(h):
-    b = h.body()
-    email = str(b.get("email", "")).strip().lower()
+def _lang(b):
+    lang = str(b.get("lang", "fr"))[:2]
+    return lang if lang in MAILS["verify"] else "fr"
+
+
+def _new_password(b):
     pw = str(b.get("password", ""))
-    if not EMAIL_RE.match(email):
-        raise ApiError(400, "bad_email")
     if not (8 <= len(pw) <= 200):
         raise ApiError(400, "bad_password")
-    if rate_limited("auth:" + h.client_address[0]) or rate_limited("auth:" + email, limit=8):
+    return pw
+
+
+def _credentials(h, b):
+    email = str(b.get("email", "")).strip().lower()
+    if not EMAIL_RE.match(email):
+        raise ApiError(400, "bad_email")
+    pw = _new_password(b)
+    if rate_limited("auth:" + h.ip()) or rate_limited("auth:" + email, limit=8):
         raise ApiError(429, "too_many")
     return email, pw
 
 
 def r_register(h, qs):
-    email, pw = _credentials(h)
+    b = h.body()
+    email, pw = _credentials(h, b)
     try:
         cur = db().execute("INSERT INTO users (email, pw_hash, created_at) VALUES (?,?,?)",
                            (email, hash_password(pw), int(time.time())))
         db().commit()
     except sqlite3.IntegrityError:
         raise ApiError(409, "email_taken")
-    return 201, {"token": new_session(cur.lastrowid), "user": {"email": email}}
+    if MAILER.enabled:
+        mail_link(h, "verify", cur.lastrowid, email, _lang(b))
+    return 201, {"token": new_session(cur.lastrowid), "user": {"email": email, "verified": False}}
 
 
 def r_login(h, qs):
-    email, pw = _credentials(h)
-    row = db().execute("SELECT id, pw_hash FROM users WHERE email=?", (email,)).fetchone()
+    email, pw = _credentials(h, h.body())
+    row = db().execute("SELECT id, pw_hash, verified FROM users WHERE email=?", (email,)).fetchone()
     if not row:
         check_password(pw, _DUMMY_HASH)
         raise ApiError(401, "bad_credentials")
     if not check_password(pw, row["pw_hash"]):
         raise ApiError(401, "bad_credentials")
-    return 200, {"token": new_session(row["id"]), "user": {"email": email}}
+    return 200, {"token": new_session(row["id"]), "user": {"email": email, "verified": bool(row["verified"])}}
+
+
+def r_forgot(h, qs):
+    """Toujours la même réponse, que l'e-mail existe ou non (pas de divulgation des comptes)."""
+    if not MAILER.enabled:
+        raise ApiError(503, "mail_not_configured")
+    b = h.body()
+    email = str(b.get("email", "")).strip().lower()
+    if not EMAIL_RE.match(email):
+        raise ApiError(400, "bad_email")
+    if rate_limited("forgot:" + h.ip(), limit=5) or rate_limited("forgot:" + email, limit=3):
+        raise ApiError(429, "too_many")
+    row = db().execute("SELECT id FROM users WHERE email=?", (email,)).fetchone()
+    if row:
+        mail_link(h, "reset", row["id"], email, _lang(b))
+    return 200, {"ok": True}
+
+
+def r_reset(h, qs):
+    b = h.body()
+    if rate_limited("reset:" + h.ip(), limit=10):
+        raise ApiError(429, "too_many")
+    pw = _new_password(b)
+    uid = use_email_token(b.get("token", ""), "reset")
+    # Nouveau mot de passe : toutes les sessions sont fermées ; le lien prouve aussi l'e-mail.
+    db().execute("UPDATE users SET pw_hash=?, verified=1 WHERE id=?", (hash_password(pw), uid))
+    db().execute("DELETE FROM sessions WHERE user_id=?", (uid,))
+    db().commit()
+    email = db().execute("SELECT email FROM users WHERE id=?", (uid,)).fetchone()["email"]
+    return 200, {"token": new_session(uid), "user": {"email": email, "verified": True}}
+
+
+def r_verify(h, qs):
+    b = h.body()
+    if rate_limited("verify:" + h.ip(), limit=20):
+        raise ApiError(429, "too_many")
+    uid = use_email_token(b.get("token", ""), "verify")
+    db().execute("UPDATE users SET verified=1 WHERE id=?", (uid,))
+    db().commit()
+    return 200, {"ok": True}
+
+
+def r_resend(h, qs):
+    u = h.user()
+    if not MAILER.enabled:
+        raise ApiError(503, "mail_not_configured")
+    if u["verified"]:
+        return 200, {"ok": True}
+    if rate_limited("resend:%d" % u["id"], limit=3, window=3600):
+        raise ApiError(429, "too_many")
+    mail_link(h, "verify", u["id"], u["email"], _lang(h.body()))
+    return 200, {"ok": True}
 
 
 def r_logout(h, qs):
@@ -368,7 +571,8 @@ def r_logout(h, qs):
 
 
 def r_me(h, qs):
-    return 200, {"user": {"email": h.user()["email"]}}
+    u = h.user()
+    return 200, {"user": {"email": u["email"], "verified": bool(u["verified"])}}
 
 
 def r_delete_me(h, qs):
@@ -392,7 +596,8 @@ def r_sync(h, qs):
     """Reçoit les voyages du client, garde pour chacun la version la plus récente, renvoie l'état fusionné."""
     uid = h.user()["id"]
     incoming = h.body().get("trips", [])
-    if not isinstance(incoming, list) or len(incoming) > MAX_TRIPS:
+    # Le client garde jusqu'à 200 voyages + 100 suppressions : la limite d'envoi en tient compte.
+    if not isinstance(incoming, list) or len(incoming) > MAX_TRIPS * 2:
         raise ApiError(400, "bad_trips")
     conn = db()
     for t in incoming:
@@ -427,7 +632,14 @@ def _amadeus_call(fn, *a):
         raise ApiError(504, "flights_unreachable")
 
 
+def _flights_quota(h):
+    # Chaque recherche consomme le quota du fournisseur : limite par adresse IP.
+    if rate_limited("flights:" + h.ip(), limit=60):
+        raise ApiError(429, "too_many")
+
+
 def r_locations(h, qs):
+    _flights_quota(h)
     kw = qs.get("keyword", "").strip()
     if len(kw) < 2:
         raise ApiError(400, "bad_keyword")
@@ -445,6 +657,7 @@ def r_flights(h, qs):
     if not (IATA_RE.match(o) and IATA_RE.match(d) and DATE_RE.match(d1) and (not d2 or DATE_RE.match(d2))
             and re.match(r"^[A-Z]{3}$", cur)):
         raise ApiError(400, "bad_params")
+    _flights_quota(h)
     offers = _amadeus_call(AMADEUS.offers, o, d, d1, d2, adults, cur)
     return 200, {"offers": offers, "env": AMADEUS.env, "fetchedAt": int(time.time() * 1000)}
 
@@ -454,6 +667,10 @@ ROUTES = {
     ("POST", "/api/auth/register"): r_register,
     ("POST", "/api/auth/login"): r_login,
     ("POST", "/api/auth/logout"): r_logout,
+    ("POST", "/api/auth/forgot"): r_forgot,
+    ("POST", "/api/auth/reset"): r_reset,
+    ("POST", "/api/auth/verify"): r_verify,
+    ("POST", "/api/auth/resend-verification"): r_resend,
     ("GET", "/api/me"): r_me,
     ("DELETE", "/api/me"): r_delete_me,
     ("GET", "/api/trips"): r_trips,
@@ -464,10 +681,14 @@ ROUTES = {
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "backup":
+        print("Sauvegarde : " + backup(sys.argv[2] if len(sys.argv) > 2 else None))
+        return
     init_db()
     srv = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
-    print("Plan Voyage : http://localhost:%d  (vols Amadeus : %s)" %
-          (PORT, AMADEUS.env if AMADEUS.enabled else "non configuré, repli Google Flights"))
+    print("Plan Voyage : http://localhost:%d  (vols Amadeus : %s ; e-mails : %s)" %
+          (PORT, AMADEUS.env if AMADEUS.enabled else "non configuré, repli Google Flights",
+           "SMTP" if MAILER.host else "console (PV_DEV_MAIL)" if MAILER.dev else "désactivés"))
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
