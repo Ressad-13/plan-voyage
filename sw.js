@@ -4,10 +4,10 @@
 //  * API (/api/…), taux, visa, météo, cartes : jamais mis en cache ici (chaque service gère son propre cache
 //    avec la date des données, pour ne jamais présenter une vieille donnée comme actuelle).
 // À chaque mise en production, augmenter VERSION pour vider les anciens caches.
-const VERSION = "pv-2026-12-04";
+const VERSION = "pv-2026-12-04b";
 const SHELL = [
   "./", "index.html", "manifest.webmanifest", "css/styles.css",
-  "js/data.js", "js/places.js", "js/i18n.js", "js/app.js",
+  "js/data.js", "js/airports.js", "js/combobox.js", "js/places.js", "js/i18n.js", "js/app.js",
   "js/services/registry.js", "js/services/api.js", "js/services/weather.js", "js/services/fx.js", "js/services/visa.js",
   "js/services/stays.js", "js/services/maps.js", "js/services/flights.js", "js/services/account.js",
   "assets/photos/hero.jpg", "assets/icons/icon-192.png"

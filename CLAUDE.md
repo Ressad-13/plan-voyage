@@ -9,6 +9,9 @@ Application mobile-first (iPhone en priorité), HTML/CSS/JS pur, sans build. Lan
 - Langues : `js/i18n.js` (FR, EN, ES, DE, IT, AR avec RTL). Toute nouvelle chaîne = une clé dans les 6 langues.
 - Design : fond nuit #0E1A24, accent or #D8B26E, Cormorant Garamond + Inter, cibles tactiles >= 44 px, respect de prefers-reduced-motion.
 - Données d'exemple : `js/data.js` ; lieux réels de l'itinéraire : `js/places.js` (6 langues, aucun horaire ni tarif).
+- Champs avec suggestions : composant `js/combobox.js` (ARIA combobox) ; aéroports du champ Départ : `js/airports.js` (codes IATA réels).
+- Dossier visa Schengen : `VISA_DOCS` et `SCHENGEN` dans `js/data.js` (code des visas de l'UE, source officielle et date affichées).
+- Voyage courant (`current` dans `js/app.js`) : itinéraire modifié, documents cochés et dépenses sont enregistrés dans le voyage et synchronisés.
 - Backend : `server/app.py` (Python standard, SQLite, aucune dépendance). Les clés d'API restent côté serveur (variables d'environnement), jamais dans le front ni dans git.
 - Le front doit toujours fonctionner sans backend (mode local, repli Google Flights).
 - Vols : n'afficher que des résultats d'API, étiquetés « En direct » ou « Test Amadeus, non réel » ; jamais de prix inventé.

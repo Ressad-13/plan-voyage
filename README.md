@@ -21,6 +21,8 @@ Configuration du backend (clés Amadeus, base, CORS) : voir `server/README.md`.
 - `js/i18n.js` : traductions (ajouter une langue = un bloc + son code dans `LANGS`)
 - `js/data.js` : destinations, crédits photos, liens visa officiels, liste des pays
 - `js/places.js` : lieux réels de chaque destination (6 langues), pour l'itinéraire
+- `js/airports.js` : aéroports (codes IATA) pour les suggestions du champ Départ
+- `js/combobox.js` : champs avec suggestions (recherche, destination, nationalité, départ, devise, lieux)
 - `js/services/` : un fichier par service, tous remplaçables via `Services.register(nom, fournisseur)`
 - `js/services/api.js` : client du backend ; détecte s'il est présent (`/api/health`), sinon mode local
 - `server/app.py` : backend Python standard (SQLite) : comptes, synchronisation des voyages, proxy Amadeus
@@ -57,6 +59,15 @@ L'itinéraire compte un jour par date du séjour (14 au maximum) : arrivée, vis
 destination selon les centres d'intérêt, journées libres, départ. Aucun horaire ni tarif n'est inventé.
 Le budget affiche le montant par personne et par jour et son équivalent dans la devise de la destination ;
 la répartition par poste reste indicative (étiquetée).
+
+- **Itinéraire modifiable** (« Modifier ») : monter, descendre (y compris vers le jour voisin), retirer un lieu,
+  ajouter un lieu suggéré ou un lieu de votre choix. Enregistré dans le voyage et synchronisé.
+- **Documents et dossier visa** : pour une destination Schengen avec visa requis, la liste des pièces du code des
+  visas de l'UE (source officielle et date affichées), la période de dépôt (6 mois à 15 jours avant le départ),
+  les frais (90 € par adulte) convertis en DA au taux officiel, le rendez-vous et le voyage exportables en `.ics`.
+- **Dépenses** (écran Budget) : montant dans n'importe quelle devise, converti en DA au taux officiel du jour
+  de la saisie (taux d'exemple étiqueté hors ligne), anneau = part du budget dépensée, et « qui doit quoi »
+  entre voyageurs.
 
 ## Hors ligne
 Après une première visite, l'app s'ouvre sans réseau (service worker) ; taux de change et visa utilisent leur

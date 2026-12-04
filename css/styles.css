@@ -211,3 +211,76 @@ button{cursor:pointer;border:0;background:none}
 .center{text-align:center}
 #budgetPpd{margin:-12px 0 22px}
 .unverified{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 0;color:var(--gold)}
+
+/* Champs avec suggestions (js/combobox.js) */
+.search input{flex:1;min-width:0;height:100%;background:none;border:0;outline:0;font-size:15px}
+.search input::placeholder{color:var(--muted)}
+.search input::-webkit-search-cancel-button{display:none}
+.search:focus-within{border-color:var(--gold)}
+.field input::placeholder{color:var(--muted);font-weight:400}
+.cb-list{list-style:none;margin:6px 0 0;padding:6px;max-height:min(300px,45dvh);overflow:auto;position:relative;z-index:6;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.cb-list[hidden]{display:none}
+.cb-list li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:6px 12px;border-radius:12px;cursor:pointer}
+.cb-list li[aria-selected="true"],.cb-list li:hover{background:rgba(216,178,110,.14)}
+.cb-list b{color:var(--gold);font-weight:600}
+.cb-s{text-align:end;flex:none;max-width:45%}
+
+/* Itinéraire modifiable */
+.itin-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 8px}
+.itin-head h2{margin:0;font-size:26px}
+.itin-head .btn{display:flex;align-items:center;gap:6px;color:var(--gold)}
+.itin-head .btn svg{width:18px;height:18px}
+.day-body{flex:1;min-width:0}
+.itin.editing .day .th{display:none}
+.place-edit{display:flex;align-items:center;gap:2px;border-top:1px solid var(--line)}
+.place-edit:first-of-type{border-top:0}
+.place-edit .place{flex:1;min-width:0;border-top:0}
+.place-edit .pn{overflow-wrap:anywhere}
+.ctrl{display:flex;flex:none}
+.ctrl .icon-btn svg{width:18px;height:18px}
+.it-add{display:flex;align-items:center;gap:8px;margin-top:8px;min-height:44px;padding:0 12px;border:1px dashed var(--line);border-radius:14px}
+.it-add svg{width:18px;height:18px;color:var(--gold);flex:none}
+.it-add input{flex:1;min-width:0;min-height:44px;background:none;border:0;outline:0}
+.it-add:focus-within{border-color:var(--gold)}
+
+/* Documents et dossier visa */
+.docs{padding:14px 16px;margin:18px 0 6px}
+.docs-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.docs-head h2{margin:0;font-size:24px}
+.docs p{margin:8px 0}
+.warn{color:#E8907A}
+.checks{margin:6px 0 10px}
+.check{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check:last-child{border-bottom:0}
+.check input{width:22px;height:22px;accent-color:var(--gold);flex:none;margin:0}
+.check input:checked+span{color:var(--muted);text-decoration:line-through}
+.docs .field{margin-top:8px}
+.docs .field input{max-width:60%}
+.cal-btn{width:100%;margin-top:10px;font-size:14px;text-align:start}
+.docs a{color:var(--gold)}
+
+/* Dépenses */
+.budget-spent{margin:-12px 0 6px;font-weight:500}
+.over{color:#E8907A}
+.donut-fg.over{stroke:#E8907A}
+.bar-fill.over{background:#E8907A}
+.exp-form{display:grid;gap:10px;padding:14px;margin-bottom:6px}
+.exp-form input,.exp-form select,.people input{width:100%;min-height:48px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:transparent;outline:0;color:inherit;font:inherit}
+.exp-form input:focus,.exp-form select:focus,.people input:focus{border-color:var(--gold)}
+.exp-form select{appearance:none;-webkit-appearance:none;cursor:pointer}
+.exp-form select option{color:#1B2630}
+.exp-form .cb-list{margin:0}
+.exp-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.exp{display:flex;align-items:center;gap:8px;padding:8px 4px 8px 14px;margin-top:10px}
+.exp-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.exp-main b{overflow-wrap:anywhere}
+.exp-amt{display:flex;flex-direction:column;align-items:flex-end;text-align:end;flex:none}
+.settle,.people{padding:14px 16px;margin-top:14px}
+.settle h3{margin:0 0 6px;font-size:22px}
+.settle p{margin:6px 0}
+.people summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:500}
+.people input{margin-top:8px}
+/* Fiche fermée : masquée aussi pour le clavier et les lecteurs d'écran (après l'animation de fermeture). */
+.sheet{visibility:hidden;transition:transform .5s var(--ease),visibility 0s linear .5s}
+.sheet.open{visibility:visible;transition:transform .5s var(--ease),visibility 0s}
+.sheet.dragging{transition:none}

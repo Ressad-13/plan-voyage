@@ -56,3 +56,20 @@ window.PHOTO_CREDITS = {
 
 // Nationalités proposées (codes ISO 3166-1 alpha-2, ceux du jeu de données visa). Noms affichés via Intl.DisplayNames.
 window.COUNTRIES = ["AD","AE","AF","AG","AL","AM","AO","AR","AT","AU","AZ","BA","BB","BD","BE","BF","BG","BH","BI","BJ","BN","BO","BR","BS","BT","BW","BY","BZ","CA","CD","CF","CG","CH","CI","CL","CM","CN","CO","CR","CU","CV","CY","CZ","DE","DJ","DK","DM","DO","DZ","EC","EE","EG","ER","ES","ET","FI","FJ","FM","FR","GA","GB","GD","GE","GH","GM","GN","GQ","GR","GT","GW","GY","HK","HN","HR","HT","HU","ID","IE","IL","IN","IQ","IR","IS","IT","JM","JO","JP","KE","KG","KH","KI","KM","KN","KP","KR","KW","KZ","LA","LB","LC","LI","LK","LR","LS","LT","LU","LV","LY","MA","MC","MD","ME","MG","MH","MK","ML","MM","MN","MO","MR","MT","MU","MV","MW","MX","MY","MZ","NA","NE","NG","NI","NL","NO","NP","NR","NZ","OM","PA","PE","PG","PH","PK","PL","PS","PT","PW","PY","QA","RO","RS","RU","RW","SA","SB","SC","SD","SE","SG","SI","SK","SL","SM","SN","SO","SR","SS","ST","SV","SY","SZ","TD","TG","TH","TJ","TL","TM","TN","TO","TR","TT","TV","TW","TZ","UA","UG","US","UY","UZ","VA","VC","VE","VN","VU","WS","XK","YE","ZA","ZM","ZW"];
+
+// Espace Schengen (29 pays, Bulgarie et Roumanie membres à part entière depuis le 1er janvier 2025).
+window.SCHENGEN = ["AT","BE","BG","CH","CZ","DE","DK","EE","ES","FI","FR","GR","HR","HU","IS","IT","LI","LT","LU","LV","MT","NL","NO","PL","PT","RO","SE","SI","SK"];
+
+// Dossier de visa Schengen de court séjour : pièces prévues par le code des visas de l'UE
+// (règlement (CE) n° 810/2009, art. 10 à 16, modifié par le règlement (UE) 2019/1155 ; frais en vigueur
+// depuis le 11 juin 2024). Source officielle affichée dans l'app ; le consulat peut demander d'autres pièces.
+// Clés i18n : "sv_<clé>". "base" = documents utiles pour tout voyage (clés "doc_<clé>").
+window.VISA_DOCS = {
+  source: "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy/applying-schengen-visa_en",
+  checkedAt: "2026-12-04",
+  feeEur: 90,                    // adulte ; 45 € de 6 à 12 ans ; gratuit avant 6 ans
+  earliestDays: 183,             // dépôt au plus tôt 6 mois avant le départ
+  latestDays: 15,                // et au plus tard 15 jours avant
+  schengen: ["form", "passport", "photo", "insurance", "travel", "stay", "means", "purpose", "fee", "appt"],
+  base: ["passport", "insurance", "tickets", "stay", "copies"]
+};
