@@ -133,6 +133,9 @@ def rate_limited(key, limit=10, window=600):
         lst = [t for t in _attempts.get(key, []) if now - t < window]
         lst.append(now)
         _attempts[key] = lst
+        if len(_attempts) > 10000:  # la mémoire ne grossit pas sans fin : clés inactives depuis 1 h purgées
+            for k in [k for k, v in _attempts.items() if now - v[-1] > 3600]:
+                del _attempts[k]
         return len(lst) > limit
 
 
@@ -369,7 +372,12 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def body(self):
-        n = int(self.headers.get("Content-Length") or 0)
+        try:
+            n = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            raise ApiError(400, "bad_length")
+        if n < 0:
+            raise ApiError(400, "bad_length")
         if n > MAX_BODY:
             raise ApiError(413, "too_large")
         try:
@@ -588,7 +596,8 @@ def r_sync(h, qs):
     """Reçoit les voyages du client, garde pour chacun la version la plus récente, renvoie l'état fusionné."""
     uid = h.user()["id"]
     incoming = h.body().get("trips", [])
-    if not isinstance(incoming, list) or len(incoming) > MAX_TRIPS:
+    # Le client garde jusqu'à 200 voyages + 100 suppressions : la limite d'envoi en tient compte.
+    if not isinstance(incoming, list) or len(incoming) > MAX_TRIPS * 2:
         raise ApiError(400, "bad_trips")
     conn = db()
     for t in incoming:
@@ -623,7 +632,14 @@ def _amadeus_call(fn, *a):
         raise ApiError(504, "flights_unreachable")
 
 
+def _flights_quota(h):
+    # Chaque recherche consomme le quota du fournisseur : limite par adresse IP.
+    if rate_limited("flights:" + h.ip(), limit=60):
+        raise ApiError(429, "too_many")
+
+
 def r_locations(h, qs):
+    _flights_quota(h)
     kw = qs.get("keyword", "").strip()
     if len(kw) < 2:
         raise ApiError(400, "bad_keyword")
@@ -641,6 +657,7 @@ def r_flights(h, qs):
     if not (IATA_RE.match(o) and IATA_RE.match(d) and DATE_RE.match(d1) and (not d2 or DATE_RE.match(d2))
             and re.match(r"^[A-Z]{3}$", cur)):
         raise ApiError(400, "bad_params")
+    _flights_quota(h)
     offers = _amadeus_call(AMADEUS.offers, o, d, d1, d2, adults, cur)
     return 200, {"offers": offers, "env": AMADEUS.env, "fetchedAt": int(time.time() * 1000)}
 

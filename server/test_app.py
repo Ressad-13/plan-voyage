@@ -176,6 +176,19 @@ class BackendTest(unittest.TestCase):
         finally:
             self.app.AMADEUS.cid = cid
 
+    def test_bad_content_length(self):
+        import http.client
+        c = http.client.HTTPConnection("127.0.0.1", self.srv.server_port, timeout=5)
+        c.putrequest("POST", "/api/auth/login"); c.putheader("Content-Length", "-5"); c.endheaders()
+        r = c.getresponse()
+        self.assertEqual((r.status, json.load(r)["error"]), (400, "bad_length"))
+        c.close()
+
+    def test_sync_accepts_client_tombstones(self):
+        s, j = self.call("POST", "/api/auth/register", {"email": "d@exemple.com", "password": "motdepasse1"})
+        trips = [{"id": "x%d" % i, "updatedAt": i + 1, "deleted": i >= 200, "data": {} if i >= 200 else {"dest": "lisbon"}} for i in range(300)]
+        self.assertEqual(self.call("PUT", "/api/trips", {"trips": trips}, j["token"])[0], 200)
+
     def test_static_and_private_files(self):
         with urllib.request.urlopen(self.base + "/index.html") as r:
             self.assertEqual(r.status, 200)

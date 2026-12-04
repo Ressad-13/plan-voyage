@@ -4,7 +4,7 @@
 //  * API (/api/…), taux, visa, météo, cartes : jamais mis en cache ici (chaque service gère son propre cache
 //    avec la date des données, pour ne jamais présenter une vieille donnée comme actuelle).
 // À chaque mise en production, augmenter VERSION pour vider les anciens caches.
-const VERSION = "pv-2026-12-03";
+const VERSION = "pv-2026-12-04";
 const SHELL = [
   "./", "index.html", "manifest.webmanifest", "css/styles.css",
   "js/data.js", "js/places.js", "js/i18n.js", "js/app.js",
@@ -45,7 +45,7 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin === location.origin) {
-    if (url.pathname.startsWith("/api/")) return;                       // données du compte : toujours le réseau
+    if (url.pathname.includes("/api/")) return;                        // données du compte : toujours le réseau
     if (/\.(jpg|jpeg|png|svg|webp)$/i.test(url.pathname)) return e.respondWith(cacheFirst(req));
     return e.respondWith(networkFirst(req));
   }

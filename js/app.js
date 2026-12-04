@@ -9,6 +9,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmt = n => new Intl.NumberFormat("fr-FR").format(Math.round(n)).replace(/[  ]/g, " ");
 
+  const reduceMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const LANGS = ["fr", "en", "es", "de", "it", "ar"];
   let lang = store.get("pv_lang", "fr"); if (!LANGS.includes(lang)) lang = "fr";
   let theme = store.get("pv_theme", "dark");
@@ -53,7 +54,7 @@
   function go(name) {
     $$(".screen").forEach(s => s.classList.toggle("active", s.dataset.screen === name));
     $$(".nav button").forEach(b => b.classList.toggle("active", b.dataset.go === name));
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: reduceMotion() ? "auto" : "smooth" });
     moveIndicator();
     if (name === "budget") animateBudget();
     observeReveals();
@@ -160,6 +161,7 @@
 
   /* ---------- Fiche destination (bottom sheet) + services ---------- */
   const sheet = $("#sheet"), scrim = $("#scrim");
+  let lastFocus = null;
   async function openSheet(d) {
     currentDest = d;
     const token = ++sheetToken, name = L(d.name);
@@ -171,7 +173,9 @@
     $("#sheetFxNote").innerHTML = ""; $("#sheetVisaNote").innerHTML = "";
     $("#sheetInfo").innerHTML = row(t("best_period"), month(d.months[0]) + " – " + month(d.months[1])) +
       '<li><div class="skeleton" style="height:44px;width:100%;margin:0"></div></li>';
+    if (!sheet.classList.contains("open")) lastFocus = document.activeElement;
     sheet.classList.add("open"); scrim.classList.add("open");
+    $("#sheetTitle").focus({ preventScroll: true });
     showMap(d);
 
     const [wx, fx, visa] = await Promise.allSettled([
@@ -198,9 +202,23 @@
     if (map) links.push([map.url, t("open_map")]);
     $("#sheetLinks").innerHTML = links.map(l => '<a class="link-btn glass" href="' + esc(l[0]) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(l[1]) + '</span><svg><use href="#i-link"/></svg></a>').join("");
   }
-  function closeSheet() { sheetToken++; destroyMap(); sheet.style.transform = ""; sheet.classList.remove("open"); scrim.classList.remove("open"); }
+  function closeSheet() {
+    if (!sheet.classList.contains("open")) return;
+    sheetToken++; destroyMap(); sheet.style.transform = ""; sheet.classList.remove("open"); scrim.classList.remove("open");
+    if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+    lastFocus = null;
+  }
   scrim.onclick = closeSheet;
-  document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+  document.addEventListener("keydown", e => {
+    if (!sheet.classList.contains("open")) return;
+    if (e.key === "Escape") return closeSheet();
+    if (e.key !== "Tab") return;  // boîte de dialogue modale : le focus reste dans la fiche
+    const f = $$("a[href],button:not([disabled]),[tabindex]:not([tabindex='-1'])", sheet).filter(x => x.offsetParent !== null);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !sheet.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
   $("#sheetCta").onclick = () => { plan.dest = currentDest.id; const n = L(currentDest.name); closeSheet(); go("plan"); toast(n); };
   (function drag() {
     const grab = $("#grab"); let y0 = null, dy = 0;
@@ -218,11 +236,18 @@
     $("#nextBtn").textContent = step === 3 ? t("create") : t("next");
     $("#stepLabel").textContent = t("step").replace("{n}", step);
   }
+  // Dates : pas de date passée, la fin ne peut précéder le début.
+  (function dateLimits() {
+    const f = $("#planForm"), today = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+    f.d1.min = today; f.d2.min = today;
+    f.d1.addEventListener("change", () => { f.d2.min = f.d1.value || today; if (f.d2.value && f.d2.value < f.d1.value) f.d2.value = f.d1.value; });
+  })();
   $("#prevBtn").onclick = () => { step = Math.max(1, step - 1); showStep(); };
   $("#planForm").onsubmit = e => {
     e.preventDefault();
-    if (step < 3) { step++; showStep(); return; }
     const f = new FormData(e.target);
+    if (step === 2 && f.get("d1") && f.get("d2") && f.get("d2") < f.get("d1")) { toast(t("err_dates")); e.target.d2.focus(); return; }
+    if (step < 3) { step++; showStep(); return; }
     plan.nat = f.get("nat"); plan.from = f.get("from"); plan.trav = +f.get("trav") || 1;
     store.set("pv_profile", JSON.stringify({ nat: plan.nat, from: plan.from, trav: plan.trav }));
     plan.d1 = f.get("d1"); plan.d2 = f.get("d2"); plan.budget = +f.get("budget") || 0;
@@ -266,7 +291,7 @@
   function renderTrip() {
     const dest = destById(plan.dest), name = L(dest.name), days = dayCount();
     const itin = buildItinerary(dest, days);
-    $("#tripMeta").textContent = dayCount() + " " + t("days") + " · " + plan.trav;
+    $("#tripMeta").textContent = days + " " + t("days") + " · " + t("n_trav").replace("{n}", plan.trav);
     $("#tripTitle").textContent = t("trip_to").replace("{d}", name);
     $(".hero-bg.alt").style.backgroundImage = "url('" + dest.photo + "')," + dest.gradient;
     $("#tripBody").innerHTML = '<div style="height:18px"></div>' + itin.map((d, i) => dayHtml(d, i, dest)).join("") +
@@ -339,7 +364,7 @@
   const newId = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
   function saveTrip() {
     const list = loadTrips();
-    list.unshift({ id: newId(), updatedAt: Date.now(), deleted: false, data: { dest: plan.dest, d1: plan.d1, d2: plan.d2, trav: plan.trav, budget: plan.budget } });
+    list.unshift({ id: newId(), updatedAt: Date.now(), deleted: false, data: { dest: plan.dest, d1: plan.d1, d2: plan.d2, trav: plan.trav, budget: plan.budget, interests: [...selected] } });
     storeTrips(list); renderSaved(); syncSoon();
   }
   function deleteTrip(id) {
@@ -351,11 +376,13 @@
     const box = $("#savedTrips"), trips = loadTrips().filter(x => !x.deleted && x.data.dest).sort((a, b) => b.updatedAt - a.updatedAt);
     if (!trips.length) { box.innerHTML = '<p class="muted small">' + t("no_trips") + "</p>"; return; }
     box.innerHTML = trips.map(x => '<div class="saved-row"><button class="glass saved" data-id="' + esc(x.id) + '"><b>' + esc(t("trip_to").replace("{d}", L(destById(x.data.dest).name))) +
-      '</b><span class="muted small">' + (x.data.d1 ? esc(x.data.d1) : "") + " · " + esc(x.data.trav) + "</span></button>" +
+      '</b><span class="muted small">' + (x.data.d1 ? esc(x.data.d1) : "") + " · " + esc(t("n_trav").replace("{n}", x.data.trav || 1)) + "</span></button>" +
       '<button class="icon-btn glass del" data-id="' + esc(x.id) + '" aria-label="' + esc(t("delete_trip")) + '"><svg><use href="#i-trash"/></svg></button></div>').join("");
     $$(".saved", box).forEach(b => b.onclick = () => {
       const x = trips.find(y => y.id === b.dataset.id); if (!x) return;
       Object.assign(plan, { dest: x.data.dest, d1: x.data.d1 || "", d2: x.data.d2 || "", trav: x.data.trav || 1, budget: x.data.budget || 0 });
+      // Centres d'intérêt du voyage (anciens voyages sans cette donnée : sélection actuelle conservée).
+      if (Array.isArray(x.data.interests)) { selected = new Set(x.data.interests.filter(k => INTERESTS.includes(k))); $$("#interestChips,#planChips").forEach(renderChips); }
       tripBuilt = true; renderTrip(); go("trip");
     });
     $$(".del", box).forEach(b => b.onclick = () => deleteTrip(b.dataset.id));
@@ -507,13 +534,13 @@
     box.innerHTML = esc(t(fx.source === "live" ? "budget_equiv" : "budget_equiv_sample").replace("{v}", v)) + tag(fx.source);
   }
   function animateBudget() {
-    const total = plan.budget || 200000;
+    const total = plan.budget >= 0 ? plan.budget : 200000;
     budgetEquiv(total);
     const days = dayCount(), trav = Math.max(1, plan.trav || 1);
     $("#budgetPpd").textContent = t("budget_ppd").replace("{v}", fmt(total / days / trav) + " DA").replace("{d}", days).replace("{p}", trav);
     const el = $("#budgetTotal"), t0 = performance.now();
     (function tick(now) {
-      const p = Math.min(1, (now - t0) / 1200), e = 1 - Math.pow(1 - p, 3);
+      const p = reduceMotion() ? 1 : Math.min(1, (now - t0) / 1200), e = 1 - Math.pow(1 - p, 3);
       el.textContent = fmt(total * e) + " DA";
       if (p < 1) requestAnimationFrame(tick);
     })(t0);

@@ -9,7 +9,7 @@
   const REPO = "https://cdn.jsdelivr.net/gh/imorte/passport-index-data@main/";
   const PROVIDER = "Passport Index Data", PROVIDER_URL = "https://github.com/imorte/passport-index-data";
   const FRESH = 7 * 864e5, MAX_AGE = 60 * 864e5;
-  let pending = null;
+  const pending = {};  // un téléchargement en cours par nationalité
 
   const fetchText = async (url, ms) => {
     const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), ms);
@@ -39,8 +39,8 @@
     const cached = readCache(nat);
     if (cached && Date.now() - cached.fetchedAt < FRESH) return cached;
     try {
-      pending = pending || download(nat).finally(() => { pending = null; });
-      const v = await pending; writeCache(nat, v); return v;
+      pending[nat] = pending[nat] || download(nat).finally(() => { delete pending[nat]; });
+      const v = await pending[nat]; writeCache(nat, v); return v;
     } catch (e) {
       return cached && Date.now() - cached.fetchedAt < MAX_AGE ? cached : null;
     }
