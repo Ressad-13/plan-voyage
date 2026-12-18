@@ -260,7 +260,9 @@ button{cursor:pointer;border:0;background:none}
 .docs a{color:var(--gold)}
 
 /* Dépenses */
-.budget-spent{margin:-12px 0 6px;font-weight:500}
+.budget-spent{margin:-14px 0 8px;font-weight:500;min-height:20px}
+.budget-spent:empty{display:none}
+.budget-spent+.fx-equiv{margin-top:0}
 .over{color:#E8907A}
 .donut-fg.over{stroke:#E8907A}
 .bar-fill.over{background:#E8907A}
@@ -284,3 +286,12 @@ button{cursor:pointer;border:0;background:none}
 .sheet{visibility:hidden;transition:transform .5s var(--ease),visibility 0s linear .5s}
 .sheet.open{visibility:visible;transition:transform .5s var(--ease),visibility 0s}
 .sheet.dragging{transition:none}
+
+/* Refonte inspirée de la page vitrine : mot en italique doré, bordures lumineuses discrètes */
+.hero-title em,.page-title em{font-style:italic;font-weight:500;background:linear-gradient(100deg,#F0D9A8,var(--gold) 55%,#B8894A);-webkit-background-clip:text;background-clip:text;color:transparent;padding-inline-end:.05em}
+.sheet.open{box-shadow:0 -1px 0 rgba(216,178,110,.45),0 -24px 70px rgba(216,178,110,.1)}
+.docs,.exp-form,.settle,.glow{box-shadow:0 0 0 1px rgba(216,178,110,.26),0 0 36px rgba(216,178,110,.07)}
+.btn.gold{box-shadow:0 8px 26px rgba(216,178,110,.22)}
+.search{box-shadow:0 0 0 1px rgba(216,178,110,.18),0 14px 40px rgba(0,0,0,.25)}
+.section-title::after{content:"";display:block;width:36px;height:1px;margin-top:8px;background:linear-gradient(90deg,var(--gold),transparent)}
+[dir="rtl"] .section-title::after{background:linear-gradient(270deg,var(--gold),transparent)}

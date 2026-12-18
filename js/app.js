@@ -29,6 +29,8 @@
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     $$("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
     $$("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+    // Titres avec un mot en italique doré : « Où partez-vous *cette fois* ? »
+    $$("[data-i18n-em]").forEach(el => { el.innerHTML = esc(t(el.dataset.i18nEm)).replace(/\*([^*]+)\*/g, "<em>$1</em>"); });
     $("#langLabel").textContent = lang.toUpperCase();
     $("#stepLabel").textContent = t("step").replace("{n}", step);
     $("#nextBtn").textContent = step === 3 ? t("create") : t("next");

@@ -10,6 +10,7 @@ Application mobile-first (iPhone en priorité), HTML/CSS/JS pur, sans build. Lan
 - Design : fond nuit #0E1A24, accent or #D8B26E, Cormorant Garamond + Inter, cibles tactiles >= 44 px, respect de prefers-reduced-motion.
 - Données d'exemple : `js/data.js` ; lieux réels de l'itinéraire : `js/places.js` (6 langues, aucun horaire ni tarif).
 - Champs avec suggestions : composant `js/combobox.js` (ARIA combobox) ; aéroports du champ Départ : `js/airports.js` (codes IATA réels).
+- Page vitrine : `presentation.html`, `css/landing.css`, `js/landing.js` (textes `lp_*` dans `js/i18n.js`, titres avec `*mot*` en italique doré) ; captures de la vraie app dans `assets/landing/`, jamais de logo de client ni de témoignage inventé.
 - Dossier visa Schengen : `VISA_DOCS` et `SCHENGEN` dans `js/data.js` (code des visas de l'UE, source officielle et date affichées).
 - Voyage courant (`current` dans `js/app.js`) : itinéraire modifié, documents cochés et dépenses sont enregistrés dans le voyage et synchronisés.
 - Backend : `server/app.py` (Python standard, SQLite, aucune dépendance). Les clés d'API restent côté serveur (variables d'environnement), jamais dans le front ni dans git.
