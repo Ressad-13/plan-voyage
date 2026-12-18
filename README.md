@@ -16,6 +16,7 @@ Configuration du backend (clés Amadeus, base, CORS) : voir `server/README.md`.
 
 ## Structure
 - `index.html` : écrans, navigation basse, fenêtre (bottom sheet), icônes SVG
+- `presentation.html` + `css/landing.css` + `js/landing.js` : page vitrine (6 langues), liée depuis Profil
 - `css/styles.css` : design system (sombre/clair, verre dépoli, animations, RTL)
 - `js/app.js` : navigation, transitions, formulaire, budget animé, fiche destination
 - `js/i18n.js` : traductions (ajouter une langue = un bloc + son code dans `LANGS`)
@@ -48,6 +49,13 @@ Les vols n'affichent que des résultats renvoyés par l'API : « En direct » (p
 **Amadeus** : le portail Self-Service (clés gratuites) a fermé le 17 juillet 2026 ; il faut un accès Enterprise.
 L'URL de l'API est configurable (`AMADEUS_BASE_URL`) et la classe `Amadeus` de `server/app.py` peut être remplacée
 par un autre fournisseur (même forme de réponse).
+
+## Page vitrine
+`presentation.html` présente l'app : hero à faisceaux lumineux, sources de données réelles, fonctionnalités
+au défilement (la capture suit l'étape lue), bandeau « voyageurs d'Algérie », confiance, FAQ, appel final.
+Style inspiré des sites produit sombres, aux couleurs de Plan Voyage. Aucun logo de client ni témoignage :
+rien d'inventé. Les captures (`assets/landing/`) sont celles de la vraie app, données réelles du jour de
+la capture ; à refaire quand l'interface change. Version d'avant la refonte : commit `1baeb67` de `main`.
 
 ## Visuels
 Photos réelles de Wikimedia Commons (licences CC BY-SA), redimensionnées à 1280 px. Le crédit (auteur, licence,

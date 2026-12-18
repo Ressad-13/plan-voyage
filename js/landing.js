@@ -1,0 +1,66 @@
+// Page vitrine (presentation.html) : langues (mêmes réglages que l'app), titres avec mot en italique,
+// FAQ, apparition au défilement et capture qui suit l'étape lue. Aucune donnée externe n'est chargée ici.
+(function () {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const LANGS = ["fr", "en", "es", "de", "it", "ar"];
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // Langue : celle choisie dans l'app, sinon celle du navigateur si elle est proposée, sinon le français.
+  let lang = store.get("pv_lang");
+  if (!LANGS.includes(lang)) { const nav = (navigator.language || "fr").slice(0, 2); lang = LANGS.includes(nav) ? nav : "fr"; }
+  const t = k => (I18N[lang] && I18N[lang][k]) || I18N.fr[k] || k;
+  // « Votre voyage, *enfin* simple. » → le mot entre astérisques en italique doré.
+  const withEm = s => esc(s).replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  const reduce = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function renderFaq() {
+    const box = $("#faqList"); if (!box) return;
+    const open = $$("details[open]", box).map(d => d.dataset.n);
+    box.innerHTML = [1, 2, 3, 4, 5, 6].map(n => '<details data-n="' + n + '"' + (open.includes(String(n)) ? " open" : "") + '><summary><span>' + esc(t("lp_q" + n)) +
+      '</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>' + esc(t("lp_a" + n)) + "</p></details>").join("");
+  }
+  function apply() {
+    const h = document.documentElement;
+    h.lang = lang; h.dir = lang === "ar" ? "rtl" : "ltr";
+    document.title = t("lp_title");
+    $$("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+    $$("[data-i18n-em]").forEach(el => { el.innerHTML = withEm(t(el.dataset.i18nEm)); });
+    $$("[data-i18n-alt]").forEach(el => { el.alt = t("lp_shot") + " : " + t(el.dataset.i18nAlt).replace(/\*/g, ""); });
+    $$("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+    $("#lpLangLabel").textContent = lang.toUpperCase();
+    renderFaq();
+  }
+  $("#lpLang").onclick = () => { lang = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]; store.set("pv_lang", lang); apply(); };
+
+  // Barre de navigation : fond plus opaque dès qu'on défile.
+  const nav = $(".lp-nav");
+  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // Apparition douce des blocs (désactivée si « réduire les animations »).
+  if (reduce() || !("IntersectionObserver" in window)) $$(".lp-reveal").forEach(el => el.classList.add("in"));
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    $$(".lp-reveal").forEach(el => io.observe(el));
+  }
+
+  // Étapes : sur grand écran, la capture fixe à côté montre l'étape au centre de l'écran.
+  const shot = $("#stepShot"), steps = $$(".step");
+  if (shot && "IntersectionObserver" in window) {
+    const so = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      steps.forEach(s => s.classList.toggle("active", s === e.target));
+      const src = e.target.dataset.shot;
+      if (shot.getAttribute("src") === src) return;
+      if (reduce()) { shot.src = src; return; }
+      shot.classList.add("swap");
+      setTimeout(() => { shot.onload = () => shot.classList.remove("swap"); shot.src = src; }, 180);
+    }), { rootMargin: "-45% 0px -45% 0px" });
+    steps.forEach(s => so.observe(s));
+    if (steps[0]) steps[0].classList.add("active");
+  }
+
+  apply();
+})();
