@@ -1,0 +1,11 @@
+# Caddy : HTTPS automatique (certificat Let's Encrypt) devant le backend.
+# Remplacer le domaine, puis : caddy run --config deploy/Caddyfile
+plan-voyage.exemple.com {
+	encode gzip zstd
+	header {
+		# Le serveur Python envoie déjà les autres en-têtes de sécurité ; HSTS n'a de sens qu'en HTTPS, donc ici.
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+	reverse_proxy 127.0.0.1:8080
+}

@@ -2,8 +2,18 @@
 <html lang="fr" dir="ltr" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<!-- Règles de sécurité (CSP) : seules ces origines sont autorisées. Détail et mise à jour : SECURITY.md.
+     Nouvelle API ou nouveau CDN = l'ajouter ici, sinon le navigateur la bloque. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com/maplibre-gl@4.7.1/dist/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com/maplibre-gl@4.7.1/dist/; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://open.er-api.com https://cdn.jsdelivr.net https://api.open-meteo.com https://tile.openstreetmap.org; worker-src 'self' blob:; child-src blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E1A24">
+<meta name="description" content="Planifier un voyage : destinations, itinéraire, budget, vols et visa.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Plan Voyage">
 <title>Plan Voyage</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,6 +38,11 @@
   <symbol id="i-plane" viewBox="0 0 24 24"><path d="M10.5 13.5L3 11l1.5-1.5 8 .5 4-4.5a2 2 0 013 3l-4.5 4 .5 8L14 22l-2.5-7.5-3 2.5v3L7 21.5 5.5 18.5 2.5 17 4 15.5h3z"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
   <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 12a8 8 0 01-14 5.3M4 12a8 8 0 0114-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M9 14h2"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
 </svg>
 
@@ -52,10 +67,10 @@
         <a class="credit hero-credit" id="heroCredit" target="_blank" rel="noopener noreferrer"></a>
       </div>
       <div class="pad pull-up">
-        <button class="search glass" id="searchBtn">
+        <div class="search glass cb-host" role="search">
           <svg><use href="#i-search"/></svg>
-          <span class="muted" data-i18n="search_ph">Destination, dates, voyageurs</span>
-        </button>
+          <input id="heroSearch" type="search" enterkeyhint="search" data-i18n-ph="search_ph" placeholder="Rechercher une destination" aria-label="Destination">
+        </div>
         <div class="chips reveal" id="interestChips" role="group"></div>
         <h2 class="serif section-title reveal" data-i18n="inspiration">Inspiration</h2>
         <div class="cards" id="cards"></div>
@@ -69,22 +84,24 @@
         <p class="muted" id="stepLabel">Étape 1 sur 3</p>
         <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
 
-        <form id="planForm" class="stack" autocomplete="off">
+        <form id="planForm" class="stack" autocomplete="off" novalidate>
           <div class="step active" data-step="1">
+            <label class="field glass"><span class="muted" data-i18n="f_dest">Destination</span>
+              <input id="destInput" required data-i18n-ph="f_dest_ph" placeholder="Choisir"></label>
             <label class="field glass"><span class="muted" data-i18n="f_nat">Nationalité</span>
-              <input name="nat" value="Algérienne"></label>
+              <input id="natInput" required data-i18n-ph="f_nat_ph" placeholder="Pays"><input type="hidden" name="nat" id="natValue"></label>
             <label class="field glass"><span class="muted" data-i18n="f_from">Départ</span>
-              <input name="from" value="Djerba"></label>
+              <input name="from" id="fromInput" required value="Djerba (DJE)" data-i18n-ph="f_from_ph" placeholder="Ville ou aéroport"></label>
             <label class="field glass"><span class="muted" data-i18n="f_trav">Voyageurs</span>
-              <input name="trav" type="number" min="1" value="2"></label>
+              <input name="trav" type="number" inputmode="numeric" min="1" max="20" step="1" required value="2"></label>
           </div>
           <div class="step" data-step="2">
             <label class="field glass"><span class="muted" data-i18n="f_dates">Début</span>
-              <input name="d1" type="date"></label>
+              <input name="d1" type="date" required></label>
             <label class="field glass"><span class="muted" data-i18n="f_end">Fin</span>
               <input name="d2" type="date"></label>
             <label class="field glass"><span class="muted" data-i18n="f_budget">Budget (DA)</span>
-              <input name="budget" id="budgetInput" type="number" min="0" step="1000" value="200000"></label>
+              <input name="budget" id="budgetInput" type="number" inputmode="numeric" min="0" step="any" required value="200000"></label>
           </div>
           <div class="step" data-step="3">
             <p class="muted" data-i18n="f_interests">Centres d’intérêt</p>
@@ -120,8 +137,13 @@
           <div class="donut-center"><div class="muted small" data-i18n="total">Budget total</div>
             <div class="serif big" id="budgetTotal">200 000 DA</div></div>
         </div>
+        <p class="center budget-spent" id="budgetSpent" aria-live="polite"></p>
+        <p class="fx-equiv" id="budgetFx" aria-live="polite"></p>
+        <p class="muted small center" id="budgetPpd"></p>
         <div id="bars"></div>
         <p class="muted small" data-i18n="indicative">Répartition indicative · données d’exemple</p>
+        <h2 class="serif section-title" data-i18n="exp_title">Dépenses</h2>
+        <div id="expenses"></div>
       </div>
     </section>
 
@@ -129,7 +151,7 @@
     <section class="screen" id="s-profile" data-screen="profile">
       <div class="pad top-pad">
         <h1 class="serif page-title" data-i18n="nav_profile">Profil</h1>
-        <div class="glass list-item"><span class="muted" data-i18n="f_nat">Nationalité</span><b id="pNat">Algérienne</b></div>
+        <div class="glass list-item"><span class="muted" data-i18n="f_nat">Nationalité</span><b id="pNat"></b></div>
         <div class="glass list-item"><span class="muted" data-i18n="f_from">Départ</span><b id="pFrom">Djerba</b></div>
         <div class="glass list-item"><span class="muted" data-i18n="f_trav">Voyageurs</span><b id="pTrav">2</b></div>
         <h2 class="serif section-title" data-i18n="my_trips">Mes voyages</h2>
@@ -159,10 +181,12 @@
     <div class="grab" id="grab"></div>
     <div class="sheet-photo" id="sheetPhoto"><a class="credit" id="sheetCredit" target="_blank" rel="noopener noreferrer"></a></div>
     <div class="sheet-body">
-      <h2 class="serif" id="sheetTitle"></h2>
+      <h2 class="serif" id="sheetTitle" tabindex="-1"></h2>
       <p class="muted" id="sheetText"></p>
       <div class="sheet-map" id="sheetMap" hidden></div>
       <ul class="info" id="sheetInfo"></ul>
+      <p class="muted small fx-note" id="sheetFxNote"></p>
+      <p class="muted small fx-note" id="sheetVisaNote"></p>
       <div class="links" id="sheetLinks"></div>
       <button class="btn gold block" id="sheetCta" data-i18n="plan_here">Planifier ici</button>
     </div>
@@ -172,6 +196,9 @@
 </div>
 
 <script src="js/data.js"></script>
+<script src="js/airports.js"></script>
+<script src="js/combobox.js"></script>
+<script src="js/places.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/services/registry.js"></script>
 <script src="js/services/api.js"></script>

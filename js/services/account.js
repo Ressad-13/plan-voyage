@@ -5,13 +5,13 @@
 Services.register("account", {
   async status() {
     const h = await Api.health();
-    if (!h || !h.accounts) return { available: false, user: null };
-    if (!Api.getToken()) return { available: true, user: null };
-    try { const j = await Api.req("GET", "/api/me"); return { available: true, user: j.user }; }
-    catch (e) { return { available: true, user: null }; }
+    if (!h || !h.accounts) return { available: false, user: null, mail: false };
+    if (!Api.getToken()) return { available: true, user: null, mail: !!h.mail };
+    try { const j = await Api.req("GET", "/api/me"); return { available: true, user: j.user, mail: !!h.mail }; }
+    catch (e) { return { available: true, user: null, mail: !!h.mail }; }
   },
-  async register({ email, password }) {
-    const j = await Api.req("POST", "/api/auth/register", { email, password });
+  async register({ email, password, lang }) {
+    const j = await Api.req("POST", "/api/auth/register", { email, password, lang });
     Api.setToken(j.token); return j.user;
   },
   async login({ email, password }) {
@@ -22,6 +22,14 @@ Services.register("account", {
     try { await Api.req("POST", "/api/auth/logout"); } catch (e) {}
     Api.setToken(null);
   },
+  // Mot de passe oublié : envoie un lien {site}/#reset=<jeton> (même réponse si l'e-mail est inconnu).
+  async forgot({ email, lang }) { await Api.req("POST", "/api/auth/forgot", { email, lang }); },
+  async reset({ token, password }) {
+    const j = await Api.req("POST", "/api/auth/reset", { token, password });
+    Api.setToken(j.token); return j.user;
+  },
+  async verify({ token }) { await Api.req("POST", "/api/auth/verify", { token }); },
+  async resendVerification({ lang }) { await Api.req("POST", "/api/auth/resend-verification", { lang }); },
   async deleteAccount() {
     await Api.req("DELETE", "/api/me"); Api.setToken(null);
   },

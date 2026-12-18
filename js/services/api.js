@@ -28,6 +28,7 @@ window.Api = (function () {
 
   return {
     req, getToken, setToken,
+    resetHealth() { healthP = null; },
     // { ok, accounts, flights: "production" | "test" | null } ou null si aucun backend
     health() {
       healthP = healthP || req("GET", "/api/health", undefined, 4000).catch(() => null);

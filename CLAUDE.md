@@ -8,13 +8,21 @@ Application mobile-first (iPhone en priorité), HTML/CSS/JS pur, sans build. Lan
 - Pas d'emojis comme icônes : jeu SVG unique (sprite dans `index.html`).
 - Langues : `js/i18n.js` (FR, EN, ES, DE, IT, AR avec RTL). Toute nouvelle chaîne = une clé dans les 6 langues.
 - Design : fond nuit #0E1A24, accent or #D8B26E, Cormorant Garamond + Inter, cibles tactiles >= 44 px, respect de prefers-reduced-motion.
-- Données d'exemple : `js/data.js`.
+- Données d'exemple : `js/data.js` ; lieux réels de l'itinéraire : `js/places.js` (6 langues, aucun horaire ni tarif).
+- Champs avec suggestions : composant `js/combobox.js` (ARIA combobox) ; aéroports du champ Départ : `js/airports.js` (codes IATA réels).
+- Dossier visa Schengen : `VISA_DOCS` et `SCHENGEN` dans `js/data.js` (code des visas de l'UE, source officielle et date affichées).
+- Voyage courant (`current` dans `js/app.js`) : itinéraire modifié, documents cochés et dépenses sont enregistrés dans le voyage et synchronisés.
 - Backend : `server/app.py` (Python standard, SQLite, aucune dépendance). Les clés d'API restent côté serveur (variables d'environnement), jamais dans le front ni dans git.
 - Le front doit toujours fonctionner sans backend (mode local, repli Google Flights).
 - Vols : n'afficher que des résultats d'API, étiquetés « En direct » ou « Test Amadeus, non réel » ; jamais de prix inventé.
+- Change : taux officiels (ExchangeRate-API, secours currency-api), source et date affichées ; pour le DZD, toujours signaler que le marché parallèle peut différer.
+- Visa : jeu de données non officiel → étiquette « Indicatif », date des données et lien vers le site officiel.
+- Hors ligne : `sw.js` ne met jamais en cache /api/ ni les API externes ; augmenter `VERSION` à chaque mise en production.
+- Sécurité : CSP dans `index.html` (voir `SECURITY.md`). Toute nouvelle API ou nouveau CDN doit y être ajouté ; bibliothèques externes avec empreinte SRI.
+- E-mails : liens construits avec `PV_PUBLIC_URL`, jamais avec l'en-tête Host.
 - Photos : chaque photo a son crédit dans `PHOTO_CREDITS` (`js/data.js`) et `assets/photos/CREDITS.md`.
 
 ## À faire ensuite
 - Accès Amadeus Enterprise (portail Self-Service fermé le 17/07/2026) ou autre fournisseur de vols : remplacer la classe `Amadeus` de `server/app.py`
-- Visa fiable dans `js/services/visa.js` ; vrai taux de change dans `js/services/fx.js`
-- Backend en production : HTTPS, vérification d'e-mail, réinitialisation du mot de passe, sauvegardes de la base
+- Mise en ligne réelle : domaine, serveur, SMTP (tout est prêt dans `Dockerfile`, `deploy/`, `server/README.md`)
+- Nouvelles destinations : `js/data.js` + `js/places.js` + photo créditée
