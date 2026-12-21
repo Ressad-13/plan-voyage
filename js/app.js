@@ -47,13 +47,46 @@
     syncFields();
     renderProfile();
     moveIndicator();
+    $("#themeBtn").setAttribute("aria-label", t(theme === "dark" ? "th_to_light" : "th_to_dark"));
   }
-  function applyTheme() {
-    document.documentElement.dataset.theme = theme;
-    $("#themeBtn use").setAttribute("href", theme === "dark" ? "#i-moon" : "#i-sun");
+  /* ---------- Bouton nuit / jour : la lune se couche, le soleil se lève ---------- */
+  // Les deux astres glissent sur un arc sous le bouton ; le ciel passe de la nuit au jour.
+  const SM = { dur: 1400, arc: 115, steps: 30, moon: { side: -1, spin: 25 }, sun: { side: 1, spin: 120 } };
+  const smPoint = (side, a) => ({ x: side * SM.arc * Math.sin(a), y: SM.arc * (1 - Math.cos(a)) });
+  const smBack = t => 1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2;
+  const smFrames = (b, rising) => Array.from({ length: SM.steps + 1 }, (_, i) => {
+    const t = i / SM.steps, k = rising ? 1 - smBack(t) : t * t * t, p = smPoint(b.side, k * Math.PI / 2);
+    return { offset: t, opacity: rising ? Math.min(1, t / .3) : (t < .55 ? 1 : (1 - t) / .45),
+      transform: "translate(" + p.x + "%," + p.y + "%) rotate(" + b.side * b.spin * k + "deg)" + (rising ? " scale(" + (1 - .28 * k) + ")" : "") };
+  });
+  let smFlight = [];
+  const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function swapSky(next) {
+    if (smFlight.length) { smFlight.forEach(a => a.reverse()); return; } // second appui en vol : on rejoue à l'envers
+    const btn = $("#themeBtn"), moon = $(".sm-moon", btn), sun = $(".sm-sun", btn);
+    if (reduced() || typeof moon.animate !== "function") return;
+    const toLight = next === "light", f = { fill: "both" };
+    const pair = [
+      (toLight ? moon : sun).animate(smFrames(toLight ? SM.moon : SM.sun, false), { ...f, duration: SM.dur * .65 }),
+      (toLight ? sun : moon).animate(smFrames(toLight ? SM.sun : SM.moon, true), { ...f, duration: SM.dur * .64, delay: SM.dur * .36 }),
+      $(".sm-night", btn).animate([{ opacity: toLight ? 1 : 0 }, { opacity: toLight ? 0 : 1 }], { ...f, duration: SM.dur, easing: "cubic-bezier(.65,0,.35,1)" }),
+      $(".sm-day", btn).animate([{ opacity: toLight ? 0 : 1 }, { opacity: toLight ? 1 : 0 }], { ...f, duration: SM.dur, easing: "cubic-bezier(.65,0,.35,1)" })];
+    smFlight = pair;
+    Promise.all(pair.map(a => a.finished)).then(() => { if (smFlight === pair) { smFlight = []; pair.forEach(a => a.cancel()); } }, () => {});
+  }
+  function applyTheme(animate) {
+    const root = document.documentElement;
+    if (animate && !reduced()) { // fondu des couleurs de la page pendant le changement
+      root.classList.add("theme-fade"); clearTimeout(applyTheme.t);
+      applyTheme.t = setTimeout(() => root.classList.remove("theme-fade"), SM.dur + 100);
+    }
+    root.dataset.theme = theme;
+    const btn = $("#themeBtn"); btn.dataset.state = theme;
+    btn.setAttribute("aria-label", t(theme === "dark" ? "th_to_light" : "th_to_dark"));
+    if (animate) swapSky(theme);
   }
   $("#langBtn").onclick = () => { lang = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]; store.set("pv_lang", lang); applyLang(); };
-  $("#themeBtn").onclick = () => { theme = theme === "dark" ? "light" : "dark"; store.set("pv_theme", theme); applyTheme(); };
+  $("#themeBtn").onclick = () => { theme = theme === "dark" ? "light" : "dark"; store.set("pv_theme", theme); applyTheme(true); };
 
   /* ---------- Navigation ---------- */
   function go(name) {
