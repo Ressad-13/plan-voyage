@@ -546,5 +546,565 @@ window.PLACES = {
       t: { fr: "Îlot de sable et lagon turquoise.", en: "Sandy islet and turquoise lagoon.", es: "Islote de arena y laguna turquesa.", de: "Sandinsel und türkisfarbene Lagune.", it: "Isolotto di sabbia e laguna turchese.", ar: "جزيرة رملية وبحيرة فيروزية." } },
     { n: "Gorges de la Rivière Noire", ar: "وديان النهر الأسود", i: ["nature", "adventure"], q: "Black River Gorges National Park",
       t: { fr: "Parc national et sentiers en forêt.", en: "National park and forest trails.", es: "Parque nacional y senderos en el bosque.", de: "Nationalpark und Waldwege.", it: "Parco nazionale e sentieri nel bosco.", ar: "حديقة وطنية ومسارات في الغابة." } }
+  ],
+  sousse: [
+    { n: "Médina de Sousse", ar: "مدينة سوسة العتيقة", i: ["culture", "city"], q: "Medina of Sousse",
+      t: { fr: "Remparts, souks et Grande Mosquée.", en: "Ramparts, souks and the Great Mosque.", es: "Murallas, zocos y Gran Mezquita.", de: "Stadtmauern, Souks und Große Moschee.", it: "Mura, souk e Grande Moschea.", ar: "أسوار وأسواق والجامع الكبير." } },
+    { n: "Ribat de Sousse", ar: "رباط سوسة", i: ["culture"], q: "Ribat of Sousse",
+      t: { fr: "Forteresse du VIIIe siècle et vue depuis la tour.", en: "8th-century fortress with a view from the tower.", es: "Fortaleza del siglo VIII con vistas desde la torre.", de: "Festung aus dem 8. Jahrhundert mit Turmblick.", it: "Fortezza dell'VIII secolo con vista dalla torre.", ar: "حصن من القرن الثامن وإطلالة من البرج." } },
+    { n: "Musée archéologique de Sousse", ar: "المتحف الأثري بسوسة", i: ["culture"], q: "Sousse Archaeological Museum",
+      t: { fr: "Mosaïques romaines dans la kasbah.", en: "Roman mosaics inside the kasbah.", es: "Mosaicos romanos en la alcazaba.", de: "Römische Mosaike in der Kasbah.", it: "Mosaici romani nella kasbah.", ar: "فسيفساء رومانية داخل القصبة." } },
+    { n: "Port El Kantaoui", ar: "مرسى القنطاوي", i: ["beach"], q: "Port El Kantaoui",
+      t: { fr: "Marina et plages au nord de la ville.", en: "Marina and beaches north of the city.", es: "Puerto deportivo y playas al norte.", de: "Jachthafen und Strände nördlich der Stadt.", it: "Porto turistico e spiagge a nord.", ar: "ميناء ترفيهي وشواطئ شمال المدينة." } }
+  ],
+  hammamet: [
+    { n: "Médina de Hammamet", ar: "مدينة الحمامات العتيقة", i: ["culture", "city"], q: "Medina of Hammamet",
+      t: { fr: "Petite médina fortifiée face à la mer.", en: "Small walled medina facing the sea.", es: "Pequeña medina amurallada frente al mar.", de: "Kleine ummauerte Medina am Meer.", it: "Piccola medina murata sul mare.", ar: "مدينة عتيقة صغيرة مسورة تطل على البحر." } },
+    { n: "Centre culturel international", ar: "المركز الثقافي الدولي", i: ["culture"], q: "Dar Sebastien Hammamet",
+      t: { fr: "Villa Sebastian et jardins, festival d'été.", en: "Villa Sebastian and gardens, summer festival.", es: "Villa Sebastian y jardines, festival de verano.", de: "Villa Sebastian mit Gärten, Sommerfestival.", it: "Villa Sebastian e giardini, festival estivo.", ar: "فيلا سيباستيان وحدائقها ومهرجان صيفي." } },
+    { n: "Yasmine Hammamet", ar: "ياسمين الحمامات", i: ["beach"], q: "Yasmine Hammamet",
+      t: { fr: "Marina et plage de sable fin.", en: "Marina and fine sandy beach.", es: "Puerto deportivo y playa de arena fina.", de: "Jachthafen und feiner Sandstrand.", it: "Porto turistico e spiaggia di sabbia fine.", ar: "ميناء ترفيهي وشاطئ برمال ناعمة." } },
+    { n: "Nabeul", ar: "نابل", i: ["food", "city"], q: "Nabeul, Tunisia",
+      t: { fr: "Ville voisine de la poterie et du marché.", en: "Nearby town of pottery and markets.", es: "Ciudad vecina de cerámica y mercados.", de: "Nachbarstadt der Töpferei und Märkte.", it: "Città vicina di ceramiche e mercati.", ar: "مدينة مجاورة للفخار والأسواق." } }
+  ],
+  tozeur: [
+    { n: "Palmeraie de Tozeur", ar: "واحة توزر", i: ["nature"], q: "Tozeur oasis",
+      t: { fr: "Des centaines de milliers de palmiers dattiers.", en: "Hundreds of thousands of date palms.", es: "Cientos de miles de palmeras datileras.", de: "Hunderttausende Dattelpalmen.", it: "Centinaia di migliaia di palme da dattero.", ar: "مئات الآلاف من أشجار النخيل." } },
+    { n: "Ouled El Hadef", ar: "أولاد الهادف", i: ["culture", "city"], q: "Ouled El Hadef, Tozeur",
+      t: { fr: "Vieux quartier aux façades de briques.", en: "Old quarter with patterned brick facades.", es: "Barrio antiguo con fachadas de ladrillo.", de: "Altstadt mit Ziegelfassaden.", it: "Quartiere antico con facciate in mattoni.", ar: "حي قديم بواجهات من الطوب." } },
+    { n: "Chott el-Jérid", ar: "شط الجريد", i: ["nature", "adventure"], q: "Chott el Djerid",
+      t: { fr: "Immense lac salé, mirages au lever du jour.", en: "Vast salt lake, mirages at sunrise.", es: "Inmenso lago salado, espejismos al amanecer.", de: "Riesiger Salzsee, Luftspiegelungen bei Sonnenaufgang.", it: "Immenso lago salato, miraggi all'alba.", ar: "بحيرة ملحية شاسعة وسراب عند الشروق." } },
+    { n: "Chebika", ar: "الشبيكة", i: ["adventure", "nature"], q: "Chebika oasis",
+      t: { fr: "Oasis de montagne avec source et canyon.", en: "Mountain oasis with a spring and canyon.", es: "Oasis de montaña con manantial y cañón.", de: "Bergoase mit Quelle und Schlucht.", it: "Oasi di montagna con sorgente e canyon.", ar: "واحة جبلية بعين ماء ووادٍ." } }
+  ],
+  casablanca: [
+    { n: "Mosquée Hassan II", ar: "مسجد الحسن الثاني", i: ["culture"], q: "Hassan II Mosque",
+      t: { fr: "Minaret géant bâti en partie sur la mer.", en: "Giant minaret built partly over the sea.", es: "Minarete gigante construido en parte sobre el mar.", de: "Riesiges Minarett, teils über dem Meer gebaut.", it: "Minareto gigante costruito in parte sul mare.", ar: "مئذنة عملاقة مبنية جزئياً فوق البحر." } },
+    { n: "Corniche d'Aïn Diab", ar: "كورنيش عين الذياب", i: ["beach", "food"], q: "Ain Diab Corniche",
+      t: { fr: "Front de mer, plages et cafés.", en: "Seafront, beaches and cafés.", es: "Paseo marítimo, playas y cafés.", de: "Uferpromenade, Strände und Cafés.", it: "Lungomare, spiagge e caffè.", ar: "واجهة بحرية وشواطئ ومقاهٍ." } },
+    { n: "Quartier des Habous", ar: "حي الأحباس", i: ["city", "food"], q: "Quartier Habous Casablanca",
+      t: { fr: "Nouvelle médina, librairies et pâtisseries.", en: "New medina, bookshops and pastry shops.", es: "Nueva medina, librerías y pastelerías.", de: "Neue Medina, Buchläden und Konditoreien.", it: "Nuova medina, librerie e pasticcerie.", ar: "المدينة الجديدة ومكتبات ومحلات حلويات." } },
+    { n: "Place Mohammed V", ar: "ساحة محمد الخامس", i: ["city", "culture"], q: "Mohammed V Square Casablanca",
+      t: { fr: "Bâtiments administratifs néo-mauresques.", en: "Neo-Moorish administrative buildings.", es: "Edificios administrativos neomoriscos.", de: "Neomaurische Verwaltungsgebäude.", it: "Edifici amministrativi neomoreschi.", ar: "مبانٍ إدارية على الطراز الموريسكي الجديد." } }
+  ],
+  agadir: [
+    { n: "Plage d'Agadir", ar: "شاطئ أكادير", i: ["beach"], q: "Agadir beach",
+      t: { fr: "Plusieurs kilomètres de sable et promenade.", en: "Several kilometres of sand and promenade.", es: "Varios kilómetros de arena y paseo.", de: "Mehrere Kilometer Sand und Promenade.", it: "Diversi chilometri di sabbia e passeggiata.", ar: "عدة كيلومترات من الرمال وممشى." } },
+    { n: "Kasbah d'Agadir Oufella", ar: "قصبة أكادير أوفلا", i: ["culture"], q: "Agadir Oufella",
+      t: { fr: "Colline et vue sur toute la baie.", en: "Hilltop with a view over the whole bay.", es: "Colina con vistas a toda la bahía.", de: "Hügel mit Blick über die ganze Bucht.", it: "Collina con vista su tutta la baia.", ar: "تلة تطل على الخليج كله." } },
+    { n: "Souk El Had", ar: "سوق الأحد", i: ["food", "city"], q: "Souk El Had Agadir",
+      t: { fr: "Grand marché d'épices, fruits et artisanat.", en: "Large market of spices, fruit and crafts.", es: "Gran mercado de especias, fruta y artesanía.", de: "Großer Markt mit Gewürzen, Obst und Handwerk.", it: "Grande mercato di spezie, frutta e artigianato.", ar: "سوق كبير للتوابل والفواكه والصناعة التقليدية." } },
+    { n: "Taghazout", ar: "تغازوت", i: ["beach", "adventure"], q: "Taghazout",
+      t: { fr: "Village de surf au nord de la ville.", en: "Surf village north of the city.", es: "Pueblo surfero al norte de la ciudad.", de: "Surferdorf nördlich der Stadt.", it: "Villaggio del surf a nord della città.", ar: "قرية لركوب الأمواج شمال المدينة." } }
+  ],
+  tangier: [
+    { n: "Kasbah de Tanger", ar: "قصبة طنجة", i: ["culture", "city"], q: "Kasbah of Tangier",
+      t: { fr: "Ruelles blanches et musée de la Kasbah.", en: "White alleys and the Kasbah Museum.", es: "Callejones blancos y museo de la Kasbah.", de: "Weiße Gassen und Kasbah-Museum.", it: "Vicoli bianchi e museo della Kasbah.", ar: "أزقة بيضاء ومتحف القصبة." } },
+    { n: "Grottes d'Hercule", ar: "مغارة هرقل", i: ["nature"], q: "Caves of Hercules",
+      t: { fr: "Grotte ouverte sur l'Atlantique.", en: "Cave opening onto the Atlantic.", es: "Cueva abierta al Atlántico.", de: "Höhle mit Öffnung zum Atlantik.", it: "Grotta aperta sull'Atlantico.", ar: "مغارة تطل على الأطلسي." } },
+    { n: "Cap Spartel", ar: "رأس سبارطيل", i: ["nature"], q: "Cape Spartel",
+      t: { fr: "Phare à la rencontre des deux mers.", en: "Lighthouse where the two seas meet.", es: "Faro donde se unen los dos mares.", de: "Leuchtturm, wo sich zwei Meere treffen.", it: "Faro dove si incontrano i due mari.", ar: "منارة حيث يلتقي البحران." } },
+    { n: "Petit Socco", ar: "السوق الداخل", i: ["food", "city"], q: "Petit Socco Tangier",
+      t: { fr: "Petite place de cafés au cœur de la médina.", en: "Small café square in the heart of the medina.", es: "Plaza de cafés en el corazón de la medina.", de: "Kleiner Café-Platz im Herzen der Medina.", it: "Piazzetta di caffè nel cuore della medina.", ar: "ساحة مقاهٍ صغيرة في قلب المدينة العتيقة." } }
+  ],
+  chefchaouen: [
+    { n: "Médina bleue", ar: "المدينة الزرقاء", i: ["culture", "city"], q: "Chefchaouen medina",
+      t: { fr: "Ruelles et escaliers peints en bleu.", en: "Alleys and stairways painted blue.", es: "Callejuelas y escaleras pintadas de azul.", de: "Blau gestrichene Gassen und Treppen.", it: "Vicoli e scale dipinti di blu.", ar: "أزقة وأدراج مطلية بالأزرق." } },
+    { n: "Place Outa el-Hammam", ar: "ساحة وطاء الحمام", i: ["food", "city"], q: "Plaza Uta el-Hammam",
+      t: { fr: "Place centrale, kasbah et terrasses.", en: "Main square, kasbah and terraces.", es: "Plaza central, alcazaba y terrazas.", de: "Hauptplatz, Kasbah und Terrassen.", it: "Piazza principale, kasbah e terrazze.", ar: "الساحة الرئيسية والقصبة والمقاهي." } },
+    { n: "Mosquée espagnole", ar: "المسجد الإسباني", i: ["nature"], q: "Spanish Mosque Chefchaouen",
+      t: { fr: "Courte montée pour la vue au coucher du soleil.", en: "Short climb for the sunset view.", es: "Breve subida para ver el atardecer.", de: "Kurzer Aufstieg für den Sonnenuntergang.", it: "Breve salita per il tramonto.", ar: "صعود قصير لمشاهدة الغروب." } },
+    { n: "Cascades d'Akchour", ar: "شلالات أقشور", i: ["nature", "adventure"], q: "Akchour waterfalls",
+      t: { fr: "Randonnée vers des cascades et un pont naturel.", en: "Hike to waterfalls and a natural bridge.", es: "Senderismo a cascadas y un puente natural.", de: "Wanderung zu Wasserfällen und Naturbrücke.", it: "Escursione a cascate e ponte naturale.", ar: "مسار نحو شلالات وجسر طبيعي." } }
+  ],
+  essaouira: [
+    { n: "Médina d'Essaouira", ar: "مدينة الصويرة العتيقة", i: ["culture", "city"], q: "Medina of Essaouira",
+      t: { fr: "Médina classée, galeries et ateliers de thuya.", en: "Listed medina, galleries and thuya workshops.", es: "Medina protegida, galerías y talleres de tuya.", de: "Geschützte Medina, Galerien und Thuja-Werkstätten.", it: "Medina tutelata, gallerie e laboratori di tuia.", ar: "مدينة مصنفة وأروقة وورشات العرعار." } },
+    { n: "Skala de la Ville", ar: "سقالة المدينة", i: ["culture"], q: "Skala de la Ville Essaouira",
+      t: { fr: "Remparts et canons face à l'océan.", en: "Ramparts and cannons facing the ocean.", es: "Murallas y cañones frente al océano.", de: "Mauern und Kanonen am Ozean.", it: "Bastioni e cannoni sull'oceano.", ar: "أسوار ومدافع تطل على المحيط." } },
+    { n: "Port de pêche", ar: "ميناء الصيد", i: ["food"], q: "Essaouira port",
+      t: { fr: "Barques bleues et poisson grillé.", en: "Blue boats and grilled fish.", es: "Barcas azules y pescado a la brasa.", de: "Blaue Boote und gegrillter Fisch.", it: "Barche blu e pesce alla griglia.", ar: "قوارب زرقاء وسمك مشوي." } },
+    { n: "Plage d'Essaouira", ar: "شاطئ الصويرة", i: ["beach", "adventure"], q: "Essaouira beach",
+      t: { fr: "Grande plage pour le kitesurf.", en: "Wide beach for kitesurfing.", es: "Gran playa para el kitesurf.", de: "Breiter Strand zum Kitesurfen.", it: "Ampia spiaggia per il kitesurf.", ar: "شاطئ واسع لركوب الأمواج بالطائرة الورقية." } }
+  ],
+  luxor: [
+    { n: "Temple de Karnak", ar: "معبد الكرنك", i: ["culture"], q: "Karnak Temple",
+      t: { fr: "Immense ensemble de temples et salle hypostyle.", en: "Vast temple complex and hypostyle hall.", es: "Inmenso complejo de templos y sala hipóstila.", de: "Riesige Tempelanlage und Säulensaal.", it: "Immenso complesso templare e sala ipostila.", ar: "مجمع معابد ضخم وقاعة الأعمدة." } },
+    { n: "Temple de Louxor", ar: "معبد الأقصر", i: ["culture"], q: "Luxor Temple",
+      t: { fr: "Temple au centre-ville, éclairé le soir.", en: "Temple in the town centre, lit at night.", es: "Templo en el centro, iluminado de noche.", de: "Tempel im Zentrum, abends beleuchtet.", it: "Tempio in centro, illuminato la sera.", ar: "معبد في وسط المدينة مضاء ليلاً." } },
+    { n: "Vallée des Rois", ar: "وادي الملوك", i: ["culture", "adventure"], q: "Valley of the Kings",
+      t: { fr: "Tombes royales peintes sur la rive ouest.", en: "Painted royal tombs on the west bank.", es: "Tumbas reales pintadas en la orilla oeste.", de: "Bemalte Königsgräber am Westufer.", it: "Tombe reali dipinte sulla riva ovest.", ar: "مقابر ملكية ملونة على الضفة الغربية." } },
+    { n: "Temple d'Hatchepsout", ar: "معبد حتشبسوت", i: ["culture"], q: "Mortuary Temple of Hatshepsut",
+      t: { fr: "Terrasses adossées à la falaise.", en: "Terraces set against the cliff.", es: "Terrazas apoyadas en el acantilado.", de: "Terrassen vor der Felswand.", it: "Terrazze addossate alla falesia.", ar: "مصاطب مستندة إلى الجرف." } }
+  ],
+  aswan: [
+    { n: "Temple de Philae", ar: "معبد فيلة", i: ["culture"], q: "Philae Temple",
+      t: { fr: "Temple d'Isis sur une île, accès en bateau.", en: "Temple of Isis on an island, reached by boat.", es: "Templo de Isis en una isla, en barco.", de: "Isis-Tempel auf einer Insel, per Boot.", it: "Tempio di Iside su un'isola, in barca.", ar: "معبد إيزيس على جزيرة يُصل إليه بالقارب." } },
+    { n: "Abou Simbel", ar: "أبو سمبل", i: ["culture", "adventure"], q: "Abu Simbel temples",
+      t: { fr: "Temples de Ramsès II, excursion d'une journée.", en: "Temples of Ramesses II, day trip.", es: "Templos de Ramsés II, excursión de un día.", de: "Tempel Ramses' II., Tagesausflug.", it: "Templi di Ramses II, gita di un giorno.", ar: "معابد رمسيس الثاني برحلة يوم." } },
+    { n: "Village nubien", ar: "القرية النوبية", i: ["culture", "food"], q: "Gharb Soheil Nubian village",
+      t: { fr: "Maisons colorées sur la rive ouest.", en: "Colourful houses on the west bank.", es: "Casas de colores en la orilla oeste.", de: "Bunte Häuser am Westufer.", it: "Case colorate sulla riva ovest.", ar: "بيوت ملونة على الضفة الغربية." } },
+    { n: "Promenade en felouque", ar: "نزهة بالفلوكة", i: ["nature"], q: "Elephantine Island Aswan",
+      t: { fr: "Voile autour de l'île Éléphantine.", en: "Sailing around Elephantine Island.", es: "Navegación alrededor de la isla Elefantina.", de: "Segeln um die Insel Elephantine.", it: "Vela intorno all'isola Elefantina.", ar: "إبحار حول جزيرة الفنتين." } }
+  ],
+  sharm: [
+    { n: "Parc national de Ras Mohammed", ar: "محمية رأس محمد", i: ["nature", "beach"], q: "Ras Muhammad National Park",
+      t: { fr: "Plongée et snorkeling sur les récifs.", en: "Diving and snorkelling on the reefs.", es: "Buceo y esnórquel en los arrecifes.", de: "Tauchen und Schnorcheln an den Riffen.", it: "Immersioni e snorkeling sulle barriere.", ar: "غوص وسباحة بين الشعاب." } },
+    { n: "Naama Bay", ar: "خليج نعمة", i: ["beach", "food"], q: "Naama Bay",
+      t: { fr: "Baie animée, plage et promenade.", en: "Lively bay, beach and promenade.", es: "Bahía animada, playa y paseo.", de: "Belebte Bucht, Strand und Promenade.", it: "Baia animata, spiaggia e passeggiata.", ar: "خليج نابض بالحياة وشاطئ وممشى." } },
+    { n: "Mont Sinaï", ar: "جبل موسى", i: ["adventure", "nature"], q: "Mount Sinai",
+      t: { fr: "Ascension de nuit pour le lever du soleil.", en: "Night climb for the sunrise.", es: "Ascenso nocturno para el amanecer.", de: "Nächtlicher Aufstieg zum Sonnenaufgang.", it: "Salita notturna per l'alba.", ar: "صعود ليلي لمشاهدة الشروق." } },
+    { n: "Monastère Sainte-Catherine", ar: "دير سانت كاترين", i: ["culture"], q: "Saint Catherine's Monastery",
+      t: { fr: "Monastère ancien au pied du Sinaï.", en: "Ancient monastery at the foot of Sinai.", es: "Antiguo monasterio al pie del Sinaí.", de: "Altes Kloster am Fuß des Sinai.", it: "Antico monastero ai piedi del Sinai.", ar: "دير قديم عند سفح سيناء." } }
+  ],
+  alexandria: [
+    { n: "Bibliotheca Alexandrina", ar: "مكتبة الإسكندرية", i: ["culture"], q: "Bibliotheca Alexandrina",
+      t: { fr: "Bibliothèque et musées face à la mer.", en: "Library and museums facing the sea.", es: "Biblioteca y museos frente al mar.", de: "Bibliothek und Museen am Meer.", it: "Biblioteca e musei sul mare.", ar: "مكتبة ومتاحف تطل على البحر." } },
+    { n: "Citadelle de Qaitbay", ar: "قلعة قايتباي", i: ["culture"], q: "Citadel of Qaitbay",
+      t: { fr: "Fort à l'emplacement de l'ancien phare.", en: "Fort on the site of the ancient lighthouse.", es: "Fuerte en el lugar del antiguo faro.", de: "Festung am Ort des antiken Leuchtturms.", it: "Forte sul sito dell'antico faro.", ar: "قلعة في موقع المنارة القديمة." } },
+    { n: "Corniche d'Alexandrie", ar: "كورنيش الإسكندرية", i: ["city", "food"], q: "Alexandria Corniche",
+      t: { fr: "Longue promenade et restaurants de poisson.", en: "Long promenade and fish restaurants.", es: "Largo paseo y restaurantes de pescado.", de: "Lange Promenade und Fischrestaurants.", it: "Lunga passeggiata e ristoranti di pesce.", ar: "ممشى طويل ومطاعم سمك." } },
+    { n: "Catacombes de Kom el-Chouqafa", ar: "مقابر كوم الشقافة", i: ["culture"], q: "Catacombs of Kom El Shoqafa",
+      t: { fr: "Nécropole gréco-romaine souterraine.", en: "Underground Greco-Roman necropolis.", es: "Necrópolis grecorromana subterránea.", de: "Unterirdische griechisch-römische Nekropole.", it: "Necropoli greco-romana sotterranea.", ar: "مقبرة يونانية رومانية تحت الأرض." } }
+  ],
+  bodrum: [
+    { n: "Château Saint-Pierre", ar: "قلعة القديس بطرس", i: ["culture"], q: "Bodrum Castle",
+      t: { fr: "Château et musée d'archéologie sous-marine.", en: "Castle and museum of underwater archaeology.", es: "Castillo y museo de arqueología subacuática.", de: "Burg und Museum für Unterwasserarchäologie.", it: "Castello e museo di archeologia subacquea.", ar: "قلعة ومتحف للآثار الغارقة." } },
+    { n: "Mausolée d'Halicarnasse", ar: "ضريح هاليكارناسوس", i: ["culture"], q: "Mausoleum at Halicarnassus",
+      t: { fr: "Vestiges d'une des Sept Merveilles.", en: "Remains of one of the Seven Wonders.", es: "Restos de una de las Siete Maravillas.", de: "Reste eines der sieben Weltwunder.", it: "Resti di una delle Sette Meraviglie.", ar: "بقايا إحدى عجائب الدنيا السبع." } },
+    { n: "Gümbet", ar: "غومبت", i: ["beach"], q: "Gumbet beach",
+      t: { fr: "Baie et plage proches de la ville.", en: "Bay and beach close to town.", es: "Bahía y playa cerca de la ciudad.", de: "Bucht und Strand nahe der Stadt.", it: "Baia e spiaggia vicino alla città.", ar: "خليج وشاطئ قريبان من المدينة." } },
+    { n: "Moulins de Bodrum", ar: "طواحين بودروم", i: ["nature"], q: "Bodrum windmills",
+      t: { fr: "Colline aux moulins et vue sur les deux baies.", en: "Windmill hill with a view of both bays.", es: "Colina de molinos con vistas a las dos bahías.", de: "Mühlenhügel mit Blick auf beide Buchten.", it: "Collina dei mulini con vista sulle due baie.", ar: "تلة الطواحين وإطلالة على الخليجين." } }
+  ],
+  izmir: [
+    { n: "Éphèse", ar: "أفسس", i: ["culture"], q: "Ephesus",
+      t: { fr: "Bibliothèque de Celsus et grand théâtre.", en: "Library of Celsus and the great theatre.", es: "Biblioteca de Celso y gran teatro.", de: "Celsus-Bibliothek und großes Theater.", it: "Biblioteca di Celso e grande teatro.", ar: "مكتبة سيلسوس والمسرح الكبير." } },
+    { n: "Kemeraltı", ar: "كمر آلتي", i: ["food", "city"], q: "Kemeralti Bazaar",
+      t: { fr: "Vieux bazar et cafés d'Izmir.", en: "Izmir's old bazaar and cafés.", es: "Viejo bazar y cafés de Esmirna.", de: "Alter Basar und Cafés von Izmir.", it: "Vecchio bazar e caffè di Smirne.", ar: "البازار القديم ومقاهي إزمير." } },
+    { n: "Kordon", ar: "كوردون", i: ["city"], q: "Kordon Izmir",
+      t: { fr: "Promenade au bord du golfe au coucher du soleil.", en: "Gulf-side promenade at sunset.", es: "Paseo junto al golfo al atardecer.", de: "Promenade am Golf bei Sonnenuntergang.", it: "Passeggiata sul golfo al tramonto.", ar: "ممشى على الخليج عند الغروب." } },
+    { n: "Şirince", ar: "شيرينجه", i: ["food", "nature"], q: "Sirince village",
+      t: { fr: "Village de collines près d'Éphèse.", en: "Hill village near Ephesus.", es: "Pueblo de colinas cerca de Éfeso.", de: "Hügeldorf bei Ephesos.", it: "Villaggio collinare vicino a Efeso.", ar: "قرية جبلية قرب أفسس." } }
+  ],
+  pamukkale: [
+    { n: "Travertins de Pamukkale", ar: "مدرجات باموكاله", i: ["nature"], q: "Pamukkale travertines",
+      t: { fr: "Bassins blancs à parcourir pieds nus.", en: "White pools to walk barefoot.", es: "Pozas blancas para recorrer descalzo.", de: "Weiße Becken, barfuß zu begehen.", it: "Vasche bianche da percorrere a piedi nudi.", ar: "أحواض بيضاء تُمشى حافياً." } },
+    { n: "Hiérapolis", ar: "هيرابوليس", i: ["culture"], q: "Hierapolis",
+      t: { fr: "Cité antique et grand théâtre romain.", en: "Ancient city and large Roman theatre.", es: "Ciudad antigua y gran teatro romano.", de: "Antike Stadt und großes römisches Theater.", it: "Città antica e grande teatro romano.", ar: "مدينة قديمة ومسرح روماني كبير." } },
+    { n: "Piscine antique", ar: "حوض كليوباترا", i: ["nature"], q: "Antique Pool Pamukkale",
+      t: { fr: "Baignade dans une eau thermale sur des colonnes.", en: "Swim in thermal water over fallen columns.", es: "Baño en agua termal sobre columnas.", de: "Baden im Thermalwasser über Säulen.", it: "Bagno in acqua termale tra colonne.", ar: "سباحة في مياه حارة فوق أعمدة." } },
+    { n: "Laodicée", ar: "لاودكية", i: ["culture"], q: "Laodicea on the Lycus",
+      t: { fr: "Site antique proche, peu fréquenté.", en: "Nearby ancient site, few visitors.", es: "Sitio antiguo cercano, poco visitado.", de: "Nahe antike Stätte, wenig besucht.", it: "Sito antico vicino, poco frequentato.", ar: "موقع أثري قريب قليل الزوار." } }
+  ],
+  fethiye: [
+    { n: "Ölüdeniz", ar: "أولودنيز", i: ["beach"], q: "Oludeniz",
+      t: { fr: "Lagon turquoise et plage abritée.", en: "Turquoise lagoon and sheltered beach.", es: "Laguna turquesa y playa resguardada.", de: "Türkise Lagune und geschützter Strand.", it: "Laguna turchese e spiaggia riparata.", ar: "بحيرة فيروزية وشاطئ محمي." } },
+    { n: "Babadağ", ar: "باباداغ", i: ["adventure"], q: "Babadag Fethiye",
+      t: { fr: "Montagne célèbre pour le parapente.", en: "Mountain famous for paragliding.", es: "Montaña famosa por el parapente.", de: "Berg, bekannt fürs Gleitschirmfliegen.", it: "Montagna famosa per il parapendio.", ar: "جبل مشهور بالطيران الشراعي." } },
+    { n: "Tombeau d'Amyntas", ar: "قبر أمينتاس", i: ["culture"], q: "Tomb of Amyntas",
+      t: { fr: "Tombe lycienne taillée dans la falaise.", en: "Lycian tomb carved into the cliff.", es: "Tumba licia tallada en el acantilado.", de: "In den Fels gehauenes lykisches Grab.", it: "Tomba licia scolpita nella roccia.", ar: "قبر ليكي منحوت في الجرف." } },
+    { n: "Kayaköy", ar: "كاياكوي", i: ["culture", "nature"], q: "Kayakoy",
+      t: { fr: "Village abandonné à flanc de colline.", en: "Abandoned hillside village.", es: "Pueblo abandonado en la ladera.", de: "Verlassenes Dorf am Hang.", it: "Villaggio abbandonato sul pendio.", ar: "قرية مهجورة على سفح التل." } }
+  ],
+  mykonos: [
+    { n: "Moulins de Kato Mili", ar: "طواحين كاتو ميلي", i: ["culture"], q: "Mykonos windmills",
+      t: { fr: "Rangée de moulins au-dessus de la ville.", en: "Row of windmills above the town.", es: "Hilera de molinos sobre la ciudad.", de: "Windmühlenreihe über der Stadt.", it: "Fila di mulini sopra la città.", ar: "صف من الطواحين فوق البلدة." } },
+    { n: "Petite Venise", ar: "فينيسيا الصغيرة", i: ["city", "food"], q: "Little Venice Mykonos",
+      t: { fr: "Maisons sur l'eau et coucher de soleil.", en: "Houses on the water and sunset.", es: "Casas sobre el agua y atardecer.", de: "Häuser am Wasser und Sonnenuntergang.", it: "Case sull'acqua e tramonto.", ar: "بيوت على الماء وغروب الشمس." } },
+    { n: "Délos", ar: "ديلوس", i: ["culture", "adventure"], q: "Delos",
+      t: { fr: "Île sacrée antique, accès en bateau.", en: "Ancient sacred island, reached by boat.", es: "Isla sagrada antigua, en barco.", de: "Antike heilige Insel, per Boot.", it: "Antica isola sacra, in barca.", ar: "جزيرة مقدسة قديمة يُصل إليها بالقارب." } },
+    { n: "Plage de Psarou", ar: "شاطئ بسارو", i: ["beach"], q: "Psarou beach",
+      t: { fr: "Crique de sable abritée au sud.", en: "Sheltered sandy cove in the south.", es: "Cala de arena resguardada al sur.", de: "Geschützte Sandbucht im Süden.", it: "Caletta sabbiosa riparata a sud.", ar: "خليج رملي محمي في الجنوب." } }
+  ],
+  crete: [
+    { n: "Knossos", ar: "كنوسوس", i: ["culture"], q: "Knossos",
+      t: { fr: "Palais minoen près d'Héraklion.", en: "Minoan palace near Heraklion.", es: "Palacio minoico cerca de Heraclión.", de: "Minoischer Palast bei Heraklion.", it: "Palazzo minoico vicino a Heraklion.", ar: "قصر مينوسي قرب هيراكليون." } },
+    { n: "Port vénitien de La Canée", ar: "ميناء خانيا البندقي", i: ["city", "food"], q: "Chania Venetian harbour",
+      t: { fr: "Phare, quais et tavernes.", en: "Lighthouse, quays and tavernas.", es: "Faro, muelles y tabernas.", de: "Leuchtturm, Kais und Tavernen.", it: "Faro, banchine e taverne.", ar: "منارة وأرصفة ومطاعم." } },
+    { n: "Gorges de Samaria", ar: "وادي سماريا", i: ["nature", "adventure"], q: "Samaria Gorge",
+      t: { fr: "Longue randonnée jusqu'à la mer de Libye.", en: "Long hike down to the Libyan Sea.", es: "Larga caminata hasta el mar de Libia.", de: "Lange Wanderung bis zum Libyschen Meer.", it: "Lunga escursione fino al Mar Libico.", ar: "مسار طويل حتى البحر الليبي." } },
+    { n: "Balos", ar: "بالوس", i: ["beach"], q: "Balos lagoon",
+      t: { fr: "Lagon aux eaux claires à l'ouest.", en: "Clear-water lagoon in the west.", es: "Laguna de aguas claras al oeste.", de: "Lagune mit klarem Wasser im Westen.", it: "Laguna di acque limpide a ovest.", ar: "بحيرة صافية المياه في الغرب." } }
+  ],
+  rhodes: [
+    { n: "Vieille ville de Rhodes", ar: "مدينة رودس القديمة", i: ["culture", "city"], q: "Medieval City of Rhodes",
+      t: { fr: "Remparts et rue des Chevaliers.", en: "Ramparts and the Street of the Knights.", es: "Murallas y calle de los Caballeros.", de: "Stadtmauern und Ritterstraße.", it: "Mura e via dei Cavalieri.", ar: "أسوار وشارع الفرسان." } },
+    { n: "Palais des Grands Maîtres", ar: "قصر السادة الكبار", i: ["culture"], q: "Palace of the Grand Master of the Knights of Rhodes",
+      t: { fr: "Forteresse-palais restaurée.", en: "Restored fortress palace.", es: "Palacio fortaleza restaurado.", de: "Restaurierter Festungspalast.", it: "Palazzo fortezza restaurato.", ar: "قصر حصين مرمم." } },
+    { n: "Lindos", ar: "ليندوس", i: ["culture", "beach"], q: "Lindos",
+      t: { fr: "Village blanc et acropole sur la mer.", en: "White village and acropolis over the sea.", es: "Pueblo blanco y acrópolis sobre el mar.", de: "Weißes Dorf und Akropolis über dem Meer.", it: "Villaggio bianco e acropoli sul mare.", ar: "قرية بيضاء وأكروبوليس فوق البحر." } },
+    { n: "Baie d'Anthony Quinn", ar: "خليج أنتوني كوين", i: ["beach", "nature"], q: "Anthony Quinn Bay",
+      t: { fr: "Petite baie aux eaux turquoise.", en: "Small bay with turquoise water.", es: "Pequeña bahía de aguas turquesa.", de: "Kleine Bucht mit türkisem Wasser.", it: "Piccola baia dalle acque turchesi.", ar: "خليج صغير بمياه فيروزية." } }
+  ],
+  corfu: [
+    { n: "Vieille ville de Corfou", ar: "مدينة كورفو القديمة", i: ["culture", "city"], q: "Old Town of Corfu",
+      t: { fr: "Ruelles, arcades du Liston et esplanade.", en: "Alleys, Liston arcades and the esplanade.", es: "Callejuelas, soportales del Liston y explanada.", de: "Gassen, Liston-Arkaden und Esplanade.", it: "Vicoli, portici del Liston e spianata.", ar: "أزقة وأروقة ليستون والساحة." } },
+    { n: "Vieille forteresse", ar: "القلعة القديمة", i: ["culture"], q: "Old Fortress of Corfu",
+      t: { fr: "Citadelle vénitienne sur un promontoire.", en: "Venetian citadel on a headland.", es: "Ciudadela veneciana sobre un promontorio.", de: "Venezianische Zitadelle auf einer Landzunge.", it: "Cittadella veneziana su un promontorio.", ar: "قلعة بندقية على رأس بحري." } },
+    { n: "Kanoni et Pontikonissi", ar: "كانوني وبونتيكونيسي", i: ["nature"], q: "Pontikonisi",
+      t: { fr: "Monastère sur un îlot et vue célèbre.", en: "Monastery on an islet and a famous view.", es: "Monasterio en un islote y vista famosa.", de: "Kloster auf einer Insel und berühmter Blick.", it: "Monastero su un isolotto e vista famosa.", ar: "دير على جزيرة صغيرة ومنظر شهير." } },
+    { n: "Paleokastritsa", ar: "باليوكاستريتسا", i: ["beach", "nature"], q: "Paleokastritsa",
+      t: { fr: "Criques et monastère sur la côte ouest.", en: "Coves and monastery on the west coast.", es: "Calas y monasterio en la costa oeste.", de: "Buchten und Kloster an der Westküste.", it: "Calette e monastero sulla costa ovest.", ar: "خلجان ودير على الساحل الغربي." } }
+  ],
+  thessaloniki: [
+    { n: "Tour Blanche", ar: "البرج الأبيض", i: ["culture", "city"], q: "White Tower of Thessaloniki",
+      t: { fr: "Symbole de la ville sur le front de mer.", en: "City symbol on the waterfront.", es: "Símbolo de la ciudad en el paseo marítimo.", de: "Wahrzeichen an der Uferpromenade.", it: "Simbolo della città sul lungomare.", ar: "رمز المدينة على الواجهة البحرية." } },
+    { n: "Rotonde de Galère", ar: "روتوندا غاليريوس", i: ["culture"], q: "Rotunda of Galerius",
+      t: { fr: "Monument romain et mosaïques.", en: "Roman monument and mosaics.", es: "Monumento romano y mosaicos.", de: "Römisches Bauwerk und Mosaike.", it: "Monumento romano e mosaici.", ar: "نصب روماني وفسيفساء." } },
+    { n: "Ano Poli", ar: "آنو بولي", i: ["city", "nature"], q: "Ano Poli Thessaloniki",
+      t: { fr: "Haute ville, remparts et vue sur le golfe.", en: "Upper town, walls and a view of the gulf.", es: "Ciudad alta, murallas y vistas al golfo.", de: "Oberstadt, Mauern und Blick auf den Golf.", it: "Città alta, mura e vista sul golfo.", ar: "المدينة العليا وأسوار وإطلالة على الخليج." } },
+    { n: "Marché Modiano", ar: "سوق موديانو", i: ["food"], q: "Modiano Market",
+      t: { fr: "Halles couvertes et produits locaux.", en: "Covered market and local produce.", es: "Mercado cubierto y productos locales.", de: "Markthalle und regionale Produkte.", it: "Mercato coperto e prodotti locali.", ar: "سوق مسقوف ومنتجات محلية." } }
+  ],
+  split: [
+    { n: "Palais de Dioclétien", ar: "قصر دقلديانوس", i: ["culture", "city"], q: "Diocletian's Palace",
+      t: { fr: "Palais romain devenu vieille ville.", en: "Roman palace turned old town.", es: "Palacio romano convertido en casco antiguo.", de: "Römischer Palast, heute Altstadt.", it: "Palazzo romano diventato centro storico.", ar: "قصر روماني صار المدينة القديمة." } },
+    { n: "Riva", ar: "الريفا", i: ["city", "food"], q: "Riva Split",
+      t: { fr: "Promenade du port et cafés.", en: "Harbour promenade and cafés.", es: "Paseo del puerto y cafés.", de: "Hafenpromenade und Cafés.", it: "Passeggiata del porto e caffè.", ar: "ممشى الميناء ومقاهٍ." } },
+    { n: "Colline de Marjan", ar: "تلة مريان", i: ["nature"], q: "Marjan hill",
+      t: { fr: "Forêt, sentiers et belvédères.", en: "Forest, trails and viewpoints.", es: "Bosque, senderos y miradores.", de: "Wald, Wege und Aussichtspunkte.", it: "Bosco, sentieri e belvedere.", ar: "غابة ومسارات ونقاط مشاهدة." } },
+    { n: "Île de Hvar", ar: "جزيرة هفار", i: ["beach", "adventure"], q: "Hvar town",
+      t: { fr: "Excursion en bateau vers une île voisine.", en: "Boat trip to a nearby island.", es: "Excursión en barco a una isla cercana.", de: "Bootsausflug zu einer Nachbarinsel.", it: "Gita in barca su un'isola vicina.", ar: "رحلة بالقارب إلى جزيرة قريبة." } }
+  ],
+  zagreb: [
+    { n: "Gornji Grad", ar: "المدينة العليا", i: ["culture", "city"], q: "Gornji Grad Zagreb",
+      t: { fr: "Église Saint-Marc au toit coloré.", en: "St Mark's Church with its colourful roof.", es: "Iglesia de San Marcos y su tejado de colores.", de: "Markuskirche mit buntem Dach.", it: "Chiesa di San Marco dal tetto colorato.", ar: "كنيسة القديس مرقس بسقفها الملون." } },
+    { n: "Place Ban Jelačić", ar: "ساحة بان يلاتشيتش", i: ["city"], q: "Ban Jelacic Square",
+      t: { fr: "Place centrale animée.", en: "Lively main square.", es: "Animada plaza central.", de: "Belebter Hauptplatz.", it: "Animata piazza centrale.", ar: "ساحة مركزية نابضة." } },
+    { n: "Marché de Dolac", ar: "سوق دولاتس", i: ["food"], q: "Dolac Market",
+      t: { fr: "Marché aux parasols rouges.", en: "Market under red umbrellas.", es: "Mercado de sombrillas rojas.", de: "Markt unter roten Schirmen.", it: "Mercato dagli ombrelloni rossi.", ar: "سوق تحت مظلات حمراء." } },
+    { n: "Lacs de Plitvice", ar: "بحيرات بليتفيتشه", i: ["nature", "adventure"], q: "Plitvice Lakes National Park",
+      t: { fr: "Lacs et cascades, excursion d'une journée.", en: "Lakes and waterfalls, day trip.", es: "Lagos y cascadas, excursión de un día.", de: "Seen und Wasserfälle, Tagesausflug.", it: "Laghi e cascate, gita di un giorno.", ar: "بحيرات وشلالات برحلة يوم." } }
+  ],
+  madeira: [
+    { n: "Funchal", ar: "فونشال", i: ["city", "food"], q: "Funchal",
+      t: { fr: "Vieille ville et marché dos Lavradores.", en: "Old town and the Lavradores market.", es: "Casco antiguo y mercado dos Lavradores.", de: "Altstadt und Markt dos Lavradores.", it: "Centro storico e mercato dos Lavradores.", ar: "المدينة القديمة وسوق لافرادوريس." } },
+    { n: "Levada das 25 Fontes", ar: "ليفادا الينابيع الخمسة والعشرين", i: ["nature", "adventure"], q: "Levada das 25 Fontes",
+      t: { fr: "Randonnée le long d'un canal jusqu'aux sources.", en: "Hike along a channel to the springs.", es: "Caminata junto a un canal hasta las fuentes.", de: "Wanderung entlang eines Kanals zu den Quellen.", it: "Escursione lungo un canale fino alle sorgenti.", ar: "مسار بجانب قناة حتى الينابيع." } },
+    { n: "Pico do Arieiro", ar: "قمة أرييرو", i: ["nature", "adventure"], q: "Pico do Arieiro",
+      t: { fr: "Sommet au-dessus des nuages.", en: "Summit above the clouds.", es: "Cumbre por encima de las nubes.", de: "Gipfel über den Wolken.", it: "Vetta sopra le nuvole.", ar: "قمة فوق الغيوم." } },
+    { n: "Porto Moniz", ar: "بورتو مونيز", i: ["beach", "nature"], q: "Porto Moniz natural pools",
+      t: { fr: "Piscines naturelles dans la lave.", en: "Natural pools in the lava rock.", es: "Piscinas naturales en la lava.", de: "Naturbecken im Lavagestein.", it: "Piscine naturali nella lava.", ar: "أحواض طبيعية في الصخر البركاني." } }
+  ],
+  algarve: [
+    { n: "Ponta da Piedade", ar: "بونتا دا بييداد", i: ["nature"], q: "Ponta da Piedade",
+      t: { fr: "Arches de roche et criques près de Lagos.", en: "Rock arches and coves near Lagos.", es: "Arcos de roca y calas cerca de Lagos.", de: "Felsbögen und Buchten bei Lagos.", it: "Archi di roccia e calette vicino a Lagos.", ar: "أقواس صخرية وخلجان قرب لاغوس." } },
+    { n: "Grotte de Benagil", ar: "مغارة بيناجيل", i: ["nature", "adventure"], q: "Benagil cave",
+      t: { fr: "Grotte marine visible en bateau ou kayak.", en: "Sea cave seen by boat or kayak.", es: "Cueva marina en barco o kayak.", de: "Meeresgrotte per Boot oder Kajak.", it: "Grotta marina in barca o kayak.", ar: "مغارة بحرية تُزار بالقارب أو الكاياك." } },
+    { n: "Vieille ville de Faro", ar: "مدينة فارو القديمة", i: ["culture", "city"], q: "Faro old town",
+      t: { fr: "Remparts et cathédrale.", en: "Walls and cathedral.", es: "Murallas y catedral.", de: "Mauern und Kathedrale.", it: "Mura e cattedrale.", ar: "أسوار وكاتدرائية." } },
+    { n: "Praia da Marinha", ar: "شاطئ مارينيا", i: ["beach"], q: "Praia da Marinha",
+      t: { fr: "Plage entre les falaises.", en: "Beach between the cliffs.", es: "Playa entre los acantilados.", de: "Strand zwischen den Klippen.", it: "Spiaggia tra le scogliere.", ar: "شاطئ بين الجروف." } }
+  ],
+  seville: [
+    { n: "Real Alcázar", ar: "قصر إشبيلية", i: ["culture"], q: "Alcázar of Seville",
+      t: { fr: "Palais mudéjar et jardins.", en: "Mudéjar palace and gardens.", es: "Palacio mudéjar y jardines.", de: "Mudéjar-Palast und Gärten.", it: "Palazzo mudéjar e giardini.", ar: "قصر مدجن وحدائق." } },
+    { n: "Cathédrale et Giralda", ar: "الكاتدرائية والخيرالدا", i: ["culture"], q: "Seville Cathedral",
+      t: { fr: "Ancien minaret devenu clocher.", en: "Former minaret turned bell tower.", es: "Antiguo alminar convertido en campanario.", de: "Ehemaliges Minarett, heute Glockenturm.", it: "Antico minareto diventato campanile.", ar: "مئذنة قديمة صارت برج أجراس." } },
+    { n: "Plaza de España", ar: "ساحة إسبانيا", i: ["city"], q: "Plaza de España Seville",
+      t: { fr: "Grande place en demi-cercle et azulejos.", en: "Large semicircular square and tiles.", es: "Gran plaza semicircular y azulejos.", de: "Großer halbrunder Platz und Fliesen.", it: "Grande piazza semicircolare e azulejos.", ar: "ساحة نصف دائرية كبيرة وبلاط مزخرف." } },
+    { n: "Triana", ar: "تريانا", i: ["food", "culture"], q: "Triana Seville",
+      t: { fr: "Quartier de céramique, tapas et flamenco.", en: "District of ceramics, tapas and flamenco.", es: "Barrio de cerámica, tapas y flamenco.", de: "Viertel der Keramik, Tapas und Flamenco.", it: "Quartiere di ceramica, tapas e flamenco.", ar: "حي الخزف والتاباس والفلامنكو." } }
+  ],
+  granada: [
+    { n: "Alhambra", ar: "قصر الحمراء", i: ["culture"], q: "Alhambra",
+      t: { fr: "Palais nasrides et jardins du Generalife.", en: "Nasrid palaces and Generalife gardens.", es: "Palacios nazaríes y jardines del Generalife.", de: "Nasridenpaläste und Gärten des Generalife.", it: "Palazzi nasridi e giardini del Generalife.", ar: "القصور النصرية وحدائق جنة العريف." } },
+    { n: "Albaicín", ar: "البيازين", i: ["city", "culture"], q: "Albaicín",
+      t: { fr: "Ancien quartier maure aux ruelles blanches.", en: "Old Moorish quarter of white alleys.", es: "Antiguo barrio morisco de calles blancas.", de: "Altes maurisches Viertel mit weißen Gassen.", it: "Antico quartiere moresco dai vicoli bianchi.", ar: "حي أندلسي قديم بأزقة بيضاء." } },
+    { n: "Mirador de San Nicolás", ar: "شرفة سان نيكولاس", i: ["nature"], q: "Mirador de San Nicolás",
+      t: { fr: "Vue sur l'Alhambra au coucher du soleil.", en: "View of the Alhambra at sunset.", es: "Vista de la Alhambra al atardecer.", de: "Blick auf die Alhambra bei Sonnenuntergang.", it: "Vista sull'Alhambra al tramonto.", ar: "إطلالة على الحمراء عند الغروب." } },
+    { n: "Sacromonte", ar: "ساكرومونتي", i: ["culture"], q: "Sacromonte",
+      t: { fr: "Maisons troglodytes et flamenco.", en: "Cave houses and flamenco.", es: "Casas cueva y flamenco.", de: "Höhlenhäuser und Flamenco.", it: "Case grotta e flamenco.", ar: "بيوت كهفية وفلامنكو." } }
+  ],
+  malaga: [
+    { n: "Alcazaba de Malaga", ar: "قصبة مالقة", i: ["culture"], q: "Alcazaba of Málaga",
+      t: { fr: "Forteresse maure et jardins.", en: "Moorish fortress and gardens.", es: "Fortaleza árabe y jardines.", de: "Maurische Festung und Gärten.", it: "Fortezza moresca e giardini.", ar: "قلعة أندلسية وحدائق." } },
+    { n: "Musée Picasso", ar: "متحف بيكاسو", i: ["culture"], q: "Museo Picasso Málaga",
+      t: { fr: "Œuvres de l'artiste dans sa ville natale.", en: "The artist's works in his home town.", es: "Obras del artista en su ciudad natal.", de: "Werke des Künstlers in seiner Heimatstadt.", it: "Opere dell'artista nella sua città natale.", ar: "أعمال الفنان في مدينته." } },
+    { n: "Plage de la Malagueta", ar: "شاطئ لا مالاغيتا", i: ["beach", "food"], q: "La Malagueta beach",
+      t: { fr: "Plage urbaine et poisson grillé.", en: "City beach and grilled fish.", es: "Playa urbana y espetos.", de: "Stadtstrand und gegrillter Fisch.", it: "Spiaggia cittadina e pesce alla griglia.", ar: "شاطئ المدينة وسمك مشوي." } },
+    { n: "Caminito del Rey", ar: "كامينيتو ديل ري", i: ["adventure", "nature"], q: "Caminito del Rey",
+      t: { fr: "Passerelle dans une gorge, réservation conseillée.", en: "Walkway through a gorge, booking advised.", es: "Pasarela en un desfiladero, mejor reservar.", de: "Steg durch eine Schlucht, Reservierung empfohlen.", it: "Passerella in una gola, meglio prenotare.", ar: "ممر في وادٍ ضيق ويُنصح بالحجز." } }
+  ],
+  valencia: [
+    { n: "Cité des arts et des sciences", ar: "مدينة الفنون والعلوم", i: ["culture", "city"], q: "City of Arts and Sciences",
+      t: { fr: "Architecture futuriste et aquarium.", en: "Futuristic architecture and aquarium.", es: "Arquitectura futurista y acuario.", de: "Futuristische Architektur und Aquarium.", it: "Architettura futuristica e acquario.", ar: "عمارة مستقبلية وحوض مائي." } },
+    { n: "Marché central", ar: "السوق المركزي", i: ["food"], q: "Mercado Central de Valencia",
+      t: { fr: "Grande halle Art nouveau.", en: "Large Art Nouveau market hall.", es: "Gran mercado modernista.", de: "Große Jugendstil-Markthalle.", it: "Grande mercato liberty.", ar: "سوق كبير على طراز الفن الحديث." } },
+    { n: "Jardin du Turia", ar: "حديقة توريا", i: ["nature", "city"], q: "Turia Gardens",
+      t: { fr: "Parc dans l'ancien lit du fleuve.", en: "Park in the former riverbed.", es: "Parque en el antiguo cauce del río.", de: "Park im alten Flussbett.", it: "Parco nell'antico letto del fiume.", ar: "حديقة في مجرى النهر القديم." } },
+    { n: "Albufera", ar: "البحيرة", i: ["nature", "food"], q: "Albufera Valencia",
+      t: { fr: "Lagune et rizières, berceau de la paella.", en: "Lagoon and rice fields, home of paella.", es: "Laguna y arrozales, cuna de la paella.", de: "Lagune und Reisfelder, Heimat der Paella.", it: "Laguna e risaie, patria della paella.", ar: "بحيرة وحقول أرز موطن الباييا." } }
+  ],
+  palma: [
+    { n: "Cathédrale de Palma", ar: "كاتدرائية بالما", i: ["culture"], q: "Palma Cathedral",
+      t: { fr: "Cathédrale gothique face à la mer.", en: "Gothic cathedral facing the sea.", es: "Catedral gótica frente al mar.", de: "Gotische Kathedrale am Meer.", it: "Cattedrale gotica sul mare.", ar: "كاتدرائية قوطية تطل على البحر." } },
+    { n: "Serra de Tramuntana", ar: "جبال ترامونتانا", i: ["nature", "adventure"], q: "Serra de Tramuntana",
+      t: { fr: "Montagnes, villages de pierre et routes en lacets.", en: "Mountains, stone villages and winding roads.", es: "Montañas, pueblos de piedra y carreteras de curvas.", de: "Berge, Steindörfer und Serpentinen.", it: "Montagne, borghi di pietra e tornanti.", ar: "جبال وقرى حجرية وطرق متعرجة." } },
+    { n: "Valldemossa", ar: "فالديموسا", i: ["culture", "city"], q: "Valldemossa",
+      t: { fr: "Village de montagne et chartreuse.", en: "Mountain village and charterhouse.", es: "Pueblo de montaña y cartuja.", de: "Bergdorf und Kartause.", it: "Borgo di montagna e certosa.", ar: "قرية جبلية ودير." } },
+    { n: "Caló des Moro", ar: "كالو دي مورو", i: ["beach"], q: "Caló des Moro",
+      t: { fr: "Petite crique turquoise au sud-est.", en: "Small turquoise cove in the south-east.", es: "Pequeña cala turquesa al sureste.", de: "Kleine türkise Bucht im Südosten.", it: "Piccola caletta turchese a sud-est.", ar: "خليج فيروزي صغير في الجنوب الشرقي." } }
+  ],
+  tenerife: [
+    { n: "Parc national du Teide", ar: "منتزه تيدي الوطني", i: ["nature", "adventure"], q: "Teide National Park",
+      t: { fr: "Paysages lunaires et téléphérique.", en: "Lunar landscapes and cable car.", es: "Paisajes lunares y teleférico.", de: "Mondlandschaften und Seilbahn.", it: "Paesaggi lunari e funivia.", ar: "مناظر قمرية وتلفريك." } },
+    { n: "Masca", ar: "ماسكا", i: ["nature", "adventure"], q: "Masca, Tenerife",
+      t: { fr: "Hameau perché et ravin vertigineux.", en: "Perched hamlet and dramatic ravine.", es: "Caserío colgado y barranco impresionante.", de: "Bergweiler und steile Schlucht.", it: "Borgo arroccato e burrone vertiginoso.", ar: "قرية معلقة ووادٍ عميق." } },
+    { n: "La Laguna", ar: "لا لاغونا", i: ["culture", "city"], q: "San Cristóbal de La Laguna",
+      t: { fr: "Ville coloniale classée.", en: "Listed colonial town.", es: "Ciudad colonial protegida.", de: "Geschützte Kolonialstadt.", it: "Città coloniale tutelata.", ar: "مدينة استعمارية مصنفة." } },
+    { n: "Los Gigantes", ar: "لوس جيجانتس", i: ["beach", "nature"], q: "Los Gigantes",
+      t: { fr: "Falaises géantes et sorties en mer.", en: "Giant cliffs and boat trips.", es: "Acantilados gigantes y salidas en barco.", de: "Riesige Klippen und Bootsausflüge.", it: "Scogliere giganti e uscite in barca.", ar: "جروف ضخمة ورحلات بحرية." } }
+  ],
+  florence: [
+    { n: "Cathédrale Santa Maria del Fiore", ar: "كاتدرائية سانتا ماريا ديل فيوري", i: ["culture"], q: "Florence Cathedral",
+      t: { fr: "Coupole de Brunelleschi et campanile.", en: "Brunelleschi's dome and bell tower.", es: "Cúpula de Brunelleschi y campanario.", de: "Brunelleschis Kuppel und Glockenturm.", it: "Cupola del Brunelleschi e campanile.", ar: "قبة برونليسكي وبرج الأجراس." } },
+    { n: "Galerie des Offices", ar: "معرض أوفيزي", i: ["culture"], q: "Uffizi Gallery",
+      t: { fr: "Chefs-d'œuvre de la Renaissance, réservation conseillée.", en: "Renaissance masterpieces, booking advised.", es: "Obras maestras del Renacimiento, mejor reservar.", de: "Meisterwerke der Renaissance, Reservierung empfohlen.", it: "Capolavori del Rinascimento, meglio prenotare.", ar: "روائع النهضة ويُنصح بالحجز." } },
+    { n: "Ponte Vecchio", ar: "بونتي فيكيو", i: ["city"], q: "Ponte Vecchio",
+      t: { fr: "Pont médiéval bordé de bijouteries.", en: "Medieval bridge lined with jewellers.", es: "Puente medieval lleno de joyerías.", de: "Mittelalterliche Brücke mit Juwelieren.", it: "Ponte medievale con oreficerie.", ar: "جسر قروسطي تصطف عليه محلات المجوهرات." } },
+    { n: "Piazzale Michelangelo", ar: "ساحة ميكيلانجيلو", i: ["nature"], q: "Piazzale Michelangelo",
+      t: { fr: "Vue sur toute la ville au coucher du soleil.", en: "View over the whole city at sunset.", es: "Vista de toda la ciudad al atardecer.", de: "Blick über die Stadt bei Sonnenuntergang.", it: "Vista sulla città al tramonto.", ar: "إطلالة على المدينة كلها عند الغروب." } }
+  ],
+  milan: [
+    { n: "Duomo de Milan", ar: "كاتدرائية ميلانو", i: ["culture"], q: "Milan Cathedral",
+      t: { fr: "Cathédrale et promenade sur les toits.", en: "Cathedral and rooftop walk.", es: "Catedral y paseo por los tejados.", de: "Dom und Dachrundgang.", it: "Duomo e passeggiata sulle terrazze.", ar: "كاتدرائية وجولة على السطح." } },
+    { n: "Galerie Victor-Emmanuel II", ar: "رواق فيتوريو إيمانويلي الثاني", i: ["city"], q: "Galleria Vittorio Emanuele II",
+      t: { fr: "Passage couvert de verre et de fer.", en: "Glass and iron shopping arcade.", es: "Galería cubierta de cristal y hierro.", de: "Einkaufspassage aus Glas und Eisen.", it: "Galleria in vetro e ferro.", ar: "رواق تسوق من الزجاج والحديد." } },
+    { n: "La Cène de Léonard", ar: "العشاء الأخير لليوناردو", i: ["culture"], q: "The Last Supper Santa Maria delle Grazie",
+      t: { fr: "Fresque célèbre, réservation obligatoire.", en: "Famous fresco, booking required.", es: "Fresco famoso, reserva obligatoria.", de: "Berühmtes Fresko, Reservierung nötig.", it: "Affresco famoso, prenotazione obbligatoria.", ar: "لوحة جدارية شهيرة والحجز إلزامي." } },
+    { n: "Navigli", ar: "نافيلي", i: ["food", "city"], q: "Navigli Milan",
+      t: { fr: "Canaux et apéritif en soirée.", en: "Canals and evening aperitivo.", es: "Canales y aperitivo por la tarde.", de: "Kanäle und Aperitivo am Abend.", it: "Canali e aperitivo serale.", ar: "قنوات ومشروبات المساء." } }
+  ],
+  naples: [
+    { n: "Centre historique de Naples", ar: "وسط نابولي التاريخي", i: ["culture", "food"], q: "Historic Centre of Naples",
+      t: { fr: "Spaccanapoli, églises et pizzerias.", en: "Spaccanapoli, churches and pizzerias.", es: "Spaccanapoli, iglesias y pizzerías.", de: "Spaccanapoli, Kirchen und Pizzerien.", it: "Spaccanapoli, chiese e pizzerie.", ar: "سباكانابولي وكنائس ومطاعم بيتزا." } },
+    { n: "Pompéi", ar: "بومبي", i: ["culture"], q: "Pompeii",
+      t: { fr: "Ville romaine figée par le Vésuve.", en: "Roman town frozen by Vesuvius.", es: "Ciudad romana sepultada por el Vesubio.", de: "Vom Vesuv verschüttete Römerstadt.", it: "Città romana sepolta dal Vesuvio.", ar: "مدينة رومانية دفنها بركان فيزوف." } },
+    { n: "Positano", ar: "بوزيتانو", i: ["beach", "nature"], q: "Positano",
+      t: { fr: "Maisons colorées en cascade sur la mer.", en: "Colourful houses tumbling to the sea.", es: "Casas de colores en cascada hacia el mar.", de: "Bunte Häuser, die zum Meer abfallen.", it: "Case colorate a picco sul mare.", ar: "بيوت ملونة متدرجة نحو البحر." } },
+    { n: "Capri", ar: "كابري", i: ["adventure", "beach"], q: "Capri",
+      t: { fr: "Île en bateau, grotte bleue et falaises.", en: "Island by boat, Blue Grotto and cliffs.", es: "Isla en barco, Gruta Azul y acantilados.", de: "Insel per Boot, Blaue Grotte und Klippen.", it: "Isola in barca, Grotta Azzurra e faraglioni.", ar: "جزيرة بالقارب والمغارة الزرقاء والجروف." } }
+  ],
+  palermo: [
+    { n: "Cathédrale de Palerme", ar: "كاتدرائية باليرمو", i: ["culture"], q: "Palermo Cathedral",
+      t: { fr: "Mélange de styles et vue depuis les toits.", en: "Blend of styles and rooftop view.", es: "Mezcla de estilos y vista desde los tejados.", de: "Stilmix und Blick vom Dach.", it: "Mescolanza di stili e vista dai tetti.", ar: "مزيج من الطرز وإطلالة من السطح." } },
+    { n: "Chapelle palatine", ar: "الكنيسة البلاطية", i: ["culture"], q: "Cappella Palatina",
+      t: { fr: "Mosaïques dorées et plafond arabe.", en: "Golden mosaics and Arab ceiling.", es: "Mosaicos dorados y techo árabe.", de: "Goldmosaike und arabische Decke.", it: "Mosaici dorati e soffitto arabo.", ar: "فسيفساء ذهبية وسقف عربي." } },
+    { n: "Marché de Ballarò", ar: "سوق بالارو", i: ["food"], q: "Ballarò market",
+      t: { fr: "Marché de rue et street food sicilienne.", en: "Street market and Sicilian street food.", es: "Mercado callejero y comida siciliana.", de: "Straßenmarkt und sizilianisches Streetfood.", it: "Mercato di strada e street food siciliano.", ar: "سوق شعبي وأكلات صقلية." } },
+    { n: "Monreale", ar: "مونريالي", i: ["culture"], q: "Monreale Cathedral",
+      t: { fr: "Cathédrale aux mosaïques sur la colline.", en: "Hilltop cathedral full of mosaics.", es: "Catedral de mosaicos en la colina.", de: "Mosaik-Kathedrale auf dem Hügel.", it: "Cattedrale dei mosaici sulla collina.", ar: "كاتدرائية بالفسيفساء على التلة." } }
+  ],
+  nice: [
+    { n: "Promenade des Anglais", ar: "ممشى الإنجليز", i: ["beach", "city"], q: "Promenade des Anglais",
+      t: { fr: "Long front de mer et plages de galets.", en: "Long seafront and pebble beaches.", es: "Largo paseo marítimo y playas de guijarros.", de: "Lange Uferpromenade und Kiesstrände.", it: "Lungo lungomare e spiagge di ciottoli.", ar: "واجهة بحرية طويلة وشواطئ حصوية." } },
+    { n: "Vieux Nice", ar: "نيس القديمة", i: ["food", "city"], q: "Vieux Nice",
+      t: { fr: "Ruelles, cours Saleya et socca.", en: "Alleys, Cours Saleya and socca.", es: "Callejuelas, Cours Saleya y socca.", de: "Gassen, Cours Saleya und Socca.", it: "Vicoli, Cours Saleya e socca.", ar: "أزقة وسوق ساليا وفطيرة السوكا." } },
+    { n: "Colline du Château", ar: "تلة القلعة", i: ["nature"], q: "Colline du Château Nice",
+      t: { fr: "Parc et vue sur la baie des Anges.", en: "Park and view of the Baie des Anges.", es: "Parque y vista de la bahía de los Ángeles.", de: "Park und Blick auf die Engelsbucht.", it: "Parco e vista sulla Baia degli Angeli.", ar: "حديقة وإطلالة على خليج الملائكة." } },
+    { n: "Èze", ar: "إيز", i: ["culture", "nature"], q: "Èze village",
+      t: { fr: "Village perché au-dessus de la mer.", en: "Hilltop village above the sea.", es: "Pueblo colgado sobre el mar.", de: "Bergdorf über dem Meer.", it: "Borgo arroccato sul mare.", ar: "قرية معلقة فوق البحر." } }
+  ],
+  lyon: [
+    { n: "Vieux Lyon", ar: "ليون القديمة", i: ["culture", "city"], q: "Vieux Lyon",
+      t: { fr: "Quartier Renaissance et traboules.", en: "Renaissance quarter and traboules.", es: "Barrio renacentista y traboules.", de: "Renaissanceviertel und Traboules.", it: "Quartiere rinascimentale e traboules.", ar: "حي النهضة والممرات الخفية." } },
+    { n: "Basilique de Fourvière", ar: "بازيليكا فورفيير", i: ["culture", "nature"], q: "Basilica of Notre-Dame de Fourvière",
+      t: { fr: "Basilique et vue sur la ville.", en: "Basilica with a view over the city.", es: "Basílica con vista sobre la ciudad.", de: "Basilika mit Blick über die Stadt.", it: "Basilica con vista sulla città.", ar: "بازيليكا وإطلالة على المدينة." } },
+    { n: "Halles Paul Bocuse", ar: "سوق بول بوكوز", i: ["food"], q: "Les Halles de Lyon Paul Bocuse",
+      t: { fr: "Halles de produits fins lyonnais.", en: "Market hall of fine Lyon produce.", es: "Mercado de productos finos de Lyon.", de: "Markthalle mit Lyoner Feinkost.", it: "Mercato coperto di prodotti lionesi.", ar: "سوق لمنتجات ليون الفاخرة." } },
+    { n: "Parc de la Tête d'Or", ar: "حديقة الرأس الذهبي", i: ["nature"], q: "Parc de la Tête d'Or",
+      t: { fr: "Grand parc, lac et jardin botanique.", en: "Large park, lake and botanical garden.", es: "Gran parque, lago y jardín botánico.", de: "Großer Park, See und Botanischer Garten.", it: "Grande parco, lago e orto botanico.", ar: "حديقة كبيرة وبحيرة وحديقة نباتات." } }
+  ],
+  marseille: [
+    { n: "Vieux-Port", ar: "الميناء القديم", i: ["city", "food"], q: "Vieux-Port de Marseille",
+      t: { fr: "Port historique et marché aux poissons.", en: "Historic harbour and fish market.", es: "Puerto histórico y mercado de pescado.", de: "Historischer Hafen und Fischmarkt.", it: "Porto storico e mercato del pesce.", ar: "ميناء تاريخي وسوق سمك." } },
+    { n: "Notre-Dame-de-la-Garde", ar: "نوتردام دو لا غارد", i: ["culture"], q: "Notre-Dame de la Garde",
+      t: { fr: "Basilique sur la colline, vue sur la mer.", en: "Hilltop basilica with a sea view.", es: "Basílica en la colina con vista al mar.", de: "Basilika auf dem Hügel mit Meerblick.", it: "Basilica sulla collina con vista mare.", ar: "بازيليكا على التلة تطل على البحر." } },
+    { n: "Parc national des Calanques", ar: "منتزه الكالانك الوطني", i: ["nature", "adventure"], q: "Calanques National Park",
+      t: { fr: "Criques entre falaises calcaires.", en: "Coves between limestone cliffs.", es: "Calas entre acantilados calizos.", de: "Buchten zwischen Kalkfelsen.", it: "Calette tra falesie calcaree.", ar: "خلجان بين جروف كلسية." } },
+    { n: "MuCEM", ar: "متحف حضارات أوروبا والمتوسط", i: ["culture"], q: "MuCEM",
+      t: { fr: "Musée des civilisations de la Méditerranée.", en: "Museum of Mediterranean civilisations.", es: "Museo de las civilizaciones del Mediterráneo.", de: "Museum der Mittelmeerkulturen.", it: "Museo delle civiltà del Mediterraneo.", ar: "متحف حضارات المتوسط." } }
+  ],
+  bordeaux: [
+    { n: "Place de la Bourse", ar: "ساحة البورصة", i: ["culture", "city"], q: "Place de la Bourse Bordeaux",
+      t: { fr: "Place classique et miroir d'eau.", en: "Classical square and water mirror.", es: "Plaza clásica y espejo de agua.", de: "Klassischer Platz und Wasserspiegel.", it: "Piazza classica e specchio d'acqua.", ar: "ساحة كلاسيكية ومرآة مائية." } },
+    { n: "Cité du Vin", ar: "مدينة النبيذ", i: ["culture"], q: "La Cité du Vin",
+      t: { fr: "Musée consacré aux cultures de la vigne.", en: "Museum about wine-growing cultures.", es: "Museo de las culturas del vino.", de: "Museum über Weinkulturen.", it: "Museo delle culture del vino.", ar: "متحف عن ثقافات الكروم." } },
+    { n: "Rue Sainte-Catherine", ar: "شارع سانت كاترين", i: ["city", "food"], q: "Rue Sainte-Catherine Bordeaux",
+      t: { fr: "Longue rue piétonne commerçante.", en: "Long pedestrian shopping street.", es: "Larga calle peatonal comercial.", de: "Lange Fußgänger-Einkaufsstraße.", it: "Lunga via pedonale dello shopping.", ar: "شارع تسوق طويل للمشاة." } },
+    { n: "Dune du Pilat", ar: "كثيب بيلا", i: ["nature", "adventure"], q: "Dune du Pilat",
+      t: { fr: "Plus haute dune d'Europe, excursion à la journée.", en: "Europe's highest dune, day trip.", es: "La duna más alta de Europa, excursión de un día.", de: "Höchste Düne Europas, Tagesausflug.", it: "La duna più alta d'Europa, gita di un giorno.", ar: "أعلى كثيب رملي في أوروبا برحلة يوم." } }
+  ],
+  munich: [
+    { n: "Marienplatz", ar: "ساحة ماريان", i: ["city", "culture"], q: "Marienplatz",
+      t: { fr: "Nouvel hôtel de ville et carillon.", en: "New Town Hall and its glockenspiel.", es: "Nuevo ayuntamiento y carillón.", de: "Neues Rathaus und Glockenspiel.", it: "Nuovo municipio e carillon.", ar: "دار البلدية الجديدة والساعة الموسيقية." } },
+    { n: "Jardin anglais", ar: "الحديقة الإنجليزية", i: ["nature"], q: "Englischer Garten",
+      t: { fr: "Immense parc et surfeurs de l'Eisbach.", en: "Huge park and the Eisbach surfers.", es: "Inmenso parque y surfistas del Eisbach.", de: "Riesiger Park und Eisbachsurfer.", it: "Enorme parco e surfisti dell'Eisbach.", ar: "حديقة ضخمة وراكبو الأمواج في نهر آيسباخ." } },
+    { n: "Viktualienmarkt", ar: "سوق فيكتوالين", i: ["food"], q: "Viktualienmarkt",
+      t: { fr: "Marché en plein air au centre.", en: "Open-air market in the centre.", es: "Mercado al aire libre en el centro.", de: "Freiluftmarkt im Zentrum.", it: "Mercato all'aperto in centro.", ar: "سوق في الهواء الطلق وسط المدينة." } },
+    { n: "Château de Neuschwanstein", ar: "قلعة نويشفانشتاين", i: ["culture", "adventure"], q: "Neuschwanstein Castle",
+      t: { fr: "Château de conte de fées, excursion à la journée.", en: "Fairy-tale castle, day trip.", es: "Castillo de cuento, excursión de un día.", de: "Märchenschloss, Tagesausflug.", it: "Castello da fiaba, gita di un giorno.", ar: "قلعة كالحكايات برحلة يوم." } }
+  ],
+  hamburg: [
+    { n: "Speicherstadt", ar: "شبايشرشتات", i: ["culture", "city"], q: "Speicherstadt",
+      t: { fr: "Quartier d'entrepôts classé sur les canaux.", en: "Listed warehouse district on the canals.", es: "Barrio de almacenes protegido junto a canales.", de: "Geschützte Speicherstadt an den Kanälen.", it: "Quartiere di magazzini tutelato sui canali.", ar: "حي مستودعات مصنف على القنوات." } },
+    { n: "Elbphilharmonie", ar: "قاعة إلبه للموسيقى", i: ["culture"], q: "Elbphilharmonie",
+      t: { fr: "Salle de concert et esplanade panoramique.", en: "Concert hall and panoramic plaza.", es: "Sala de conciertos y mirador.", de: "Konzerthaus und Aussichtsplaza.", it: "Sala da concerto e terrazza panoramica.", ar: "قاعة حفلات وساحة بانورامية." } },
+    { n: "Marché aux poissons", ar: "سوق السمك", i: ["food"], q: "Hamburger Fischmarkt",
+      t: { fr: "Marché du dimanche matin au bord de l'Elbe.", en: "Sunday-morning market on the Elbe.", es: "Mercado del domingo por la mañana junto al Elba.", de: "Sonntagmorgenmarkt an der Elbe.", it: "Mercato della domenica mattina sull'Elba.", ar: "سوق صباح الأحد على نهر الإلبه." } },
+    { n: "Lac Alster", ar: "بحيرة ألستر", i: ["nature"], q: "Alster Hamburg",
+      t: { fr: "Promenades et bateaux au centre-ville.", en: "Walks and boats in the city centre.", es: "Paseos y barcos en el centro.", de: "Spaziergänge und Boote im Zentrum.", it: "Passeggiate e barche in centro.", ar: "نزهات وقوارب وسط المدينة." } }
+  ],
+  salzburg: [
+    { n: "Forteresse de Hohensalzburg", ar: "قلعة هوهنسالزبورغ", i: ["culture"], q: "Hohensalzburg Fortress",
+      t: { fr: "Forteresse et funiculaire au-dessus de la ville.", en: "Fortress and funicular above the city.", es: "Fortaleza y funicular sobre la ciudad.", de: "Festung und Standseilbahn über der Stadt.", it: "Fortezza e funicolare sopra la città.", ar: "قلعة وقطار جبلي فوق المدينة." } },
+    { n: "Maison natale de Mozart", ar: "منزل ولادة موتسارت", i: ["culture"], q: "Mozart's Birthplace",
+      t: { fr: "Musée dans la Getreidegasse.", en: "Museum on Getreidegasse.", es: "Museo en la Getreidegasse.", de: "Museum in der Getreidegasse.", it: "Museo nella Getreidegasse.", ar: "متحف في شارع غيترايده." } },
+    { n: "Jardins Mirabell", ar: "حدائق ميرابيل", i: ["nature"], q: "Mirabell Palace gardens",
+      t: { fr: "Jardins baroques et vue sur la forteresse.", en: "Baroque gardens with a fortress view.", es: "Jardines barrocos con vista a la fortaleza.", de: "Barockgärten mit Festungsblick.", it: "Giardini barocchi con vista sulla fortezza.", ar: "حدائق باروكية تطل على القلعة." } },
+    { n: "Hallstatt", ar: "هالشتات", i: ["nature", "adventure"], q: "Hallstatt",
+      t: { fr: "Village au bord d'un lac alpin, excursion.", en: "Alpine lakeside village, day trip.", es: "Pueblo junto a un lago alpino, excursión.", de: "Dorf am Alpensee, Ausflug.", it: "Borgo su un lago alpino, gita.", ar: "قرية على بحيرة جبلية برحلة يوم." } }
+  ],
+  edinburgh: [
+    { n: "Château d'Édimbourg", ar: "قلعة إدنبرة", i: ["culture"], q: "Edinburgh Castle",
+      t: { fr: "Forteresse et joyaux de la couronne écossaise.", en: "Fortress and the Scottish crown jewels.", es: "Fortaleza y joyas de la corona escocesa.", de: "Festung und schottische Kronjuwelen.", it: "Fortezza e gioielli della corona scozzese.", ar: "قلعة وجواهر التاج الإسكتلندي." } },
+    { n: "Royal Mile", ar: "الميل الملكي", i: ["city", "food"], q: "Royal Mile",
+      t: { fr: "Rue principale de la vieille ville.", en: "Main street of the old town.", es: "Calle principal del casco antiguo.", de: "Hauptstraße der Altstadt.", it: "Via principale della città vecchia.", ar: "الشارع الرئيسي في المدينة القديمة." } },
+    { n: "Arthur's Seat", ar: "مقعد آرثر", i: ["nature", "adventure"], q: "Arthur's Seat",
+      t: { fr: "Ancien volcan et vue sur la ville.", en: "Old volcano with a view of the city.", es: "Antiguo volcán con vista de la ciudad.", de: "Alter Vulkan mit Stadtblick.", it: "Antico vulcano con vista sulla città.", ar: "بركان قديم وإطلالة على المدينة." } },
+    { n: "Calton Hill", ar: "تلة كالتون", i: ["nature"], q: "Calton Hill",
+      t: { fr: "Monuments et coucher de soleil.", en: "Monuments and sunset.", es: "Monumentos y atardecer.", de: "Denkmäler und Sonnenuntergang.", it: "Monumenti e tramonto.", ar: "نصب تذكارية وغروب الشمس." } }
+  ],
+  abudhabi: [
+    { n: "Mosquée Cheikh Zayed", ar: "جامع الشيخ زايد", i: ["culture"], q: "Sheikh Zayed Grand Mosque",
+      t: { fr: "Marbre blanc et coupoles, tenue correcte exigée.", en: "White marble and domes, modest dress required.", es: "Mármol blanco y cúpulas, vestimenta adecuada.", de: "Weißer Marmor und Kuppeln, angemessene Kleidung.", it: "Marmo bianco e cupole, abbigliamento adeguato.", ar: "رخام أبيض وقباب ويُشترط اللباس المحتشم." } },
+    { n: "Louvre Abou Dhabi", ar: "متحف اللوفر أبوظبي", i: ["culture"], q: "Louvre Abu Dhabi",
+      t: { fr: "Musée sous un dôme ajouré.", en: "Museum under a latticed dome.", es: "Museo bajo una cúpula calada.", de: "Museum unter einer durchbrochenen Kuppel.", it: "Museo sotto una cupola traforata.", ar: "متحف تحت قبة مخرمة." } },
+    { n: "Qasr Al Watan", ar: "قصر الوطن", i: ["culture"], q: "Qasr Al Watan",
+      t: { fr: "Palais présidentiel ouvert à la visite.", en: "Presidential palace open to visitors.", es: "Palacio presidencial abierto al público.", de: "Präsidentenpalast zur Besichtigung.", it: "Palazzo presidenziale visitabile.", ar: "قصر رئاسي مفتوح للزوار." } },
+    { n: "Corniche d'Abou Dhabi", ar: "كورنيش أبوظبي", i: ["beach", "city"], q: "Abu Dhabi Corniche",
+      t: { fr: "Plage urbaine et promenade.", en: "City beach and promenade.", es: "Playa urbana y paseo.", de: "Stadtstrand und Promenade.", it: "Spiaggia urbana e passeggiata.", ar: "شاطئ المدينة وممشى." } }
+  ],
+  salalah: [
+    { n: "Wadi Darbat", ar: "وادي دربات", i: ["nature"], q: "Wadi Darbat",
+      t: { fr: "Cascades et lac en saison du khareef.", en: "Waterfalls and lake in khareef season.", es: "Cascadas y lago en la temporada del jarif.", de: "Wasserfälle und See in der Khareef-Zeit.", it: "Cascate e lago nella stagione del khareef.", ar: "شلالات وبحيرة في موسم الخريف." } },
+    { n: "Plage de Mughsail", ar: "شاطئ المغسيل", i: ["beach", "nature"], q: "Mughsail beach",
+      t: { fr: "Plage et geysers marins dans les rochers.", en: "Beach and sea blowholes in the rocks.", es: "Playa y bufaderos en las rocas.", de: "Strand und Meeresfontänen in den Felsen.", it: "Spiaggia e soffioni marini tra le rocce.", ar: "شاطئ ونوافير بحرية بين الصخور." } },
+    { n: "Al Baleed", ar: "البليد", i: ["culture"], q: "Al Baleed Archaeological Park",
+      t: { fr: "Site de la route de l'encens et musée.", en: "Frankincense route site and museum.", es: "Sitio de la ruta del incienso y museo.", de: "Stätte der Weihrauchstraße und Museum.", it: "Sito della via dell'incenso e museo.", ar: "موقع طريق اللبان ومتحف." } },
+    { n: "Souk Al Haffa", ar: "سوق الحافة", i: ["food"], q: "Al Haffa Souq",
+      t: { fr: "Encens, parfums et fruits tropicaux.", en: "Frankincense, perfumes and tropical fruit.", es: "Incienso, perfumes y frutas tropicales.", de: "Weihrauch, Düfte und tropische Früchte.", it: "Incenso, profumi e frutta tropicale.", ar: "لبان وعطور وفواكه استوائية." } }
+  ],
+  batumi: [
+    { n: "Boulevard de Batoumi", ar: "ممشى باتومي", i: ["beach", "city"], q: "Batumi Boulevard",
+      t: { fr: "Promenade de plusieurs kilomètres au bord de l'eau.", en: "Seafront promenade several kilometres long.", es: "Paseo marítimo de varios kilómetros.", de: "Kilometerlange Uferpromenade.", it: "Lungomare di diversi chilometri.", ar: "ممشى بحري يمتد كيلومترات." } },
+    { n: "Jardin botanique", ar: "الحديقة النباتية", i: ["nature"], q: "Batumi Botanical Garden",
+      t: { fr: "Jardin en terrasses au-dessus de la mer.", en: "Terraced garden above the sea.", es: "Jardín en terrazas sobre el mar.", de: "Terrassengarten über dem Meer.", it: "Giardino a terrazze sul mare.", ar: "حديقة متدرجة فوق البحر." } },
+    { n: "Place d'Europe", ar: "ساحة أوروبا", i: ["city"], q: "Europe Square Batumi",
+      t: { fr: "Place centrale et vieille ville.", en: "Main square and old town.", es: "Plaza central y casco antiguo.", de: "Hauptplatz und Altstadt.", it: "Piazza centrale e città vecchia.", ar: "ساحة مركزية والمدينة القديمة." } },
+    { n: "Gonio", ar: "غونيو", i: ["culture"], q: "Gonio Fortress",
+      t: { fr: "Forteresse romaine au sud de la ville.", en: "Roman fortress south of the city.", es: "Fortaleza romana al sur de la ciudad.", de: "Römische Festung südlich der Stadt.", it: "Fortezza romana a sud della città.", ar: "قلعة رومانية جنوب المدينة." } }
+  ],
+  bukhara: [
+    { n: "Ensemble Poï Kalon", ar: "مجمع بوي كالون", i: ["culture"], q: "Po-i-Kalyan",
+      t: { fr: "Minaret Kalon et grande mosquée.", en: "Kalyan Minaret and great mosque.", es: "Minarete Kalon y gran mezquita.", de: "Kalon-Minarett und große Moschee.", it: "Minareto Kalon e grande moschea.", ar: "مئذنة كالون والمسجد الكبير." } },
+    { n: "Lyab-i Hauz", ar: "ليابي حوض", i: ["food", "city"], q: "Lyab-i Hauz",
+      t: { fr: "Bassin ombragé et maisons de thé.", en: "Shady pool and teahouses.", es: "Estanque sombreado y casas de té.", de: "Schattiges Becken und Teehäuser.", it: "Vasca ombreggiata e case da tè.", ar: "حوض ظليل ومقاهي شاي." } },
+    { n: "Citadelle Ark", ar: "قلعة آرك", i: ["culture"], q: "Ark of Bukhara",
+      t: { fr: "Forteresse des émirs.", en: "Fortress of the emirs.", es: "Fortaleza de los emires.", de: "Festung der Emire.", it: "Fortezza degli emiri.", ar: "حصن الأمراء." } },
+    { n: "Mausolée des Samanides", ar: "ضريح السامانيين", i: ["culture"], q: "Samanid Mausoleum",
+      t: { fr: "Monument de brique du Xe siècle.", en: "10th-century brick monument.", es: "Monumento de ladrillo del siglo X.", de: "Ziegelbau aus dem 10. Jahrhundert.", it: "Monumento in mattoni del X secolo.", ar: "نصب من الطوب من القرن العاشر." } }
+  ],
+  penang: [
+    { n: "George Town", ar: "جورج تاون", i: ["culture", "city"], q: "George Town, Penang",
+      t: { fr: "Vieille ville classée et maisons-boutiques.", en: "Listed old town and shophouses.", es: "Casco antiguo protegido y casas tienda.", de: "Geschützte Altstadt und Ladenhäuser.", it: "Centro storico tutelato e case bottega.", ar: "مدينة قديمة مصنفة ومتاجر تقليدية." } },
+    { n: "Fresques de George Town", ar: "جداريات جورج تاون", i: ["culture", "city"], q: "George Town street art",
+      t: { fr: "Fresques et sculptures de fer dans les rues.", en: "Murals and iron sculptures in the streets.", es: "Murales y esculturas de hierro en las calles.", de: "Wandbilder und Eisenskulpturen.", it: "Murales e sculture in ferro nelle strade.", ar: "جداريات ومنحوتات حديدية في الشوارع." } },
+    { n: "Penang Hill", ar: "تلة بينانغ", i: ["nature"], q: "Penang Hill",
+      t: { fr: "Funiculaire et vue sur l'île.", en: "Funicular and island view.", es: "Funicular y vista de la isla.", de: "Standseilbahn und Inselblick.", it: "Funicolare e vista sull'isola.", ar: "قطار جبلي وإطلالة على الجزيرة." } },
+    { n: "Temple Kek Lok Si", ar: "معبد كيك لوك سي", i: ["culture"], q: "Kek Lok Si",
+      t: { fr: "Grand temple bouddhiste à flanc de colline.", en: "Large hillside Buddhist temple.", es: "Gran templo budista en la ladera.", de: "Großer buddhistischer Tempel am Hang.", it: "Grande tempio buddhista sul pendio.", ar: "معبد بوذي كبير على سفح التل." } }
+  ],
+  langkawi: [
+    { n: "SkyBridge de Langkawi", ar: "جسر لنكاوي المعلق", i: ["nature", "adventure"], q: "Langkawi Sky Bridge",
+      t: { fr: "Téléphérique et pont courbe au-dessus de la forêt.", en: "Cable car and curved bridge above the forest.", es: "Teleférico y puente curvo sobre el bosque.", de: "Seilbahn und geschwungene Brücke über dem Wald.", it: "Funivia e ponte curvo sopra la foresta.", ar: "تلفريك وجسر منحنٍ فوق الغابة." } },
+    { n: "Pantai Cenang", ar: "شاطئ تشينانغ", i: ["beach", "food"], q: "Pantai Cenang",
+      t: { fr: "Plage principale et restaurants.", en: "Main beach and restaurants.", es: "Playa principal y restaurantes.", de: "Hauptstrand und Restaurants.", it: "Spiaggia principale e ristoranti.", ar: "الشاطئ الرئيسي ومطاعم." } },
+    { n: "Mangroves de Kilim", ar: "غابات كيليم", i: ["nature", "adventure"], q: "Kilim Karst Geoforest Park",
+      t: { fr: "Bateau dans les mangroves et falaises.", en: "Boat through mangroves and cliffs.", es: "Barco entre manglares y acantilados.", de: "Bootsfahrt durch Mangroven und Felsen.", it: "Barca tra mangrovie e falesie.", ar: "قارب بين أشجار المانغروف والجروف." } },
+    { n: "Cascades de Seven Wells", ar: "شلالات الآبار السبعة", i: ["nature"], q: "Seven Wells Waterfall",
+      t: { fr: "Bassins naturels en forêt.", en: "Natural pools in the forest.", es: "Pozas naturales en el bosque.", de: "Naturbecken im Wald.", it: "Vasche naturali nella foresta.", ar: "أحواض طبيعية في الغابة." } }
+  ],
+  yogyakarta: [
+    { n: "Borobudur", ar: "بوروبودور", i: ["culture"], q: "Borobudur",
+      t: { fr: "Grand temple bouddhiste au lever du soleil.", en: "Great Buddhist temple at sunrise.", es: "Gran templo budista al amanecer.", de: "Großer buddhistischer Tempel bei Sonnenaufgang.", it: "Grande tempio buddhista all'alba.", ar: "معبد بوذي كبير عند الشروق." } },
+    { n: "Prambanan", ar: "برامبانان", i: ["culture"], q: "Prambanan",
+      t: { fr: "Temples hindous élancés.", en: "Soaring Hindu temples.", es: "Esbeltos templos hindúes.", de: "Schlanke hinduistische Tempel.", it: "Slanciati templi induisti.", ar: "معابد هندوسية شاهقة." } },
+    { n: "Kraton", ar: "قصر الكراتون", i: ["culture", "city"], q: "Kraton Yogyakarta",
+      t: { fr: "Palais du sultan et arts javanais.", en: "Sultan's palace and Javanese arts.", es: "Palacio del sultán y artes javanesas.", de: "Sultanspalast und javanische Künste.", it: "Palazzo del sultano e arti giavanesi.", ar: "قصر السلطان والفنون الجاوية." } },
+    { n: "Malioboro", ar: "شارع ماليوبورو", i: ["food", "city"], q: "Malioboro Street",
+      t: { fr: "Rue animée, batik et cuisine de rue.", en: "Busy street, batik and street food.", es: "Calle animada, batik y comida callejera.", de: "Belebte Straße, Batik und Streetfood.", it: "Strada animata, batik e cibo di strada.", ar: "شارع نابض وباتيك وأكلات الشارع." } }
+  ],
+  chiangmai: [
+    { n: "Wat Phra That Doi Suthep", ar: "معبد دوي سوتيب", i: ["culture", "nature"], q: "Wat Phra That Doi Suthep",
+      t: { fr: "Temple doré sur la montagne.", en: "Golden temple on the mountain.", es: "Templo dorado en la montaña.", de: "Goldener Tempel auf dem Berg.", it: "Tempio dorato sulla montagna.", ar: "معبد ذهبي على الجبل." } },
+    { n: "Vieille ville", ar: "المدينة القديمة", i: ["culture", "city"], q: "Chiang Mai old city",
+      t: { fr: "Remparts, douves et dizaines de temples.", en: "Walls, moat and dozens of temples.", es: "Murallas, foso y decenas de templos.", de: "Mauern, Graben und Dutzende Tempel.", it: "Mura, fossato e decine di templi.", ar: "أسوار وخندق وعشرات المعابد." } },
+    { n: "Marché de nuit du dimanche", ar: "سوق الأحد الليلي", i: ["food"], q: "Chiang Mai Sunday Walking Street",
+      t: { fr: "Rue piétonne d'artisanat et de cuisine.", en: "Pedestrian street of crafts and food.", es: "Calle peatonal de artesanía y comida.", de: "Fußgängerstraße mit Handwerk und Essen.", it: "Via pedonale di artigianato e cibo.", ar: "شارع مشاة للحرف والطعام." } },
+    { n: "Doi Inthanon", ar: "دوي إنثانون", i: ["nature", "adventure"], q: "Doi Inthanon",
+      t: { fr: "Plus haut sommet du pays et cascades.", en: "The country's highest peak and waterfalls.", es: "Pico más alto del país y cascadas.", de: "Höchster Gipfel des Landes und Wasserfälle.", it: "Vetta più alta del paese e cascate.", ar: "أعلى قمة في البلاد وشلالات." } }
+  ],
+  krabi: [
+    { n: "Railay", ar: "رايلي", i: ["beach", "adventure"], q: "Railay Beach",
+      t: { fr: "Plages accessibles en bateau et escalade.", en: "Beaches reached by boat and rock climbing.", es: "Playas en barco y escalada.", de: "Strände per Boot und Klettern.", it: "Spiagge raggiungibili in barca e arrampicata.", ar: "شواطئ بالقارب وتسلق صخور." } },
+    { n: "Ao Nang", ar: "آو نانغ", i: ["beach", "food"], q: "Ao Nang",
+      t: { fr: "Station balnéaire et départ des excursions.", en: "Beach resort and boat trips.", es: "Balneario y salida de excursiones.", de: "Badeort und Ausflugsboote.", it: "Località balneare e partenza delle gite.", ar: "منتجع وانطلاق الرحلات البحرية." } },
+    { n: "Îles Phi Phi", ar: "جزر في في", i: ["beach", "nature"], q: "Phi Phi Islands",
+      t: { fr: "Îles et baies en excursion d'une journée.", en: "Islands and bays on a day trip.", es: "Islas y bahías en excursión de un día.", de: "Inseln und Buchten als Tagesausflug.", it: "Isole e baie in gita giornaliera.", ar: "جزر وخلجان برحلة يوم." } },
+    { n: "Temple de la grotte du Tigre", ar: "معبد كهف النمر", i: ["culture", "adventure"], q: "Tiger Cave Temple",
+      t: { fr: "Montée de plus de mille marches.", en: "Climb of over a thousand steps.", es: "Subida de más de mil escalones.", de: "Aufstieg über tausend Stufen.", it: "Salita di oltre mille gradini.", ar: "صعود أكثر من ألف درجة." } }
+  ],
+  kyoto: [
+    { n: "Fushimi Inari-taisha", ar: "ضريح فوشيمي إيناري", i: ["culture", "adventure"], q: "Fushimi Inari-taisha",
+      t: { fr: "Milliers de portiques rouges sur la colline.", en: "Thousands of red gates up the hill.", es: "Miles de pórticos rojos en la colina.", de: "Tausende rote Tore am Hang.", it: "Migliaia di portali rossi sulla collina.", ar: "آلاف البوابات الحمراء على التلة." } },
+    { n: "Kiyomizu-dera", ar: "معبد كيوميزو", i: ["culture"], q: "Kiyomizu-dera",
+      t: { fr: "Temple de bois sur pilotis.", en: "Wooden temple on stilts.", es: "Templo de madera sobre pilotes.", de: "Holztempel auf Stelzen.", it: "Tempio in legno su palafitte.", ar: "معبد خشبي على أعمدة." } },
+    { n: "Arashiyama", ar: "أراشياما", i: ["nature"], q: "Arashiyama Bamboo Grove",
+      t: { fr: "Bambouseraie et rivière.", en: "Bamboo grove and river.", es: "Bosque de bambú y río.", de: "Bambushain und Fluss.", it: "Bosco di bambù e fiume.", ar: "غابة خيزران ونهر." } },
+    { n: "Gion", ar: "غيون", i: ["city", "food"], q: "Gion Kyoto",
+      t: { fr: "Maisons de bois et salons de thé.", en: "Wooden houses and teahouses.", es: "Casas de madera y casas de té.", de: "Holzhäuser und Teehäuser.", it: "Case di legno e case da tè.", ar: "بيوت خشبية ومقاهي شاي." } }
+  ],
+  osaka: [
+    { n: "Château d'Osaka", ar: "قلعة أوساكا", i: ["culture"], q: "Osaka Castle",
+      t: { fr: "Château et parc aux cerisiers.", en: "Castle and cherry-tree park.", es: "Castillo y parque de cerezos.", de: "Burg und Kirschbaumpark.", it: "Castello e parco dei ciliegi.", ar: "قلعة وحديقة أشجار الكرز." } },
+    { n: "Dōtonbori", ar: "دوتونبوري", i: ["food", "city"], q: "Dotonbori",
+      t: { fr: "Canal, enseignes lumineuses et takoyaki.", en: "Canal, neon signs and takoyaki.", es: "Canal, letreros luminosos y takoyaki.", de: "Kanal, Leuchtreklamen und Takoyaki.", it: "Canale, insegne luminose e takoyaki.", ar: "قناة ولافتات مضيئة وتاكوياكي." } },
+    { n: "Marché de Kuromon", ar: "سوق كورومون", i: ["food"], q: "Kuromon Market",
+      t: { fr: "Marché couvert de produits frais.", en: "Covered market of fresh produce.", es: "Mercado cubierto de productos frescos.", de: "Überdachter Frischemarkt.", it: "Mercato coperto di prodotti freschi.", ar: "سوق مسقوف للمنتجات الطازجة." } },
+    { n: "Nara", ar: "نارا", i: ["culture", "nature"], q: "Nara Park",
+      t: { fr: "Grand Bouddha et daims en liberté, excursion.", en: "Great Buddha and free-roaming deer, day trip.", es: "Gran Buda y ciervos sueltos, excursión.", de: "Großer Buddha und freilaufende Hirsche, Ausflug.", it: "Grande Buddha e cervi liberi, gita.", ar: "تمثال بوذا الكبير وغزلان طليقة برحلة يوم." } }
+  ],
+  arusha: [
+    { n: "Parc national du Serengeti", ar: "منتزه سيرينغيتي الوطني", i: ["nature", "adventure"], q: "Serengeti National Park",
+      t: { fr: "Savane et grande migration des gnous.", en: "Savannah and the great wildebeest migration.", es: "Sabana y gran migración de ñus.", de: "Savanne und große Gnu-Wanderung.", it: "Savana e grande migrazione degli gnu.", ar: "سافانا والهجرة الكبرى للحيوانات البرية." } },
+    { n: "Cratère du Ngorongoro", ar: "فوهة نغورونغورو", i: ["nature", "adventure"], q: "Ngorongoro Crater",
+      t: { fr: "Caldeira riche en animaux.", en: "Caldera teeming with wildlife.", es: "Caldera llena de fauna.", de: "Caldera voller Wildtiere.", it: "Caldera ricca di fauna.", ar: "فوهة بركانية غنية بالحيوانات." } },
+    { n: "Parc national de Tarangire", ar: "منتزه تارانغيري الوطني", i: ["nature"], q: "Tarangire National Park",
+      t: { fr: "Baobabs et troupeaux d'éléphants.", en: "Baobabs and elephant herds.", es: "Baobabs y manadas de elefantes.", de: "Affenbrotbäume und Elefantenherden.", it: "Baobab e branchi di elefanti.", ar: "أشجار باوباب وقطعان فيلة." } },
+    { n: "Marché d'Arusha", ar: "سوق أروشا", i: ["food", "city"], q: "Arusha Central Market",
+      t: { fr: "Marché local, épices et fruits.", en: "Local market, spices and fruit.", es: "Mercado local, especias y fruta.", de: "Lokaler Markt, Gewürze und Obst.", it: "Mercato locale, spezie e frutta.", ar: "سوق محلي وتوابل وفواكه." } }
+  ],
+  kruger: [
+    { n: "Safari dans le Kruger", ar: "سفاري في كروغر", i: ["nature", "adventure"], q: "Kruger National Park",
+      t: { fr: "Lions, éléphants et rhinocéros en voiture.", en: "Lions, elephants and rhinos by car.", es: "Leones, elefantes y rinocerontes en coche.", de: "Löwen, Elefanten und Nashörner im Auto.", it: "Leoni, elefanti e rinoceronti in auto.", ar: "أسود وفيلة ووحيد القرن بالسيارة." } },
+    { n: "Blyde River Canyon", ar: "وادي نهر بلايد", i: ["nature"], q: "Blyde River Canyon",
+      t: { fr: "Grand canyon verdoyant et belvédères.", en: "Large green canyon and viewpoints.", es: "Gran cañón verde y miradores.", de: "Großer grüner Canyon und Aussichtspunkte.", it: "Grande canyon verde e belvedere.", ar: "وادٍ أخضر كبير ونقاط مشاهدة." } },
+    { n: "God's Window", ar: "نافذة الرب", i: ["nature"], q: "God's Window",
+      t: { fr: "Vue sur le Lowveld depuis la falaise.", en: "View over the Lowveld from the escarpment.", es: "Vista del Lowveld desde el escarpe.", de: "Blick über das Lowveld vom Steilhang.", it: "Vista sul Lowveld dalla scarpata.", ar: "إطلالة على اللوفيلد من الجرف." } },
+    { n: "Graskop", ar: "غراسكوب", i: ["food", "city"], q: "Graskop",
+      t: { fr: "Petite ville étape et crêpes locales.", en: "Small stopover town and local pancakes.", es: "Pequeño pueblo de paso y crepes locales.", de: "Kleine Etappenstadt und lokale Pfannkuchen.", it: "Cittadina di sosta e crêpe locali.", ar: "بلدة صغيرة للاستراحة وفطائر محلية." } }
   ]
 };
