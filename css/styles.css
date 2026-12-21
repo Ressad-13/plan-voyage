@@ -433,3 +433,29 @@ button{cursor:pointer;border:0;background:none}
 }
 .card:focus-visible{outline:none}
 .card:focus-visible .ph{outline:2px solid var(--gold);outline-offset:3px}
+
+/* Bouton nuit / jour : même place et même zone tactile (44 px), disque de ciel animé */
+.sm-toggle{padding:0}
+.sm-disc{position:relative;isolation:isolate;display:block;width:36px;height:36px;border-radius:50%;overflow:hidden;border:1px solid var(--card-line,rgba(255,255,255,.12));transition:filter .2s}
+.sm-toggle:hover .sm-disc{filter:brightness(1.1)}
+.sm-toggle:focus-visible{outline:none}
+.sm-toggle:focus-visible .sm-disc{outline:2px solid var(--gold);outline-offset:2px}
+.sm-sky{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.sm-night{background:linear-gradient(180deg,#090f2a 0%,#16204b 60%,#2a2f66 100%)}
+.sm-day{background:linear-gradient(180deg,#4ea8ff 0%,#9fd3ff 60%,#e3f3ff 100%)}
+.sm-night i{position:absolute;width:2.4px;height:2.4px;border-radius:50%;background:#fff;opacity:.6;animation:smTwinkle 2.4s ease-in-out infinite}
+.sm-night i:nth-child(2){animation-duration:2.6s;animation-delay:-.5s}.sm-night i:nth-child(3){animation-duration:1.9s;animation-delay:-1s}
+.sm-night i:nth-child(4){animation-duration:2.9s;animation-delay:-1.6s}.sm-night i:nth-child(5){animation-duration:2.3s;animation-delay:-2.1s}.sm-night i:nth-child(6){animation-duration:2.5s;animation-delay:-2.6s}
+@keyframes smTwinkle{0%,100%{opacity:.35}50%{opacity:1}}
+.sm-body{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .01s}
+.sm-body svg{width:50%;height:50%}
+.sm-moon{color:#FDE68A;filter:drop-shadow(0 0 6px rgba(252,211,77,.6))}
+.sm-moon svg{fill:currentColor}
+.sm-sun{color:#FB923C;filter:drop-shadow(0 0 8px rgba(251,146,60,.7))}
+.sm-sun svg{stroke-width:2.2}
+/* Repos : l'astre caché attend sous l'horizon, de son côté de l'arc */
+[data-state="dark"] .sm-day,[data-state="light"] .sm-night{opacity:0}
+[data-state="dark"] .sm-sun{opacity:0;transform:translate(115%,115%)}
+[data-state="light"] .sm-moon{opacity:0;transform:translate(-115%,115%)}
+/* Fondu des couleurs de la page pendant le changement de thème */
+.theme-fade,.theme-fade *,.theme-fade *::before,.theme-fade *::after{transition-property:color,background-color,border-color,fill,stroke!important;transition-duration:1.4s!important;transition-timing-function:cubic-bezier(.65,0,.35,1)!important;transition-delay:0s!important}
