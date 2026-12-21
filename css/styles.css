@@ -295,3 +295,119 @@ button{cursor:pointer;border:0;background:none}
 .search{box-shadow:0 0 0 1px rgba(216,178,110,.18),0 14px 40px rgba(0,0,0,.25)}
 .section-title::after{content:"";display:block;width:36px;height:1px;margin-top:8px;background:linear-gradient(90deg,var(--gold),transparent)}
 [dir="rtl"] .section-title::after{background:linear-gradient(270deg,var(--gold),transparent)}
+
+/* ==========================================================================
+   Mise en page inspirée des applis de voyage (cartes arrondies, pilules,
+   listes à chevrons, barre du bas pleine largeur). Couleurs inchangées.
+   ========================================================================== */
+:root{--card:#152632;--card-line:rgba(255,255,255,.08);--shadow:0 8px 28px rgba(0,0,0,.35);--r:22px}
+[data-theme="light"]{--card:#FFFFFF;--card-line:rgba(27,38,48,.08);--shadow:0 6px 22px rgba(27,38,48,.1)}
+
+/* Titres : sans-serif gras, comme les grandes applis mobiles */
+.page-title{font:800 34px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.6px;margin:6px 0 18px}
+.section-title{font:700 21px/1.25 Inter,system-ui,sans-serif;letter-spacing:-.3px;margin:30px 0 14px}
+.section-title::after{display:none}
+.itin-head h2,.fl-head h2,.docs-head h2,.settle h3{font:700 20px/1.25 Inter,system-ui,sans-serif;letter-spacing:-.3px}
+.top-pad{padding-top:76px}
+
+/* Cartes : surfaces pleines, ombre douce (remplace le verre) */
+.glass,.card-box{background:var(--card);border:1px solid var(--card-line);border-radius:var(--r);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:var(--shadow)}
+.docs,.exp-form,.settle,.glow{box-shadow:var(--shadow)}
+
+/* Barre du haut : fine, pleine largeur, floutée */
+.topbar{top:0;width:min(480px,100%);height:calc(56px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 10px 0 20px;border-radius:0;border:0;box-shadow:none;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.brand{font-size:24px}
+
+/* Barre du bas : pleine largeur, filet en haut, onglet actif doré */
+.nav{bottom:0;width:min(480px,100%);height:calc(64px + env(safe-area-inset-bottom));padding:0 4px env(safe-area-inset-bottom);border-radius:0;border:0;border-top:1px solid var(--card-line);box-shadow:none;
+  background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.nav-indicator{display:none}
+.nav button{font-size:11px;font-weight:500}
+.nav button svg{width:26px;height:26px}
+.nav button.active{font-weight:600}
+
+/* Explorer : pilule de recherche, filtres à icônes, défilement horizontal */
+.search{height:62px;border-radius:999px;justify-content:center;padding:0 22px;background:var(--card);border:1px solid var(--card-line);box-shadow:var(--shadow);backdrop-filter:none}
+.search input{font-weight:600;font-size:16px}
+.scroller{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:4px 20px 14px;scrollbar-width:none;scroll-padding-inline:20px}
+.scroller::-webkit-scrollbar{display:none}
+.scroller>*{scroll-snap-align:start;flex:none}
+#interestChips{gap:10px;margin:16px -20px 4px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;font-weight:500;background:var(--card);border:1px solid var(--card-line);box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.chip svg{width:20px;height:20px;color:var(--gold)}
+.chip.on{background:rgba(216,178,110,.14);border-color:var(--gold);transform:none}
+#planChips .chip{margin-bottom:2px}
+
+.resume{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;margin-top:14px;padding:20px 18px 20px 22px;text-align:start}
+.r-txt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.r-k{display:flex;align-items:center;gap:6px}
+.r-k svg{width:16px;height:16px}
+.r-txt b{font-size:19px;line-height:1.25;letter-spacing:-.2px}
+.r-txt .muted{display:flex;align-items:center;gap:2px}
+.chev{width:18px;height:18px;flex:none}
+[dir="rtl"] .chev{transform:scaleX(-1)}
+.r-stack{position:relative;width:96px;height:96px;flex:none}
+.r-stack i{position:absolute;inset:6px;border-radius:16px;background-size:cover;background-position:center;border:3px solid #F4EFE6;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.r-stack i:first-child{transform:rotate(-8deg) translate(-6px,2px);opacity:.85}
+.r-stack i:last-child{transform:rotate(4deg)}
+
+.cards.scroller{gap:14px;display:flex}
+.cards .card{width:min(72%,300px)}
+.card .ph{height:auto;aspect-ratio:1/1.02;border-radius:22px;box-shadow:var(--shadow)}
+.card .t{font:600 16px/1.3 Inter,system-ui,sans-serif;margin-top:12px}
+.card .muted{margin-top:2px}
+
+/* Mon voyage : le contenu remonte sur la photo comme une feuille */
+.trip-hero{height:300px}
+.trip-body{position:relative;margin-top:-30px;background:var(--bg);border-radius:30px 30px 0 0;padding-top:22px;z-index:1}
+.trip-body::before{content:"";position:absolute;top:10px;inset-inline:0;margin:auto;width:42px;height:5px;border-radius:5px;background:var(--line)}
+.trip-hero-text{bottom:44px}
+.trip-hero .page-title{margin:2px 0 0;color:#F4EFE6}
+.trip-hero .muted{color:#E6DED1}
+.day{padding:12px;border-radius:var(--r)}
+.day .th{width:92px;height:92px;border-radius:16px}
+.day .tt{font:700 17px/1.3 Inter,system-ui,sans-serif}
+
+/* Budget : anneau et répartition dans des cartes */
+.budget-card{padding:6px 16px 18px;margin-top:4px}
+.budget-card .donut-wrap{margin:22px auto 26px}
+.bars{padding:18px 18px 4px;margin-top:16px}
+.big{font-size:32px}
+
+/* Planifier : champs en cartes */
+.field{min-height:60px;border-radius:18px}
+
+/* Profil : carte d'identité + chiffres, listes à chevrons */
+.pcard{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:8px;padding:24px 20px}
+.pc-id{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;min-width:0}
+.avatar{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:8px;
+  background:radial-gradient(circle at 30% 25%,#F0D9A8,var(--gold) 55%,#9C7236);color:#1A1408;font:800 42px/1 Inter,system-ui,sans-serif}
+.avatar svg{width:44px;height:44px;stroke-width:1.8}
+.pc-id b{font-size:22px;letter-spacing:-.3px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-stats>div{display:flex;flex-direction:column;padding:10px 0;border-bottom:1px solid var(--line)}
+.pc-stats>div:last-child{border-bottom:0}
+.pc-stats b{font-size:24px;font-weight:800;line-height:1.1}
+
+.menu{display:flex;flex-direction:column}
+.mi{display:flex;align-items:center;gap:16px;width:100%;min-height:60px;padding:0 2px;color:inherit;text-decoration:none;text-align:start;border-bottom:1px solid var(--line);font-size:16px;cursor:pointer;list-style:none}
+.mi::-webkit-details-marker{display:none}
+.mi>svg:first-child{width:26px;height:26px;flex:none}
+.mi>span{flex:1;min-width:0}
+.mi>b{font-weight:500;color:var(--muted);font-size:14px;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mi:active{opacity:.7}
+.cred-box{margin-top:10px}
+.cred-box[open] .chev{transform:rotate(90deg)}
+.cred-box .credits{margin-top:6px}
+
+.tcard{display:flex;align-items:center;gap:6px;padding:12px;margin-top:12px}
+.tcard .saved{display:flex;align-items:center;gap:16px;flex:1;min-width:0;min-height:0;margin:0;padding:0;text-align:start;background:none;border:0;box-shadow:none}
+.tthumb{width:104px;height:104px;border-radius:16px;background-size:cover;background-position:center;flex:none}
+.tinfo{display:flex;flex-direction:column;gap:4px;min-width:0}
+.tinfo b{font-size:19px;letter-spacing:-.2px}
+.tcard .del{flex:none;color:var(--muted)}
+
+.link-btn{min-height:56px}
+.toast{top:calc(env(safe-area-inset-top) + 66px)}
+.nav button span{white-space:nowrap;font-size:10.5px}
+.big{font:800 22px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.5px}

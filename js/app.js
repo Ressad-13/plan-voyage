@@ -82,7 +82,8 @@
     el.innerHTML = "";
     INTERESTS.forEach(key => {
       const c = document.createElement("button");
-      c.type = "button"; c.className = "chip" + (selected.has(key) ? " on" : ""); c.textContent = t("int_" + key);
+      c.type = "button"; c.className = "chip" + (selected.has(key) ? " on" : "");
+      c.innerHTML = '<svg aria-hidden="true"><use href="#i-int-' + key + '"/></svg><span>' + esc(t("int_" + key)) + "</span>";
       c.setAttribute("aria-pressed", selected.has(key));
       c.onclick = () => { selected.has(key) ? selected.delete(key) : selected.add(key); $$("#interestChips,#planChips").forEach(renderChips); };
       el.appendChild(c);
@@ -96,7 +97,7 @@
       const b = document.createElement("button");
       b.className = "card reveal in"; b.style.transitionDelay = i * 80 + "ms";
       b.innerHTML = '<div class="ph" style="background-image:' + d.gradient + '"><img alt="' + esc(L(d.name)) + '" loading="lazy" src="' + d.photo + '"></div>' +
-        '<div class="t serif">' + esc(L(d.name)) + '</div><div class="muted small">' + esc(country(d.cc)) + "</div>";
+        '<div class="t">' + esc(L(d.name)) + (lang === "ar" ? "، " : ", ") + esc(country(d.cc)) + '</div><div class="muted small">' + esc(t("best_period")) + " · " + esc(month(d.months[0]) + " – " + month(d.months[1])) + "</div>";
       const img = $("img", b);
       img.onload = () => img.classList.add("loaded");
       img.onerror = () => img.remove();
@@ -475,28 +476,59 @@
     if (current === id) { current = null; tripBuilt = false; }
     storeTrips(list); renderSaved(); syncSoon();
   }
+  const liveTrips = () => loadTrips().filter(x => !x.deleted && x.data.dest && destById(x.data.dest)).sort((a, b) => b.updatedAt - a.updatedAt);
+  // « 12–17 mai 2027 » (formatRange regroupe le mois et l'année communs).
+  const dRange = d => { if (!d.d1) return ""; const day = x => new Date(x + "T12:00:00");
+    try { const f = new Intl.DateTimeFormat(lang, { day: "numeric", month: "short", year: "numeric" });
+      return d.d2 && d.d2 !== d.d1 && f.formatRange ? f.formatRange(day(d.d1), day(d.d2)) : f.format(day(d.d1)); } catch (e) { return d.d1 + (d.d2 ? " – " + d.d2 : ""); } };
+  const bgUrl = u => "url('" + encodeURI(u) + "')";
+  function openSaved(id) {
+    const x = liveTrips().find(y => y.id === id); if (!x) return;
+    Object.assign(plan, { dest: x.data.dest, d1: x.data.d1 || "", d2: x.data.d2 || "", trav: x.data.trav || 1, budget: x.data.budget || 0 });
+    // Centres d'intérêt du voyage (anciens voyages sans cette donnée : sélection actuelle conservée).
+    if (Array.isArray(x.data.interests)) { selected = new Set(x.data.interests.filter(k => INTERESTS.includes(k))); $$("#interestChips,#planChips").forEach(renderChips); }
+    current = x.id; editItin = false;
+    tripBuilt = true; renderTrip(); go("trip");
+  }
   function renderSaved() {
-    const box = $("#savedTrips"), trips = loadTrips().filter(x => !x.deleted && x.data.dest).sort((a, b) => b.updatedAt - a.updatedAt);
+    const box = $("#savedTrips"), trips = liveTrips();
+    renderResume(trips); renderPCard(trips);
     if (!trips.length) { box.innerHTML = '<p class="muted small">' + t("no_trips") + "</p>"; return; }
-    box.innerHTML = trips.map(x => '<div class="saved-row"><button class="glass saved" data-id="' + esc(x.id) + '"><b>' + esc(t("trip_to").replace("{d}", L(destById(x.data.dest).name))) +
-      '</b><span class="muted small">' + (x.data.d1 ? esc(x.data.d1) : "") + " · " + esc(t("n_trav").replace("{n}", x.data.trav || 1)) + "</span></button>" +
-      '<button class="icon-btn glass del" data-id="' + esc(x.id) + '" aria-label="' + esc(t("delete_trip")) + '"><svg><use href="#i-trash"/></svg></button></div>').join("");
-    $$(".saved", box).forEach(b => b.onclick = () => {
-      const x = trips.find(y => y.id === b.dataset.id); if (!x) return;
-      Object.assign(plan, { dest: x.data.dest, d1: x.data.d1 || "", d2: x.data.d2 || "", trav: x.data.trav || 1, budget: x.data.budget || 0 });
-      // Centres d'intérêt du voyage (anciens voyages sans cette donnée : sélection actuelle conservée).
-      if (Array.isArray(x.data.interests)) { selected = new Set(x.data.interests.filter(k => INTERESTS.includes(k))); $$("#interestChips,#planChips").forEach(renderChips); }
-      current = x.id; editItin = false;
-      tripBuilt = true; renderTrip(); go("trip");
-    });
+    box.innerHTML = trips.map(x => { const d = destById(x.data.dest);
+      return '<div class="tcard card-box"><button class="saved" data-id="' + esc(x.id) + '"><span class="tthumb" style="background-image:' + esc(bgUrl(d.photo)) + '"></span>' +
+        '<span class="tinfo"><b>' + esc(L(d.name)) + '</b><span class="muted">' + esc(dRange(x.data)) + '</span><span class="muted small">' + esc(t("n_trav").replace("{n}", x.data.trav || 1)) + "</span></span></button>" +
+        '<button class="icon-btn del" data-id="' + esc(x.id) + '" aria-label="' + esc(t("delete_trip")) + '"><svg><use href="#i-trash"/></svg></button></div>'; }).join("");
+    $$(".saved", box).forEach(b => b.onclick = () => openSaved(b.dataset.id));
     $$(".del", box).forEach(b => b.onclick = () => deleteTrip(b.dataset.id));
+  }
+  // Explorer : reprendre le dernier voyage (données réelles de l'appareil), sinon inviter à planifier.
+  function renderResume(trips) {
+    const el = $("#resume"); if (!el) return;
+    const x = trips[0], d = x && destById(x.data.dest);
+    const ph = esc(bgUrl((d || DESTINATIONS[0]).photo)), ph2 = esc(bgUrl((DESTINATIONS[1] || DESTINATIONS[0]).photo));
+    el.innerHTML = '<span class="r-txt"><span class="r-k muted small"><svg><use href="#' + (x ? "i-trip" : "i-plan") + '"/></svg>' + esc(t(x ? "nav_trip" : "nav_plan")) + "</span>" +
+      "<b>" + esc(t(x ? "ex_continue" : "ex_start")) + '</b><span class="muted">' + esc(x ? L(d.name) + (x.data.d1 ? " · " + dRange(x.data) : "") : t("ex_start_sub")) + '<svg class="chev"><use href="#i-chev"/></svg></span></span>' +
+      '<span class="r-stack" aria-hidden="true"><i style="background-image:' + (x ? ph : ph2) + '"></i><i style="background-image:' + ph + '"></i></span>';
+    el.onclick = () => { if (x) openSaved(x.id); else { step = 1; showStep(); go("plan"); } };
+  }
+  // Profil : carte d'identité + chiffres réels calculés à partir des voyages enregistrés.
+  function renderPCard(trips) {
+    const av = $("#pAvatar"); if (!av) return;
+    trips = trips || liveTrips();
+    const email = acct.user && acct.user.email;
+    av.innerHTML = email ? esc(email.charAt(0).toUpperCase()) : '<svg><use href="#i-user"/></svg>';
+    $("#pName").textContent = email ? email.split("@")[0] : t("pf_guest");
+    $("#pSub").textContent = t(email ? "pf_synced" : "pf_local");
+    const days = trips.reduce((n, x) => n + (x.data.d1 && x.data.d2 ? Math.max(1, Math.round((new Date(x.data.d2) - new Date(x.data.d1)) / 864e5) + 1) : 0), 0);
+    const stats = [[trips.length, "pf_trips"], [new Set(trips.map(x => x.data.dest)).size, "pf_dests"], [days, "pf_days"]];
+    $("#pStats").innerHTML = stats.map(v => "<div><b>" + v[0] + '</b><span class="small">' + esc(t(v[1])) + "</span></div>").join("");
   }
 
   /* ---------- Compte et synchronisation (backend facultatif) ---------- */
   const acct = { available: false, user: null, mail: false, lastSync: 0, busy: false, err: "", resetToken: null };
   const errMsg = e => { const k = "err_" + (e && e.code); return I18N.fr[k] ? t(k) : t("err_generic"); };
   function renderAccount() {
-    const box = $("#account"); if (!box) return;
+    const box = $("#account"); if (!box) return; renderPCard();
     const typed = { email: ($("input[name=email]", box) || {}).value || "", pw: ($("input[name=password]", box) || {}).value || "" };
     const err = '<p class="err small" role="alert">' + esc(acct.err) + "</p>";
     if (!acct.available) { box.innerHTML = '<p class="muted small" style="margin:0">' + t("acct_offline") + "</p>"; return; }
@@ -843,8 +875,13 @@
     });
   })();
 
+  $$("#s-profile [data-plan]").forEach(b => b.onclick = () => { step = 1; showStep(); go("plan"); });
+  $("#pLang").onclick = () => $("#langBtn").click();
+  $("#pTheme").onclick = () => { $("#themeBtn").click(); renderProfile(); };
   function renderProfile() {
     $("#pNat").textContent = country(plan.nat); $("#pFrom").textContent = plan.from; $("#pTrav").textContent = plan.trav;
+    $("#pLangV").textContent = lang.toUpperCase(); $("#pThemeV").textContent = t(theme === "dark" ? "theme_dark" : "theme_light");
+    renderPCard();
     const f = $("#planForm"); f.from.value = plan.from; f.trav.value = plan.trav; $("#natValue").value = plan.nat; syncFields();
   }
 
