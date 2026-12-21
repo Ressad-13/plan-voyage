@@ -259,3 +259,9 @@ Object.assign(I18N.es, {"reg_med": "Turquía, Grecia y Croacia", "reg_europe": "
 Object.assign(I18N.de, {"reg_med": "Türkei, Griechenland und Kroatien", "reg_europe": "West- und Mitteleuropa", "reg_nafrica": "Nordafrika", "reg_south": "Südeuropa", "reg_gulf": "Golf und Kaukasus", "reg_asia": "Asien", "reg_africa": "Afrika und Indischer Ozean"});
 Object.assign(I18N.it, {"reg_med": "Turchia, Grecia e Croazia", "reg_europe": "Europa occidentale e centrale", "reg_nafrica": "Nord Africa", "reg_south": "Europa meridionale", "reg_gulf": "Golfo e Caucaso", "reg_asia": "Asia", "reg_africa": "Africa e Oceano Indiano"});
 Object.assign(I18N.ar, {"reg_med": "تركيا واليونان وكرواتيا", "reg_europe": "أوروبا الغربية والوسطى", "reg_nafrica": "شمال إفريقيا", "reg_south": "جنوب أوروبا", "reg_gulf": "الخليج والقوقاز", "reg_asia": "آسيا", "reg_africa": "إفريقيا والمحيط الهندي"});
+Object.assign(I18N.fr, {"ex_discover": "Découvrir"});
+Object.assign(I18N.en, {"ex_discover": "Explore"});
+Object.assign(I18N.es, {"ex_discover": "Descubrir"});
+Object.assign(I18N.de, {"ex_discover": "Entdecken"});
+Object.assign(I18N.it, {"ex_discover": "Scopri"});
+Object.assign(I18N.ar, {"ex_discover": "اكتشف"});
