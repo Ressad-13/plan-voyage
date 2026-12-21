@@ -21,6 +21,8 @@
   const t = k => (I18N[lang] && I18N[lang][k]) || I18N.fr[k] || k;
   const L = o => o[lang] || o.fr;
   const country = cc => { try { return new Intl.DisplayNames([lang], { type: "region" }).of(cc); } catch (e) { return cc; } };
+  // Fond d'une destination : sa photo créditée si elle existe, sinon son dégradé de couleurs.
+  const bgOf = d => (d.photo ? "url('" + encodeURI(d.photo) + "')," : "") + d.gradient;
   const month = m => { try { return new Intl.DateTimeFormat(lang, { month: "long" }).format(new Date(2026, m - 1, 1)); } catch (e) { return m; } };
 
   /* ---------- i18n + RTL + thème ---------- */
@@ -91,18 +93,32 @@
   }
 
   /* ---------- Cartes destination (flou → net) ---------- */
+  // Régions de l'onglet Explorer (codes pays ISO) : une rangée qui défile par région.
+  const REGIONS = [["reg_med", ["TN", "MA", "EG", "TR", "GR", "MT", "HR"]], ["reg_europe", ["FR", "ES", "PT", "IT", "NL", "DE", "AT", "CZ", "HU", "GB"]],
+    ["reg_gulf", ["AE", "QA", "OM", "AZ", "GE", "UZ"]], ["reg_asia", ["MY", "ID", "TH", "MV", "SG", "JP"]], ["reg_africa", ["TZ", "ZA", "MU"]]];
+  function card(d, i) {
+    const b = document.createElement("button");
+    b.className = "card reveal in"; b.style.transitionDelay = Math.min(i, 6) * 60 + "ms";
+    b.innerHTML = '<div class="ph" style="background-image:' + d.gradient + '">' + (d.photo ? '<img alt="' + esc(L(d.name)) + '" loading="lazy" src="' + esc(d.photo) + '">' : "") + "</div>" +
+      '<div class="t">' + esc(L(d.name)) + (lang === "ar" ? "، " : ", ") + esc(country(d.cc)) + '</div><div class="muted small">' + esc(t("best_period")) + " · " + esc(month(d.months[0]) + " – " + month(d.months[1])) + "</div>";
+    const img = $("img", b);
+    if (img) { img.onload = () => img.classList.add("loaded"); img.onerror = () => img.remove(); }
+    b.onclick = () => openSheet(d);
+    return b;
+  }
   function renderCards() {
     const box = $("#cards"); box.innerHTML = "";
-    DESTINATIONS.forEach((d, i) => {
-      const b = document.createElement("button");
-      b.className = "card reveal in"; b.style.transitionDelay = i * 80 + "ms";
-      b.innerHTML = '<div class="ph" style="background-image:' + d.gradient + '"><img alt="' + esc(L(d.name)) + '" loading="lazy" src="' + d.photo + '"></div>' +
-        '<div class="t">' + esc(L(d.name)) + (lang === "ar" ? "، " : ", ") + esc(country(d.cc)) + '</div><div class="muted small">' + esc(t("best_period")) + " · " + esc(month(d.months[0]) + " – " + month(d.months[1])) + "</div>";
-      const img = $("img", b);
-      img.onload = () => img.classList.add("loaded");
-      img.onerror = () => img.remove();
-      b.onclick = () => openSheet(d);
-      box.appendChild(b);
+    const known = new Set(REGIONS.flatMap(r => r[1]));
+    const groups = REGIONS.map(([key, ccs]) => [key, DESTINATIONS.filter(d => ccs.includes(d.cc))]);
+    const other = DESTINATIONS.filter(d => !known.has(d.cc));
+    if (other.length) groups.push(["inspiration", other]);
+    groups.filter(g => g[1].length).forEach(([key, list]) => {
+      const h = document.createElement("h2"); h.className = "section-title row-title";
+      h.innerHTML = esc(t(key)) + ' <span class="muted small">' + list.length + "</span>";
+      const row = document.createElement("div"); row.className = "cards scroller";
+      // Destinations avec photo d'abord, sinon ordre du fichier.
+      list.slice().sort((a, b) => (!a.photo) - (!b.photo)).forEach((d, i) => row.appendChild(card(d, i)));
+      box.append(h, row);
     });
   }
 
@@ -170,7 +186,7 @@
     const token = ++sheetToken, name = L(d.name);
     $("#sheetTitle").textContent = name + ", " + country(d.cc);
     $("#sheetText").textContent = L(d.text);
-    $("#sheetPhoto").style.backgroundImage = "url('" + d.photo + "')," + d.gradient;
+    $("#sheetPhoto").style.backgroundImage = bgOf(d);
     setCredit($("#sheetCredit"), d.id);
     const row = (lab, val) => '<li><span class="lab">' + lab + '</span><span class="val">' + val + "</span></li>";
     $("#sheetFxNote").innerHTML = ""; $("#sheetVisaNote").innerHTML = "";
@@ -321,7 +337,7 @@
     }).join("");
     const add = editItin ? '<div class="cb-host it-add"><svg><use href="#i-plus"/></svg><input data-add="' + i + '" enterkeyhint="done" maxlength="80" placeholder="' + esc(t("it_add_ph")) + '" aria-label="' + esc(t("it_add_ph")) + '"></div>' : "";
     const pos = ["center", "20% 50%", "80% 50%", "50% 20%", "50% 80%"][i % 5];
-    return '<div class="day glass reveal' + (animate ? "" : " in") + '" style="transition-delay:' + (animate ? Math.min(i, 6) * 70 : 0) + 'ms"><div class="th" style="background-image:url(\'' + dest.photo + "'),"+ dest.gradient + ";background-position:" + pos + '"></div>' +
+    return '<div class="day glass reveal' + (animate ? "" : " in") + '" style="transition-delay:' + (animate ? Math.min(i, 6) * 70 : 0) + 'ms"><div class="th" style="background-image:' + esc(bgOf(dest)) + ";background-position:" + pos + '"></div>' +
       '<div class="day-body"><div class="k">' + t("day") + " " + (i + 1) + '</div><div class="tt serif">' + esc(title) + "</div>" + (kind === "free" && !editItin ? '<div class="muted small">' + t("it_free_s") + "</div>" : lines) + add + "</div></div>";
   }
   // Itinéraire affiché ; en mode modification : monter, descendre (y compris vers le jour voisin), retirer, ajouter.
@@ -390,7 +406,7 @@
     const dest = destById(plan.dest), name = L(dest.name), days = dayCount();
     $("#tripMeta").textContent = days + " " + t("days") + " · " + t("n_trav").replace("{n}", plan.trav);
     $("#tripTitle").textContent = t("trip_to").replace("{d}", name);
-    $(".hero-bg.alt").style.backgroundImage = "url('" + dest.photo + "')," + dest.gradient;
+    $(".hero-bg.alt").style.backgroundImage = bgOf(dest);
     $("#tripBody").innerHTML = '<div class="itin-head"><h2 class="serif">' + t("itin_title") + '</h2><button type="button" class="btn text" id="itinEdit"><svg><use href="#i-edit"/></svg><span>' + t(editItin ? "itin_done" : "itin_edit") + "</span></button></div>" +
       '<div id="itin" class="itin"></div>' +
       (days > MAX_DAYS ? '<p class="muted small">' + t("it_capped").replace("{n}", MAX_DAYS) + "</p>" : "") +
@@ -481,7 +497,6 @@
   const dRange = d => { if (!d.d1) return ""; const day = x => new Date(x + "T12:00:00");
     try { const f = new Intl.DateTimeFormat(lang, { day: "numeric", month: "short", year: "numeric" });
       return d.d2 && d.d2 !== d.d1 && f.formatRange ? f.formatRange(day(d.d1), day(d.d2)) : f.format(day(d.d1)); } catch (e) { return d.d1 + (d.d2 ? " – " + d.d2 : ""); } };
-  const bgUrl = u => "url('" + encodeURI(u) + "')";
   function openSaved(id) {
     const x = liveTrips().find(y => y.id === id); if (!x) return;
     Object.assign(plan, { dest: x.data.dest, d1: x.data.d1 || "", d2: x.data.d2 || "", trav: x.data.trav || 1, budget: x.data.budget || 0 });
@@ -495,7 +510,7 @@
     renderResume(trips); renderPCard(trips);
     if (!trips.length) { box.innerHTML = '<p class="muted small">' + t("no_trips") + "</p>"; return; }
     box.innerHTML = trips.map(x => { const d = destById(x.data.dest);
-      return '<div class="tcard card-box"><button class="saved" data-id="' + esc(x.id) + '"><span class="tthumb" style="background-image:' + esc(bgUrl(d.photo)) + '"></span>' +
+      return '<div class="tcard card-box"><button class="saved" data-id="' + esc(x.id) + '"><span class="tthumb" style="background-image:' + esc(bgOf(d)) + '"></span>' +
         '<span class="tinfo"><b>' + esc(L(d.name)) + '</b><span class="muted">' + esc(dRange(x.data)) + '</span><span class="muted small">' + esc(t("n_trav").replace("{n}", x.data.trav || 1)) + "</span></span></button>" +
         '<button class="icon-btn del" data-id="' + esc(x.id) + '" aria-label="' + esc(t("delete_trip")) + '"><svg><use href="#i-trash"/></svg></button></div>'; }).join("");
     $$(".saved", box).forEach(b => b.onclick = () => openSaved(b.dataset.id));
@@ -505,7 +520,7 @@
   function renderResume(trips) {
     const el = $("#resume"); if (!el) return;
     const x = trips[0], d = x && destById(x.data.dest);
-    const ph = esc(bgUrl((d || DESTINATIONS[0]).photo)), ph2 = esc(bgUrl((DESTINATIONS[1] || DESTINATIONS[0]).photo));
+    const ph = esc(bgOf(d || DESTINATIONS[0])), ph2 = esc(bgOf(DESTINATIONS[1] || DESTINATIONS[0]));
     el.innerHTML = '<span class="r-txt"><span class="r-k muted small"><svg><use href="#' + (x ? "i-trip" : "i-plan") + '"/></svg>' + esc(t(x ? "nav_trip" : "nav_plan")) + "</span>" +
       "<b>" + esc(t(x ? "ex_continue" : "ex_start")) + '</b><span class="muted">' + esc(x ? L(d.name) + (x.data.d1 ? " · " + dRange(x.data) : "") : t("ex_start_sub")) + '<svg class="chev"><use href="#i-chev"/></svg></span></span>' +
       '<span class="r-stack" aria-hidden="true"><i style="background-image:' + (x ? ph : ph2) + '"></i><i style="background-image:' + ph + '"></i></span>';

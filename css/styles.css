@@ -411,3 +411,5 @@ button{cursor:pointer;border:0;background:none}
 .toast{top:calc(env(safe-area-inset-top) + 66px)}
 .nav button span{white-space:nowrap;font-size:10.5px}
 .big{font:800 22px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.5px}
+.row-title{display:flex;align-items:baseline;gap:8px}
+.row-title .muted{font-weight:500}
