@@ -43,6 +43,13 @@
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
   <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M9 14h2"/></symbol>
+  <symbol id="i-int-beach" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0118 0z"/><path d="M12 12v6a2 2 0 01-4 0"/></symbol>
+  <symbol id="i-int-culture" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18"/></symbol>
+  <symbol id="i-int-food" viewBox="0 0 24 24"><path d="M7 3v7a2 2 0 004 0V3M9 12v9M17 3c-2.5 2-2.5 7 0 9v9"/></symbol>
+  <symbol id="i-int-nature" viewBox="0 0 24 24"><path d="M3 19l6-10 4 6 3-4 5 8z"/></symbol>
+  <symbol id="i-int-city" viewBox="0 0 24 24"><path d="M4 21V8l6-3v16M10 21V10h10v11M3 21h18M14 13h2M14 17h2"/></symbol>
+  <symbol id="i-int-adventure" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
 </svg>
 
@@ -60,27 +67,22 @@
 
     <!-- EXPLORER -->
     <section class="screen active" id="s-explore" data-screen="explore">
-      <div class="hero">
-        <div class="hero-bg"></div>
-        <div class="hero-shade"></div>
-        <h1 class="serif hero-title" data-i18n-em="hero_title_em">Où partez-vous <em>cette fois</em>&nbsp;?</h1>
-        <a class="credit hero-credit" id="heroCredit" target="_blank" rel="noopener noreferrer"></a>
-      </div>
-      <div class="pad pull-up">
-        <div class="search glass cb-host" role="search">
+      <div class="pad top-pad">
+        <div class="search cb-host" role="search">
           <svg><use href="#i-search"/></svg>
           <input id="heroSearch" type="search" enterkeyhint="search" data-i18n-ph="search_ph" placeholder="Rechercher une destination" aria-label="Destination">
         </div>
-        <div class="chips reveal" id="interestChips" role="group"></div>
-        <h2 class="serif section-title reveal" data-i18n="inspiration">Inspiration</h2>
-        <div class="cards" id="cards"></div>
+        <div class="chips scroller" id="interestChips" role="group"></div>
+        <button type="button" class="resume card-box" id="resume"></button>
+        <h2 class="section-title" data-i18n="inspiration">Inspiration</h2>
+        <div class="cards scroller" id="cards"></div>
       </div>
     </section>
 
     <!-- PLANIFIER -->
     <section class="screen" id="s-plan" data-screen="plan">
       <div class="pad top-pad">
-        <h1 class="serif page-title" data-i18n="nav_plan">Planifier</h1>
+        <h1 class="page-title" data-i18n="nav_plan">Planifier</h1>
         <p class="muted" id="stepLabel">Étape 1 sur 3</p>
         <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
 
@@ -120,15 +122,16 @@
       <div class="trip-hero"><div class="hero-bg alt"></div><div class="hero-shade"></div>
         <a class="credit trip-credit" id="tripCredit" target="_blank" rel="noopener noreferrer"></a>
         <div class="trip-hero-text"><div class="muted small" id="tripMeta">5 jours · 2 voyageurs</div>
-        <h1 class="serif page-title" id="tripTitle">Votre séjour</h1></div>
+        <h1 class="page-title" id="tripTitle">Votre séjour</h1></div>
       </div>
-      <div class="pad" id="tripBody"></div>
+      <div class="pad trip-body" id="tripBody"></div>
     </section>
 
     <!-- BUDGET -->
     <section class="screen" id="s-budget" data-screen="budget">
       <div class="pad top-pad">
-        <h1 class="serif page-title" data-i18n="nav_budget">Budget</h1>
+        <h1 class="page-title" data-i18n="nav_budget">Budget</h1>
+        <div class="card-box budget-card">
         <div class="donut-wrap">
           <svg viewBox="0 0 176 176" class="donut" aria-hidden="true">
             <circle cx="88" cy="88" r="76" class="donut-bg"/>
@@ -140,9 +143,10 @@
         <p class="center budget-spent" id="budgetSpent" aria-live="polite"></p>
         <p class="fx-equiv" id="budgetFx" aria-live="polite"></p>
         <p class="muted small center" id="budgetPpd"></p>
-        <div id="bars"></div>
+        </div>
+        <div id="bars" class="card-box bars"></div>
         <p class="muted small" data-i18n="indicative">Répartition indicative · données d’exemple</p>
-        <h2 class="serif section-title" data-i18n="exp_title">Dépenses</h2>
+        <h2 class="section-title" data-i18n="exp_title">Dépenses</h2>
         <div id="expenses"></div>
       </div>
     </section>
@@ -150,19 +154,30 @@
     <!-- PROFIL -->
     <section class="screen" id="s-profile" data-screen="profile">
       <div class="pad top-pad">
-        <h1 class="serif page-title" data-i18n="nav_profile">Profil</h1>
-        <div class="glass list-item"><span class="muted" data-i18n="f_nat">Nationalité</span><b id="pNat"></b></div>
-        <div class="glass list-item"><span class="muted" data-i18n="f_from">Départ</span><b id="pFrom">Djerba</b></div>
-        <div class="glass list-item"><span class="muted" data-i18n="f_trav">Voyageurs</span><b id="pTrav">2</b></div>
-        <h2 class="serif section-title" data-i18n="my_trips">Mes voyages</h2>
+        <h1 class="page-title" data-i18n="nav_profile">Profil</h1>
+        <div class="pcard card-box">
+          <div class="pc-id"><div class="avatar" id="pAvatar"></div><b id="pName"></b><span class="muted small" id="pSub"></span></div>
+          <div class="pc-stats" id="pStats"></div>
+        </div>
+        <h2 class="section-title" data-i18n="my_trips">Mes voyages</h2>
         <div id="savedTrips"></div>
-        <h2 class="serif section-title" data-i18n="account">Compte</h2>
-        <div id="account" class="glass account" aria-live="polite"></div>
-        <div class="links"><a class="link-btn glass glow" href="presentation.html"><span data-i18n="lp_link">Découvrir Plan Voyage</span><svg><use href="#i-link"/></svg></a></div>
+        <h2 class="section-title" data-i18n="pf_settings">Préférences</h2>
+        <div class="menu">
+          <button type="button" class="mi" data-plan><svg><use href="#i-globe"/></svg><span data-i18n="f_nat">Nationalité</span><b id="pNat"></b><svg class="chev"><use href="#i-chev"/></svg></button>
+          <button type="button" class="mi" data-plan><svg><use href="#i-plane"/></svg><span data-i18n="f_from">Départ</span><b id="pFrom">Djerba</b><svg class="chev"><use href="#i-chev"/></svg></button>
+          <button type="button" class="mi" data-plan><svg><use href="#i-user"/></svg><span data-i18n="f_trav">Voyageurs</span><b id="pTrav">2</b><svg class="chev"><use href="#i-chev"/></svg></button>
+          <button type="button" class="mi" id="pLang"><svg><use href="#i-explore"/></svg><span data-i18n="pf_lang">Langue</span><b id="pLangV"></b><svg class="chev"><use href="#i-chev"/></svg></button>
+          <button type="button" class="mi" id="pTheme"><svg><use href="#i-moon"/></svg><span data-i18n="pf_theme">Thème</span><b id="pThemeV"></b><svg class="chev"><use href="#i-chev"/></svg></button>
+          <a class="mi" href="presentation.html"><svg><use href="#i-link"/></svg><span data-i18n="lp_link">Découvrir Plan Voyage</span><b></b><svg class="chev"><use href="#i-chev"/></svg></a>
+        </div>
+        <h2 class="section-title" data-i18n="account">Compte</h2>
+        <div id="account" class="card-box account" aria-live="polite"></div>
         <p class="muted small" data-i18n="profile_note">Visa, vols, hôtels et météo doivent venir de services réels (voir README).</p>
-        <h2 class="serif section-title" data-i18n="photo_credits">Crédits photos</h2>
-        <ul class="credits" id="credits"></ul>
-        <p class="muted small" data-i18n="credits_note">Photos Wikimedia Commons, licences libres, redimensionnées.</p>
+        <details class="cred-box">
+          <summary class="mi"><span data-i18n="photo_credits">Crédits photos</span><b></b><svg class="chev"><use href="#i-chev"/></svg></summary>
+          <ul class="credits" id="credits"></ul>
+          <p class="muted small" data-i18n="credits_note">Photos Wikimedia Commons, licences libres, redimensionnées.</p>
+        </details>
       </div>
     </section>
   </main>
