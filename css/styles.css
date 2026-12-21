@@ -413,3 +413,23 @@ button{cursor:pointer;border:0;background:none}
 .big{font:800 22px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.5px}
 .row-title{display:flex;align-items:baseline;gap:8px}
 .row-title .muted{font-weight:500}
+
+/* Vignettes destination : photo plein cadre, voile coloré (couleur de la destination), texte et bouton par-dessus */
+.cards .card{width:min(66%,260px)}
+.card .ph{aspect-ratio:5/7;border-radius:22px;box-shadow:0 18px 40px -20px var(--th),var(--shadow);box-shadow:0 18px 44px -18px color-mix(in srgb,var(--th) 75%,transparent),var(--shadow)}
+.card .ph img{transition:opacity .8s,filter .8s,transform .6s var(--ease)}
+.card .ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,16,24,.9),rgba(8,16,24,.55) 38%,transparent 72%);background:linear-gradient(to top,color-mix(in srgb,var(--th) 90%,#000),color-mix(in srgb,var(--th) 60%,transparent) 38%,transparent 72%)}
+.card .cap{position:absolute;inset:auto 0 0;padding:16px;display:flex;flex-direction:column;gap:2px;color:#fff;text-align:start}
+.card .cap .t{font:800 22px/1.15 Inter,system-ui,sans-serif;margin:0;letter-spacing:-.01em;text-shadow:0 1px 10px rgba(0,0,0,.3)}
+.card .cap .sub{color:rgba(255,255,255,.82);font:500 12.5px/1.35 Inter,system-ui,sans-serif}
+.card .go{margin-top:12px;display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 14px;border-radius:12px;font:600 13px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;
+  background:rgba(255,255,255,.12);background:color-mix(in srgb,var(--th) 30%,rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .3s,border-color .3s}
+.card .go .chev{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;transition:transform .3s}
+@media (hover:hover){
+  .card:hover .ph img{transform:scale(1.08)}
+  .card:hover .go{background:color-mix(in srgb,var(--th) 50%,rgba(255,255,255,.12));border-color:rgba(255,255,255,.35)}
+  .card:hover .go .chev{transform:translateX(3px)}
+  [dir="rtl"] .card:hover .go .chev{transform:scaleX(-1) translateX(3px)}
+}
+.card:focus-visible{outline:none}
+.card:focus-visible .ph{outline:2px solid var(--gold);outline-offset:3px}

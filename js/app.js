@@ -100,8 +100,13 @@
   function card(d, i) {
     const b = document.createElement("button");
     b.className = "card reveal in"; b.style.transitionDelay = Math.min(i, 6) * 60 + "ms";
-    b.innerHTML = '<div class="ph" style="background-image:' + d.gradient + '">' + (d.photo ? '<img alt="' + esc(L(d.name)) + '" loading="lazy" src="' + esc(d.photo) + '">' : "") + "</div>" +
-      '<div class="t">' + esc(L(d.name)) + (lang === "ar" ? "، " : ", ") + esc(country(d.cc)) + '</div><div class="muted small">' + esc(t("best_period")) + " · " + esc(month(d.months[0]) + " – " + month(d.months[1])) + "</div>";
+    // Vignette : photo plein cadre, voile de la couleur sombre de la destination, texte par-dessus.
+    b.style.setProperty("--th", (d.gradient.match(/#[0-9a-f]{6}/gi) || ["#1B3A4B"]).pop());
+    const best = t("best_period") + " · " + month(d.months[0]) + " – " + month(d.months[1]);
+    b.setAttribute("aria-label", L(d.name) + (lang === "ar" ? "، " : ", ") + country(d.cc) + ". " + best);
+    b.innerHTML = '<div class="ph" style="background-image:' + d.gradient + '">' + (d.photo ? '<img alt="" loading="lazy" src="' + esc(d.photo) + '">' : "") +
+      '<div class="ov" aria-hidden="true"></div><div class="cap" aria-hidden="true"><b class="t">' + esc(L(d.name)) + '</b><span class="sub">' + esc(country(d.cc)) + '</span>' +
+      '<span class="sub">' + esc(best) + '</span><span class="go">' + esc(t("ex_discover")) + '<svg class="chev"><use href="#i-chev"/></svg></span></div></div>';
     const img = $("img", b);
     if (img) { img.onload = () => img.classList.add("loaded"); img.onerror = () => img.remove(); }
     b.onclick = () => openSheet(d);
