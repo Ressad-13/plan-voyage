@@ -94,7 +94,8 @@
 
   /* ---------- Cartes destination (flou → net) ---------- */
   // Régions de l'onglet Explorer (codes pays ISO) : une rangée qui défile par région.
-  const REGIONS = [["reg_med", ["TN", "MA", "EG", "TR", "GR", "MT", "HR"]], ["reg_europe", ["FR", "ES", "PT", "IT", "NL", "DE", "AT", "CZ", "HU", "GB"]],
+  const REGIONS = [["reg_nafrica", ["TN", "MA", "EG"]], ["reg_med", ["TR", "GR", "HR"]], ["reg_south", ["ES", "PT", "IT", "MT"]],
+    ["reg_europe", ["FR", "NL", "DE", "AT", "CZ", "HU", "GB"]],
     ["reg_gulf", ["AE", "QA", "OM", "AZ", "GE", "UZ"]], ["reg_asia", ["MY", "ID", "TH", "MV", "SG", "JP"]], ["reg_africa", ["TZ", "ZA", "MU"]]];
   function card(d, i) {
     const b = document.createElement("button");
