@@ -271,3 +271,9 @@ Object.assign(I18N.es, {"th_to_light": "Cambiar al tema claro", "th_to_dark": "C
 Object.assign(I18N.de, {"th_to_light": "Zum hellen Design wechseln", "th_to_dark": "Zum Nachtdesign wechseln"});
 Object.assign(I18N.it, {"th_to_light": "Passa al tema chiaro", "th_to_dark": "Passa al tema notte"});
 Object.assign(I18N.ar, {"th_to_light": "التبديل إلى الوضع الفاتح", "th_to_dark": "التبديل إلى الوضع الليلي"});
+Object.assign(I18N.fr, {"close": "Fermer"});
+Object.assign(I18N.en, {"close": "Close"});
+Object.assign(I18N.es, {"close": "Cerrar"});
+Object.assign(I18N.de, {"close": "Schließen"});
+Object.assign(I18N.it, {"close": "Chiudi"});
+Object.assign(I18N.ar, {"close": "إغلاق"});

@@ -48,6 +48,7 @@
     renderProfile();
     moveIndicator();
     $("#themeBtn").setAttribute("aria-label", t(theme === "dark" ? "th_to_light" : "th_to_dark"));
+    $("#sheetX").setAttribute("aria-label", t("close"));
   }
   /* ---------- Bouton nuit / jour : la lune se couche, le soleil se lève ---------- */
   // Les deux astres glissent sur un arc sous le bouton ; le ciel passe de la nuit au jour.
@@ -267,6 +268,7 @@
     lastFocus = null;
   }
   scrim.onclick = closeSheet;
+  $("#sheetX").onclick = closeSheet;
   document.addEventListener("keydown", e => {
     if (!sheet.classList.contains("open")) return;
     if (e.key === "Escape") return closeSheet();

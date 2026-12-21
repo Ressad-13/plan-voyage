@@ -459,3 +459,56 @@ button{cursor:pointer;border:0;background:none}
 [data-state="light"] .sm-moon{opacity:0;transform:translate(-115%,115%)}
 /* Fondu des couleurs de la page pendant le changement de thème */
 .theme-fade,.theme-fade *,.theme-fade *::before,.theme-fade *::after{transition-property:color,background-color,border-color,fill,stroke!important;transition-duration:1.4s!important;transition-timing-function:cubic-bezier(.65,0,.35,1)!important;transition-delay:0s!important}
+
+/* ================= Version ordinateur (écrans larges, ou « site pour ordinateur » dans Safari iPhone) ================= */
+.sheet-x{display:none}
+@media (min-width:900px){
+  :root{--side:236px}
+  .app{max-width:none;padding-inline-start:var(--side)}
+  /* Barre du haut sur toute la largeur */
+  .topbar{width:100%;inset-inline:0;padding-inline:28px 20px;height:64px;border-bottom:1px solid var(--card-line)}
+  .brand{font-size:26px}
+  /* Navigation : barre latérale à gauche (à droite en arabe) */
+  .nav{top:64px;bottom:0;inset-inline:0 auto;width:var(--side);height:auto;margin:0;padding:18px 12px;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:4px;
+    border-top:0;border-inline-end:1px solid var(--card-line);border-radius:0}
+  .nav button{flex:none;height:50px;flex-direction:row;justify-content:flex-start;gap:14px;padding:0 16px;border-radius:14px;font-size:15px}
+  .nav button span{font-size:15px}
+  .nav button svg{width:22px;height:22px}
+  .nav button:hover{background:rgba(216,178,110,.07)}
+  .nav button.active{background:rgba(216,178,110,.12)}
+  /* Contenu centré et plus large */
+  .screens{padding-bottom:48px}
+  .screen>.pad{max-width:1180px;margin-inline:auto;padding-inline:36px}
+  .top-pad{padding-top:96px}
+  .page-title{font-size:34px}
+  /* Explorer : grille au lieu de rangées qui défilent */
+  #s-explore .search,#s-explore .search-pill,#s-explore .resume{max-width:760px}
+  #interestChips{margin-inline:0;flex-wrap:wrap;overflow:visible}
+  .cards.scroller{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px;overflow:visible;margin-inline:0;padding:4px 0 18px}
+  .cards .card{width:auto}
+  .card .ph{transition:transform .5s var(--ease)}
+  /* Fiche destination : panneau à droite (à gauche en arabe) */
+  .sheet{top:0;bottom:0;inset-inline:auto 0;margin:0;width:min(480px,42vw);max-height:none;height:100dvh;border-radius:0;border-start-start-radius:28px;border-end-start-radius:28px;transform:translateX(105%)}
+  [dir="rtl"] .sheet{transform:translateX(-105%)}
+  .sheet.open,[dir="rtl"] .sheet.open{transform:none}
+  .grab{display:none}
+  .sheet-x{display:flex;position:sticky;top:12px;z-index:3;margin:12px 12px -56px auto;background:rgba(14,26,36,.6);color:#F4EFE6;border-radius:50%;width:44px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  [dir="rtl"] .sheet-x{margin:12px auto -56px 12px}
+  .sheet-photo{height:280px;margin:0}
+  .sheet.open{box-shadow:-24px 0 70px rgba(0,0,0,.35)}
+  /* Planifier : formulaire lisible */
+  #s-plan .pad{max-width:720px}
+  /* Mon voyage : bandeau plus haut, itinéraire centré */
+  .trip-hero{height:340px}
+  .trip-hero-text{max-width:1180px;margin-inline:auto;padding-inline:36px}
+  .trip-body{max-width:860px;margin-inline:auto}
+  /* Budget : jauge à gauche, répartition à droite */
+  #s-budget .pad{display:grid;grid-template-columns:minmax(300px,380px) 1fr;column-gap:28px;align-items:start}
+  #s-budget .pad>*{grid-column:1/-1}
+  #s-budget .budget-card{grid-column:1;grid-row:2/span 2}
+  #s-budget .bars{grid-column:2;grid-row:2;margin-top:0}
+  #s-budget .pad>p.muted.small{grid-column:2;grid-row:3}
+  /* Profil : deux colonnes */
+  #s-profile .pad{max-width:980px}
+  .toast{top:80px}
+}
