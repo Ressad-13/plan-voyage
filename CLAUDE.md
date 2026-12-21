@@ -26,4 +26,4 @@ Application mobile-first (iPhone en priorité), HTML/CSS/JS pur, sans build. Lan
 ## À faire ensuite
 - Accès Amadeus Enterprise (portail Self-Service fermé le 17/07/2026) ou autre fournisseur de vols : remplacer la classe `Amadeus` de `server/app.py`
 - Mise en ligne réelle : domaine, serveur, SMTP (tout est prêt dans `Dockerfile`, `deploy/`, `server/README.md`)
-- Nouvelles destinations : `js/data.js` + `js/places.js` + photo créditée
+- Nouvelles destinations : `js/data.js` + `js/places.js` + photo créditée + région dans `REGIONS` (`js/app.js`)
