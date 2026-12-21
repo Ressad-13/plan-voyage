@@ -52,6 +52,8 @@ dans Profil → Crédits photos. Les données sont dans `window.PHOTO_CREDITS` (
 | `samarkand.jpg` | Samarcande | Bernard Gagnon | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en/) | [Registan 01.jpg](https://commons.wikimedia.org/wiki/File:Registan_01.jpg) |
 | `capetown.jpg` | Le Cap | Dietmar Rabich | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Cape Town (ZA), Table Mountain -- 2024 -- 2794+96+98+2800+01.jpg](https://commons.wikimedia.org/wiki/File:Cape_Town_(ZA),_Table_Mountain_--_2024_--_2794%2B96%2B98%2B2800%2B01.jpg) |
 | `mauritius.jpg` | Île Maurice | dronepicr | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Sunbathing at Le Morne Beach in Mauritius (53697787846).jpg](https://commons.wikimedia.org/wiki/File:Sunbathing_at_Le_Morne_Beach_in_Mauritius_(53697787846).jpg) |
+| `baku.jpg` | Bakou | Diego Delso | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Fuente en Baku, Azerbaiyán, 2016-09-26, DD 227-229 HDR.jpg](https://commons.wikimedia.org/wiki/File:Fuente_en_Baku,_Azerbaiy%C3%A1n,_2016-09-26,_DD_227-229_HDR.jpg) |
+| `zanzibar.jpg` | Zanzibar | Timothy A. Gonsalves | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Sail Boat Sunset Stone Town Zanzibar Oct26 OM3 1123.jpg](https://commons.wikimedia.org/wiki/File:Sail_Boat_Sunset_Stone_Town_Zanzibar_Oct26_OM3_1123.jpg) |
 
 ## Ajouter une photo
 1. Choisir une image sous licence libre (Commons, Unsplash, Pexels) et noter auteur, licence et lien.

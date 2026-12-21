@@ -162,7 +162,7 @@ window.DESTINATIONS = [
     text: { fr: "Bains soufrés, balcons en bois et montagnes du Caucase.", en: "Sulphur baths, wooden balconies and Caucasus mountains.", es: "Baños de azufre, balcones de madera y el Cáucaso.", de: "Schwefelbäder, Holzbalkone und Kaukasusberge.", it: "Bagni sulfurei, balconi in legno e montagne del Caucaso.", ar: "حمامات كبريتية وشرفات خشبية وجبال القوقاز." } },
   { id: "baku", visaUrl: "https://evisa.gov.az", iata: "GYD", cc: "AZ", currency: "AZN", lat: 40.41, lon: 49.87, months: [4, 10],
     name: { fr: "Bakou", en: "Baku", es: "Bakú", de: "Baku", it: "Baku", ar: "باكو" },
-    photo: "", gradient: "linear-gradient(135deg,#E7DCCF,#9C7A5C 55%,#23283A)",
+    photo: "assets/photos/baku.jpg", gradient: "linear-gradient(135deg,#E7DCCF,#9C7A5C 55%,#23283A)",
     text: { fr: "Vieille ville fortifiée, tours de flammes et mer Caspienne.", en: "Walled old town, Flame Towers and the Caspian.", es: "Ciudad vieja amurallada, Flame Towers y el Caspio.", de: "Ummauerte Altstadt, Flame Towers und das Kaspische Meer.", it: "Città vecchia murata, Flame Towers e il Caspio.", ar: "مدينة قديمة مسورة وأبراج اللهب وبحر قزوين." } },
   { id: "samarkand", visaUrl: "https://e-visa.gov.uz", iata: "SKD", cc: "UZ", currency: "UZS", lat: 39.65, lon: 66.96, months: [4, 10],
     name: { fr: "Samarcande", en: "Samarkand", es: "Samarcanda", de: "Samarkand", it: "Samarcanda", ar: "سمرقند" },
@@ -170,7 +170,7 @@ window.DESTINATIONS = [
     text: { fr: "Route de la soie, mosaïques bleues et Registan.", en: "Silk Road, blue mosaics and the Registan.", es: "Ruta de la Seda, mosaicos azules y el Registán.", de: "Seidenstraße, blaue Mosaike und der Registan.", it: "Via della Seta, mosaici blu e il Registan.", ar: "طريق الحرير والفسيفساء الزرقاء وساحة ريغستان." } },
   { id: "zanzibar", visaUrl: "https://visa.immigration.go.tz", iata: "ZNZ", cc: "TZ", currency: "TZS", lat: -6.16, lon: 39.19, months: [6, 10],
     name: { fr: "Zanzibar", en: "Zanzibar", es: "Zanzíbar", de: "Sansibar", it: "Zanzibar", ar: "زنجبار" },
-    photo: "", gradient: "linear-gradient(135deg,#C8F0EC,#2EAFA4 55%,#164840)",
+    photo: "assets/photos/zanzibar.jpg", gradient: "linear-gradient(135deg,#C8F0EC,#2EAFA4 55%,#164840)",
     text: { fr: "Stone Town, épices et plages de l'océan Indien.", en: "Stone Town, spices and Indian Ocean beaches.", es: "Stone Town, especias y playas del Índico.", de: "Stone Town, Gewürze und Strände am Indischen Ozean.", it: "Stone Town, spezie e spiagge dell'Oceano Indiano.", ar: "ستون تاون والتوابل وشواطئ المحيط الهندي." } },
   { id: "capetown", visaUrl: "http://www.dha.gov.za", iata: "CPT", cc: "ZA", currency: "ZAR", lat: -33.92, lon: 18.42, months: [11, 3],
     name: { fr: "Le Cap", en: "Cape Town", es: "Ciudad del Cabo", de: "Kapstadt", it: "Città del Capo", ar: "كيب تاون" },
@@ -276,6 +276,10 @@ window.PHOTO_CREDITS = {
              source: "https://commons.wikimedia.org/wiki/File:Cape_Town_(ZA),_Table_Mountain_--_2024_--_2794%2B96%2B98%2B2800%2B01.jpg", dest: "capetown" },
   mauritius: { author: "dronepicr", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
               source: "https://commons.wikimedia.org/wiki/File:Sunbathing_at_Le_Morne_Beach_in_Mauritius_(53697787846).jpg", dest: "mauritius" },
+  baku: { author: "Diego Delso", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+         source: "https://commons.wikimedia.org/wiki/File:Fuente_en_Baku,_Azerbaiy%C3%A1n,_2016-09-26,_DD_227-229_HDR.jpg", dest: "baku" },
+  zanzibar: { author: "Timothy A. Gonsalves", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+             source: "https://commons.wikimedia.org/wiki/File:Sail_Boat_Sunset_Stone_Town_Zanzibar_Oct26_OM3_1123.jpg", dest: "zanzibar" },
 };
 
 // Nationalités proposées (codes ISO 3166-1 alpha-2, ceux du jeu de données visa). Noms affichés via Intl.DisplayNames.
