@@ -21,6 +21,7 @@ Application mobile-first (iPhone en priorité), HTML/CSS/JS pur, sans build. Lan
 - Hors ligne : `sw.js` ne met jamais en cache /api/ ni les API externes ; augmenter `VERSION` à chaque mise en production.
 - Sécurité : CSP dans `index.html` (voir `SECURITY.md`). Toute nouvelle API ou nouveau CDN doit y être ajouté ; bibliothèques externes avec empreinte SRI.
 - E-mails : liens construits avec `PV_PUBLIC_URL`, jamais avec l'en-tête Host.
+- Cinématique 3D d'ouverture : `js/intro3d.js` (île imaginaire, une fois par session, bouton « Passer », rien si animations réduites ou sans WebGL) ; Three.js embarqué et réduit dans `js/vendor/three-intro.min.js` (voir `js/vendor/README.md` pour le refaire).
 - Photos : chaque photo a son crédit dans `PHOTO_CREDITS` (`js/data.js`) et `assets/photos/CREDITS.md`.
 
 ## À faire ensuite
