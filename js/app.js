@@ -23,6 +23,9 @@
   const country = cc => { try { return new Intl.DisplayNames([lang], { type: "region" }).of(cc); } catch (e) { return cc; } };
   // Fond d'une destination : sa photo créditée si elle existe, sinon son dégradé de couleurs.
   const bgOf = d => (d.photo ? "url('" + encodeURI(d.photo) + "')," : "") + d.gradient;
+  // Petites images (640 px) pour les vignettes et miniatures : beaucoup moins de mémoire sur iPhone.
+  const thumb = p => p.replace("assets/photos/", "assets/photos/thumb/");
+  const bgThumb = d => (d.photo ? "url('" + encodeURI(thumb(d.photo)) + "')," : "") + d.gradient;
   const month = m => { try { return new Intl.DateTimeFormat(lang, { month: "long" }).format(new Date(2026, m - 1, 1)); } catch (e) { return m; } };
 
   /* ---------- i18n + RTL + thème ---------- */
@@ -138,7 +141,7 @@
     b.style.setProperty("--th", (d.gradient.match(/#[0-9a-f]{6}/gi) || ["#1B3A4B"]).pop());
     const best = t("best_period") + " · " + month(d.months[0]) + " – " + month(d.months[1]);
     b.setAttribute("aria-label", L(d.name) + (lang === "ar" ? "، " : ", ") + country(d.cc) + ". " + best);
-    b.innerHTML = '<div class="ph" style="background-image:' + d.gradient + '">' + (d.photo ? '<img alt="" loading="lazy" src="' + esc(d.photo) + '">' : "") +
+    b.innerHTML = '<div class="ph" style="background-image:' + d.gradient + '">' + (d.photo ? '<img alt="" loading="lazy" decoding="async" src="' + esc(thumb(d.photo)) + '">' : "") +
       '<div class="ov" aria-hidden="true"></div><div class="cap" aria-hidden="true"><b class="t">' + esc(L(d.name)) + '</b><span class="sub">' + esc(country(d.cc)) + '</span>' +
       '<span class="sub">' + esc(best) + '</span><span class="go">' + esc(t("ex_discover")) + '<svg class="chev"><use href="#i-chev"/></svg></span></div></div>';
     const img = $("img", b);
@@ -378,7 +381,7 @@
     }).join("");
     const add = editItin ? '<div class="cb-host it-add"><svg><use href="#i-plus"/></svg><input data-add="' + i + '" enterkeyhint="done" maxlength="80" placeholder="' + esc(t("it_add_ph")) + '" aria-label="' + esc(t("it_add_ph")) + '"></div>' : "";
     const pos = ["center", "20% 50%", "80% 50%", "50% 20%", "50% 80%"][i % 5];
-    return '<div class="day glass reveal' + (animate ? "" : " in") + '" style="transition-delay:' + (animate ? Math.min(i, 6) * 70 : 0) + 'ms"><div class="th" style="background-image:' + esc(bgOf(dest)) + ";background-position:" + pos + '"></div>' +
+    return '<div class="day glass reveal' + (animate ? "" : " in") + '" style="transition-delay:' + (animate ? Math.min(i, 6) * 70 : 0) + 'ms"><div class="th" style="background-image:' + esc(bgThumb(dest)) + ";background-position:" + pos + '"></div>' +
       '<div class="day-body"><div class="k">' + t("day") + " " + (i + 1) + '</div><div class="tt serif">' + esc(title) + "</div>" + (kind === "free" && !editItin ? '<div class="muted small">' + t("it_free_s") + "</div>" : lines) + add + "</div></div>";
   }
   // Itinéraire affiché ; en mode modification : monter, descendre (y compris vers le jour voisin), retirer, ajouter.
@@ -551,7 +554,7 @@
     renderResume(trips); renderPCard(trips);
     if (!trips.length) { box.innerHTML = '<p class="muted small">' + t("no_trips") + "</p>"; return; }
     box.innerHTML = trips.map(x => { const d = destById(x.data.dest);
-      return '<div class="tcard card-box"><button class="saved" data-id="' + esc(x.id) + '"><span class="tthumb" style="background-image:' + esc(bgOf(d)) + '"></span>' +
+      return '<div class="tcard card-box"><button class="saved" data-id="' + esc(x.id) + '"><span class="tthumb" style="background-image:' + esc(bgThumb(d)) + '"></span>' +
         '<span class="tinfo"><b>' + esc(L(d.name)) + '</b><span class="muted">' + esc(dRange(x.data)) + '</span><span class="muted small">' + esc(t("n_trav").replace("{n}", x.data.trav || 1)) + "</span></span></button>" +
         '<button class="icon-btn del" data-id="' + esc(x.id) + '" aria-label="' + esc(t("delete_trip")) + '"><svg><use href="#i-trash"/></svg></button></div>'; }).join("");
     $$(".saved", box).forEach(b => b.onclick = () => openSaved(b.dataset.id));
@@ -561,7 +564,7 @@
   function renderResume(trips) {
     const el = $("#resume"); if (!el) return;
     const x = trips[0], d = x && destById(x.data.dest);
-    const ph = esc(bgOf(d || DESTINATIONS[0])), ph2 = esc(bgOf(DESTINATIONS[1] || DESTINATIONS[0]));
+    const ph = esc(bgThumb(d || DESTINATIONS[0])), ph2 = esc(bgThumb(DESTINATIONS[1] || DESTINATIONS[0]));
     el.innerHTML = '<span class="r-txt"><span class="r-k muted small"><svg><use href="#' + (x ? "i-trip" : "i-plan") + '"/></svg>' + esc(t(x ? "nav_trip" : "nav_plan")) + "</span>" +
       "<b>" + esc(t(x ? "ex_continue" : "ex_start")) + '</b><span class="muted">' + esc(x ? L(d.name) + (x.data.d1 ? " · " + dRange(x.data) : "") : t("ex_start_sub")) + '<svg class="chev"><use href="#i-chev"/></svg></span></span>' +
       '<span class="r-stack" aria-hidden="true"><i style="background-image:' + (x ? ph : ph2) + '"></i><i style="background-image:' + ph + '"></i></span>';

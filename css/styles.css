@@ -423,7 +423,7 @@ button{cursor:pointer;border:0;background:none}
 .card .cap .t{font:800 22px/1.15 Inter,system-ui,sans-serif;margin:0;letter-spacing:-.01em;text-shadow:0 1px 10px rgba(0,0,0,.3)}
 .card .cap .sub{color:rgba(255,255,255,.82);font:500 12.5px/1.35 Inter,system-ui,sans-serif}
 .card .go{margin-top:12px;display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 14px;border-radius:12px;font:600 13px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;
-  background:rgba(255,255,255,.12);background:color-mix(in srgb,var(--th) 30%,rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .3s,border-color .3s}
+  background:rgba(8,16,24,.45);background:color-mix(in srgb,var(--th) 55%,rgba(8,16,24,.35));border:1px solid rgba(255,255,255,.2);transition:background .3s,border-color .3s}
 .card .go .chev{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;transition:transform .3s}
 @media (hover:hover){
   .card:hover .ph img{transform:scale(1.08)}
