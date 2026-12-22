@@ -63,7 +63,7 @@ export async function mount(el, opts = {}) {
   const logo = gltf.scene; holder.add(logo);
   let globeMat = null;
   logo.traverse(n => { if (n.material && n.material.name === "GlobeNuit") globeMat = n.material; });
-  globeMat.emissiveIntensity = 2.4; globeMat.envMapIntensity = 0.25; globeMat.color.setScalar(0.72);
+  globeMat.emissiveIntensity = 3.2; globeMat.envMapIntensity = 0.25; globeMat.color.setScalar(1);
   logo.traverse(n => { if (n.material && /^Or/.test(n.material.name)) n.material.envMapIntensity = 1.1; });
 
   // Atmosphère bleue (effet de bord, Fresnel)
