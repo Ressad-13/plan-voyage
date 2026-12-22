@@ -53,12 +53,14 @@
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
 </svg>
 
-<div class="intro3d" id="intro3d">
-  <div class="i3-stage"></div>
-  <div class="i3-end" aria-hidden="true"><svg class="i3-logo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><div class="i3-name serif">Plan Voyage</div></div>
-  <button type="button" class="i3-skip">Passer</button>
+<div class="intro" id="intro">
+  <canvas class="iv-bg" width="48" height="27" aria-hidden="true"></canvas>
+  <video class="iv-main" muted playsinline preload="none" aria-hidden="true" poster="assets/intro/intro-poster.jpg"></video>
+  <div class="iv-end" aria-hidden="true"><svg class="iv-logo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><div class="iv-name serif">Plan Voyage</div></div>
+  <button type="button" class="iv-skip">Passer</button>
 </div>
-<noscript><style>.intro3d{display:none}</style></noscript>
+<noscript><style>.intro{display:none}</style></noscript>
+<script src="js/intro.js"></script>
 <div class="app" id="app">
 
   <header class="topbar glass" id="topbar">
@@ -232,6 +234,5 @@
 <script src="js/services/flights.js"></script>
 <script src="js/services/account.js"></script>
 <script src="js/app.js"></script>
-<script type="module" src="js/intro3d.js"></script>
 </body>
 </html>

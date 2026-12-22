@@ -513,19 +513,21 @@ button{cursor:pointer;border:0;background:none}
   .toast{top:80px}
 }
 
-/* ================= Cinématique 3D d'ouverture (js/intro3d.js) ================= */
-.intro3d{position:fixed;inset:0;z-index:100;background:#0a1118;transition:opacity .7s ease}
-.intro3d.out{opacity:0;pointer-events:none}
+/* ================= Intro vidéo à l'ouverture (js/intro.js, assets/intro/) ================= */
+.intro{position:fixed;inset:0;z-index:100;background:#05080c;overflow:hidden;transition:opacity .8s ease}
+.intro.out{opacity:0;pointer-events:none}
 .intro-on body{overflow:hidden}
-.i3-stage,.i3-stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
-.i3-stage canvas{opacity:0;transition:opacity .9s ease}
-.intro3d.ready .i3-stage canvas{opacity:1}
-.i3-end{position:absolute;inset:auto 0 0;padding:0 24px calc(96px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;color:#F4EFE6;
-  background:linear-gradient(to top,rgba(10,17,24,.85),rgba(10,17,24,0));padding-top:120px;opacity:0;transform:translateY(14px);transition:opacity 1s ease,transform 1s ease;pointer-events:none}
-.i3-end.on{opacity:1;transform:none}
-.i3-logo{width:64px;height:64px;fill:none;stroke:#D8B26E;stroke-width:1.4;filter:drop-shadow(0 0 12px rgba(216,178,110,.6))}
-.i3-logo path{fill:#D8B26E}
-.i3-name{font-size:44px;letter-spacing:.5px;text-shadow:0 0 24px rgba(216,178,110,.45)}
-.i3-skip{position:absolute;inset-inline-end:16px;bottom:calc(20px + env(safe-area-inset-bottom));min-height:44px;padding:0 20px;border-radius:999px;font:600 14px/1 Inter,system-ui,sans-serif;
+.iv-bg{position:absolute;inset:-8%;width:116%;height:116%;filter:blur(28px) brightness(.55) saturate(1.2);opacity:0;transition:opacity .6s ease}
+.iv-main{position:absolute;inset:0;margin:auto;width:100%;height:auto;max-height:100%;object-fit:contain;opacity:0;transition:opacity .6s ease}
+.intro.play .iv-bg,.intro.play .iv-main{opacity:1}
+@media (min-aspect-ratio:4/3){.iv-main{height:100%;object-fit:cover}.iv-bg{display:none}}
+.iv-end{position:absolute;inset:auto 0 0;padding:140px 24px calc(92px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px;color:#F4EFE6;
+  background:linear-gradient(to top,rgba(5,8,12,.92) 20%,rgba(5,8,12,0));opacity:0;transform:translateY(16px);transition:opacity 1s ease,transform 1s ease;pointer-events:none}
+.intro.end .iv-end{opacity:1;transform:none}
+.intro.end .iv-main{filter:brightness(.7);transition:opacity .6s ease,filter 1s ease}
+.iv-logo{width:60px;height:60px;fill:none;stroke:#D8B26E;stroke-width:1.4;filter:drop-shadow(0 0 12px rgba(216,178,110,.55))}
+.iv-logo path{fill:#D8B26E}
+.iv-name{font-size:44px;letter-spacing:.5px;text-shadow:0 0 24px rgba(216,178,110,.4)}
+.iv-skip{position:absolute;inset-inline-end:16px;bottom:calc(20px + env(safe-area-inset-bottom));min-height:44px;padding:0 20px;border-radius:999px;font:600 14px/1 Inter,system-ui,sans-serif;
   color:#F4EFE6;background:rgba(14,26,36,.55);border:1px solid rgba(244,239,230,.25);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-@media (prefers-reduced-motion:reduce){.intro3d{display:none}}
+@media (prefers-reduced-motion:reduce){.intro{display:none}}
