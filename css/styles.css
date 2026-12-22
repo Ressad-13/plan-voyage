@@ -512,3 +512,48 @@ button{cursor:pointer;border:0;background:none}
   #s-profile .pad{max-width:980px}
   .toast{top:80px}
 }
+
+/* ================= Logo animé à l'ouverture (js/intro.js) ================= */
+.intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#0E1A24;color:#F4EFE6;transition:opacity .5s ease;animation:inAuto .5s ease 4.2s forwards}
+.intro.out{opacity:0;pointer-events:none}
+@keyframes inAuto{to{opacity:0;visibility:hidden;pointer-events:none}}
+.intro-on body{overflow:hidden}
+.intro-art{width:min(72vw,340px);height:auto;overflow:visible;fill:none}
+.intro-art,.intro-art *{stroke:none}
+.intro-art path,.intro-art circle{vector-effect:non-scaling-stroke}
+.in-land{fill:#12304A;opacity:0;animation:inFade .8s ease .7s forwards}
+.in-coast{fill:none;stroke:#5FB4FF;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;animation:inDraw 1s cubic-bezier(.6,0,.3,1) .1s forwards}
+.in-coast-glow{stroke-width:6;opacity:.7}
+.in-roads path{fill:none;stroke:#D8B26E;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:inDraw .9s ease forwards}
+.in-roads path:nth-child(1){animation-delay:.7s}.in-roads path:nth-child(2){animation-delay:.8s}.in-roads path:nth-child(3){animation-delay:.9s}
+.in-roads path:nth-child(4){animation-delay:1s}.in-roads path:nth-child(5){animation-delay:1.1s}
+.in-dust circle{fill:#9AD4FF;opacity:0;animation:inSpark 1.2s ease forwards}
+.in-dust circle:nth-child(3n){animation-delay:.3s}.in-dust circle:nth-child(3n+1){animation-delay:.5s}.in-dust circle:nth-child(3n+2){animation-delay:.7s}
+.in-city circle{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(0);animation:inPop .45s cubic-bezier(.3,1.6,.5,1) forwards;filter:drop-shadow(0 0 5px rgba(255,230,170,.95)) drop-shadow(0 0 10px rgba(255,200,120,.5))}
+.in-city circle:nth-child(odd){animation-delay:1.45s}.in-city circle:nth-child(3n){animation-delay:1.6s}.in-city circle:nth-child(even){animation-delay:1.7s}.in-city circle:nth-child(5n){animation-delay:1.85s}
+.in-flight{fill:none;stroke:#F4EFE6;stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;opacity:.9;animation:inDraw .7s ease 1.9s forwards,inOut .5s ease 2.8s forwards}
+@keyframes inOut{to{opacity:0}}
+.in-flare{opacity:0;animation:inFlare .9s ease 1.75s forwards}
+.in-flare path{stroke:#FFE7B0;stroke-width:1.5;stroke-linecap:round}
+.in-flare circle{fill:#FFF4D6;filter:drop-shadow(0 0 10px #FFD27A) drop-shadow(0 0 22px #FFB84D)}
+.in-flare path{stroke-width:2!important;filter:drop-shadow(0 0 6px #FFD27A)}
+.in-ring{fill:none;stroke:#D8B26E;stroke-width:5;stroke-dasharray:1;stroke-dashoffset:1;transform:rotate(-90deg);transform-origin:200px 200px;animation:inDraw .9s cubic-bezier(.6,0,.3,1) 2.05s forwards}
+.in-needle{opacity:0;transform-origin:200px 200px;transform:rotate(-200deg) scale(.6);animation:inNeedle 1s cubic-bezier(.3,1.4,.5,1) 2.3s forwards}
+.intro-name{font-size:40px;letter-spacing:.5px;opacity:0;transform:translateY(10px);animation:inUp .7s ease 2.55s forwards}
+.in-hub{fill:#0E1A24;stroke:#D8B26E!important;stroke-width:3}
+.in-map{animation:inDim .8s ease 2.4s forwards}
+@keyframes inDim{to{opacity:.55}}
+@keyframes inDraw{to{stroke-dashoffset:0}}
+@keyframes inFade{to{opacity:1}}
+@keyframes inSpark{0%{opacity:0}35%{opacity:1}100%{opacity:.25}}
+@keyframes inPop{to{opacity:1;transform:scale(1)}}
+@keyframes inFlare{0%{opacity:0;transform:translate(200px,200px) scale(.3)}40%{opacity:1;transform:translate(200px,200px) scale(1.2)}100%{opacity:0;transform:translate(200px,200px) scale(.8)}}
+@keyframes inNeedle{to{opacity:1;transform:none}}
+@keyframes inUp{to{opacity:1;transform:none}}
+/* Petit logo de la barre du haut : l'aiguille s'oriente au chargement */
+.brand{display:inline-flex;align-items:center;gap:8px}
+.brand-mark{width:24px;height:24px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.8}
+.bm-needle{fill:var(--gold);transform-origin:12px 12px;animation:bmSwing 1.4s cubic-bezier(.3,1.5,.5,1) .2s both}
+.intro-on .bm-needle{animation-delay:3.4s}
+@keyframes bmSwing{0%{transform:rotate(-160deg)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.intro{display:none}}

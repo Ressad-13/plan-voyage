@@ -53,10 +53,51 @@
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
 </svg>
 
+<div class="intro" id="intro" aria-hidden="true">
+  <svg class="intro-art" viewBox="0 0 400 400">
+    <defs>
+      <radialGradient id="inGlow"><stop offset="0" stop-color="#1B3A57"/><stop offset="1" stop-color="#0E1A24" stop-opacity="0"/></radialGradient>
+      <filter id="inBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+      <clipPath id="inClip"><circle cx="200" cy="200" r="146"/></clipPath>
+    </defs>
+    <circle cx="200" cy="200" r="190" fill="url(#inGlow)"/>
+    <g class="in-map" clip-path="url(#inClip)">
+      <path class="in-land" pathLength="1" d="M92 196c-6-30 14-58 40-70 22-10 30-34 58-38 30-4 44 16 70 12 28-4 50 14 58 40 8 24-8 40 2 62 10 24-6 52-34 60-24 7-34 30-62 30-26 0-36-20-60-22-30-3-58-18-66-44-4-12 0-20-6-30z"/>
+      <path class="in-coast in-coast-glow" pathLength="1" filter="url(#inBlur)" d="M92 196c-6-30 14-58 40-70 22-10 30-34 58-38 30-4 44 16 70 12 28-4 50 14 58 40 8 24-8 40 2 62 10 24-6 52-34 60-24 7-34 30-62 30-26 0-36-20-60-22-30-3-58-18-66-44-4-12 0-20-6-30z"/>
+      <path class="in-coast" pathLength="1" d="M92 196c-6-30 14-58 40-70 22-10 30-34 58-38 30-4 44 16 70 12 28-4 50 14 58 40 8 24-8 40 2 62 10 24-6 52-34 60-24 7-34 30-62 30-26 0-36-20-60-22-30-3-58-18-66-44-4-12 0-20-6-30z"/>
+      <g class="in-roads">
+        <path pathLength="1" d="M110 200h50l20-24h46l22 18h60"/>
+        <path pathLength="1" d="M180 102v74l-12 40v52l20 24"/>
+        <path pathLength="1" d="M226 176v-48l26-22M226 176l18 42h52"/>
+        <path pathLength="1" d="M160 200l-14 36h-30M168 216h60l24 30v34"/>
+        <path pathLength="1" d="M140 150h40M250 230l40-20M200 268h50"/>
+      </g>
+      <g class="in-dust">
+        <circle cx="120" cy="170" r="1.6"/><circle cx="150" cy="130" r="1.2"/><circle cx="210" cy="110" r="1.8"/><circle cx="270" cy="130" r="1.3"/>
+        <circle cx="300" cy="180" r="1.6"/><circle cx="290" cy="250" r="1.2"/><circle cx="240" cy="290" r="1.7"/><circle cx="170" cy="300" r="1.3"/>
+        <circle cx="120" cy="250" r="1.5"/><circle cx="200" cy="200" r="1.2"/><circle cx="250" cy="160" r="1.4"/><circle cx="150" cy="230" r="1.6"/>
+      </g>
+      <g class="in-city">
+        <circle cx="236" cy="222" r="5.1" fill="#F7C873"/><circle cx="246" cy="214" r="4.1" fill="#7FD3FF"/><circle cx="252" cy="228" r="4.8" fill="#C084FC"/>
+        <circle cx="262" cy="218" r="4.1" fill="#4ADE80"/><circle cx="242" cy="234" r="4.4" fill="#FB7185"/><circle cx="258" cy="240" r="4.1" fill="#F7C873"/>
+        <circle cx="270" cy="230" r="4.8" fill="#FB923C"/><circle cx="230" cy="244" r="3.7" fill="#7FD3FF"/><circle cx="248" cy="250" r="4.4" fill="#4ADE80"/>
+        <circle cx="266" cy="248" r="3.7" fill="#C084FC"/><circle cx="276" cy="242" r="3.4" fill="#F7C873"/><circle cx="238" cy="206" r="3.4" fill="#FB7185"/>
+        <circle cx="150" cy="190" r="4.1" fill="#F7C873"/><circle cx="160" cy="196" r="3.4" fill="#7FD3FF"/><circle cx="146" cy="200" r="3.4" fill="#FB923C"/>
+        <circle cx="196" cy="140" r="3.7" fill="#F7C873"/><circle cx="204" cy="146" r="3.1" fill="#4ADE80"/>
+      </g>
+      <path class="in-flight" pathLength="1" d="M150 196Q200 96 252 226"/>
+    </g>
+    <g class="in-flare" transform="translate(200 200)"><path d="M0-56V56M-56 0H56"/><circle r="5"/></g>
+    <circle class="in-ring" pathLength="1" cx="200" cy="200" r="158"/>
+    <g class="in-needle"><path d="M200 200l38-38-12 50z" fill="#D8B26E"/><path d="M200 200l-38 38 12-50z" fill="#F4EFE6" opacity=".85"/><circle class="in-hub" cx="200" cy="200" r="7"/></g>
+  </svg>
+  <div class="intro-name serif">Plan Voyage</div>
+</div>
+<script src="js/intro.js"></script>
 <div class="app" id="app">
 
   <header class="topbar glass" id="topbar">
-    <div class="brand serif">Plan Voyage</div>
+    <div class="brand serif"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="bm-needle" d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Plan Voyage</div>
     <div class="topbar-actions">
       <button class="icon-btn" id="langBtn" aria-label="Langue"><svg><use href="#i-globe"/></svg><span id="langLabel">FR</span></button>
       <button class="icon-btn sm-toggle" id="themeBtn" aria-label="Thème"><span class="sm-disc" aria-hidden="true"><span class="sm-sky sm-night"><i style="left:24%;top:22%"></i><i style="left:66%;top:16%"></i><i style="left:80%;top:42%"></i><i style="left:38%;top:58%"></i><i style="left:58%;top:74%"></i><i style="left:14%;top:72%"></i></span><span class="sm-sky sm-day"></span><span class="sm-body sm-moon"><svg><use href="#i-moon"/></svg></span><span class="sm-body sm-sun"><svg><use href="#i-sun"/></svg></span></span></button>
