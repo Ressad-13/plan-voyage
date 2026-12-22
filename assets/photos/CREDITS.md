@@ -112,6 +112,12 @@ dans Profil → Crédits photos. Les données sont dans `window.PHOTO_CREDITS` (
 2. La déposer ici en `.jpg` (1280 px de large suffit), changer `photo` dans `js/data.js`.
 3. Ajouter son entrée dans `PHOTO_CREDITS` (même clé que l'`id` de la destination) et dans ce tableau.
 
+## Animation d'accueil
+
+| Fichier | Sujet | Source | Licence |
+|---|---|---|---|
+| `assets/intro/plane.webp`, `assets/intro/plane-shadow.webp` | Avion de ligne vu du dessus (détouré, ombre recréée) | Daniel Shapiro, [Pexels](https://www.pexels.com/photo/18129205/) | [Licence Pexels](https://www.pexels.com/license/) |
+
 ## Logo 3D
 
 | Fichier | Sujet | Source | Licence |

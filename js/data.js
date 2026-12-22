@@ -418,6 +418,8 @@ window.BUDGET_SPLIT = [
 window.PHOTO_CREDITS = {
   logo_globe: { author: "NASA Earth Observatory (Black Marble)", license: "Domaine public", licenseUrl: "https://www.nasa.gov/nasa-brand-center/images-and-media/", site: "NASA",
                source: "https://earthobservatory.nasa.gov/features/NightLights", place: { fr: "Textures du globe (logo 3D)", en: "Globe textures (3D logo)", es: "Texturas del globo (logo 3D)", de: "Globus-Texturen (3D-Logo)", it: "Texture del globo (logo 3D)", ar: "خامات الكرة الأرضية (الشعار ثلاثي الأبعاد)" } },
+  intro_plane: { author: "Daniel Shapiro", license: "Licence Pexels", licenseUrl: "https://www.pexels.com/license/", site: "Pexels",
+               source: "https://www.pexels.com/photo/18129205/", place: { fr: "Avion de l'animation d'accueil", en: "Plane in the welcome animation", es: "Avión de la animación de bienvenida", de: "Flugzeug der Startanimation", it: "Aereo dell'animazione di benvenuto", ar: "الطائرة في رسوم الترحيب المتحركة" } },
   hero:      { author: "C messier", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
                source: "https://commons.wikimedia.org/wiki/File:%CE%9F%CE%AF%CE%B1_1121.jpg", place: { fr: "Oia, Santorin", en: "Oia, Santorini", es: "Oia, Santorini", de: "Oia, Santorin", it: "Oia, Santorini", ar: "أويا، سانتوريني" } },
   santorini: { author: "Anna.Tsolidou", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
