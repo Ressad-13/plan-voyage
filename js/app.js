@@ -143,7 +143,7 @@
     b.setAttribute("aria-label", L(d.name) + (lang === "ar" ? "، " : ", ") + country(d.cc) + ". " + best);
     b.innerHTML = '<div class="ph" style="background-image:' + d.gradient + '">' + (d.photo ? '<img alt="" loading="lazy" decoding="async" src="' + esc(thumb(d.photo)) + '">' : "") +
       '<div class="ov" aria-hidden="true"></div><div class="cap" aria-hidden="true"><b class="t">' + esc(L(d.name)) + '</b><span class="sub">' + esc(country(d.cc)) + '</span>' +
-      '<span class="sub">' + esc(best) + '</span><span class="go">' + esc(t("ex_discover")) + '<svg class="chev"><use href="#i-chev"/></svg></span></div></div>';
+      '<span class="sub">' + esc(best) + '</span></div></div>';
     const img = $("img", b);
     if (img) { img.onload = () => img.classList.add("loaded"); img.onerror = () => img.remove(); }
     b.onclick = () => openSheet(d);
