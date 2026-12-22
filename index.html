@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- Règles de sécurité (CSP) : seules ces origines sont autorisées. Détail et mise à jour : SECURITY.md.
      Nouvelle API ou nouveau CDN = l'ajouter ici, sinon le navigateur la bloque. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com/maplibre-gl@4.7.1/dist/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com/maplibre-gl@4.7.1/dist/; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' blob: https://open.er-api.com https://cdn.jsdelivr.net https://api.open-meteo.com https://tile.openstreetmap.org; worker-src 'self' blob:; child-src blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com/maplibre-gl@4.7.1/dist/; style-src 'self' 'unsafe-inline' https://unpkg.com/maplibre-gl@4.7.1/dist/; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' blob: https://open.er-api.com https://cdn.jsdelivr.net https://api.open-meteo.com https://tile.openstreetmap.org; worker-src 'self' blob:; child-src blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E1A24">
 <meta name="description" content="Planifier un voyage : destinations, itinéraire, budget, vols et visa.">
@@ -15,11 +15,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Plan Voyage">
 <title>Plan Voyage</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/CormorantGaramond-normal-latin-e99b45.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Inter-normal-latin-85f3b6.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/PinyonScript-normal-latin-a437a4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/intro.css">
+<script src="js/intro.js"></script>
 </head>
 <body>
 
@@ -57,7 +59,7 @@
 <div class="app" id="app">
 
   <header class="topbar glass" id="topbar">
-    <div class="brand serif"><img class="brand-mark" src="assets/brand/logo-mark.png" alt="" width="40" height="30">Plan Voyage</div>
+    <div class="brand serif"><img class="brand-mark" src="assets/brand/logo-mark.png" alt="" width="46" height="35">Plan Voyage</div>
     <div class="topbar-actions">
       <button class="icon-btn" id="langBtn" aria-label="Langue"><svg><use href="#i-globe"/></svg><span id="langLabel">FR</span></button>
       <button class="icon-btn sm-toggle" id="themeBtn" aria-label="Thème"><span class="sm-disc" aria-hidden="true"><span class="sm-sky sm-night"><i style="left:24%;top:22%"></i><i style="left:66%;top:16%"></i><i style="left:80%;top:42%"></i><i style="left:38%;top:58%"></i><i style="left:58%;top:74%"></i><i style="left:14%;top:72%"></i></span><span class="sm-sky sm-day"></span><span class="sm-body sm-moon"><svg><use href="#i-moon"/></svg></span><span class="sm-body sm-sun"><svg><use href="#i-sun"/></svg></span></span></button>
@@ -226,7 +228,6 @@
 <script src="js/services/maps.js"></script>
 <script src="js/services/flights.js"></script>
 <script src="js/services/account.js"></script>
-<script src="js/intro.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
