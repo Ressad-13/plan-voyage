@@ -21,7 +21,7 @@ Application mobile-first (iPhone en priorité), HTML/CSS/JS pur, sans build. Lan
 - Hors ligne : `sw.js` ne met jamais en cache /api/ ni les API externes ; augmenter `VERSION` à chaque mise en production.
 - Sécurité : CSP dans `index.html` (voir `SECURITY.md`). Toute nouvelle API ou nouveau CDN doit y être ajouté ; bibliothèques externes avec empreinte SRI.
 - E-mails : liens construits avec `PV_PUBLIC_URL`, jamais avec l'en-tête Host.
-- Photos : chaque photo a son crédit dans `PHOTO_CREDITS` (`js/data.js`) et `assets/photos/CREDITS.md`. Chaque photo a aussi une miniature (600 px de haut) dans `assets/photos/thumb/`, utilisée par les vignettes et miniatures (mémoire iPhone) ; pas de `backdrop-filter` répété sur chaque carte (fait planter Safari iOS).
+- Photos : chaque photo a son crédit dans `PHOTO_CREDITS` (`js/data.js`) et `assets/photos/CREDITS.md`. Chaque photo a aussi une miniature (600 px de haut) dans `assets/photos/thumb/`, utilisée par les vignettes et miniatures (mémoire iPhone) ; pas de `backdrop-filter` ni de `filter` répété sur chaque carte (fait planter Safari iOS) ; photos des vignettes chargées à l'approche de l'écran (`lazyRow` dans `js/app.js`, attribut `data-src`).
 
 ## À faire ensuite
 - Accès Amadeus Enterprise (portail Self-Service fermé le 17/07/2026) ou autre fournisseur de vols : remplacer la classe `Amadeus` de `server/app.py`

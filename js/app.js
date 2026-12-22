@@ -141,7 +141,7 @@
     b.style.setProperty("--th", (d.gradient.match(/#[0-9a-f]{6}/gi) || ["#1B3A4B"]).pop());
     const best = t("best_period") + " · " + month(d.months[0]) + " – " + month(d.months[1]);
     b.setAttribute("aria-label", L(d.name) + (lang === "ar" ? "، " : ", ") + country(d.cc) + ". " + best);
-    b.innerHTML = '<div class="ph" style="background-image:' + d.gradient + '">' + (d.photo ? '<img alt="" loading="lazy" decoding="async" src="' + esc(thumb(d.photo)) + '">' : "") +
+    b.innerHTML = '<div class="ph" style="background-image:' + d.gradient + '">' + (d.photo ? '<img alt="" decoding="async" data-src="' + esc(thumb(d.photo)) + '">' : "") +
       '<div class="ov" aria-hidden="true"></div><div class="cap" aria-hidden="true"><b class="t">' + esc(L(d.name)) + '</b><span class="sub">' + esc(country(d.cc)) + '</span>' +
       '<span class="sub">' + esc(best) + '</span></div></div>';
     const img = $("img", b);
@@ -162,7 +162,24 @@
       // Destinations avec photo d'abord, sinon ordre du fichier.
       list.slice().sort((a, b) => (!a.photo) - (!b.photo)).forEach((d, i) => row.appendChild(card(d, i)));
       box.append(h, row);
+      lazyRow(row);
     });
+  }
+  // Chargement des photos seulement quand elles approchent de l'écran (mémoire iPhone) :
+  // une rangée proche de l'écran observe ses propres photos dans le sens du défilement.
+  let rowIO = null;
+  function loadImg(img) { if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute("data-src"); } }
+  function lazyRow(row) {
+    const imgs = $$("img[data-src]", row);
+    if (!("IntersectionObserver" in window)) return imgs.forEach(loadImg);
+    rowIO = rowIO || new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return;
+      rowIO.unobserve(en.target);
+      const inner = new IntersectionObserver(xs => xs.forEach(x => { if (x.isIntersecting) { loadImg(x.target); inner.unobserve(x.target); } }),
+        { root: en.target, rootMargin: "0px 60%" });
+      $$("img[data-src]", en.target).forEach(i => inner.observe(i));
+    }), { rootMargin: "300px 0px" });
+    rowIO.observe(row);
   }
 
   /* ---------- Icônes météo animées ---------- */
@@ -1010,6 +1027,6 @@
   applyTheme(); showStep(); applyLang(); observeReveals(); initAccount();
   // Mode hors ligne (PWA) : seulement en http(s), pas en ouvrant le fichier directement.
   // (try : dans un cadre isolé, par ex. une visionneuse, l'accès au service worker peut lever une erreur.)
-  try { if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {}
+  try { if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {}); } catch (e) {}
   requestAnimationFrame(moveIndicator);
 })();
