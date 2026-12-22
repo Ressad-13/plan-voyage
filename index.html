@@ -17,13 +17,18 @@
 <title>Plan Voyage</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/intro.css">
 </head>
 <body>
 
 <!-- Icônes SVG (jeu unique, trait fin) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="pvMonoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7E7BE"/><stop offset=".5" stop-color="#D8B26E"/><stop offset="1" stop-color="#9E7333"/></linearGradient></defs>
+  <symbol id="i-mono" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="url(#pvMonoG)" stroke-width="1.6"/><circle cx="50" cy="50" r="41.5" fill="none" stroke="url(#pvMonoG)" stroke-width=".6" opacity=".7"/><path fill="url(#pvMonoG)" stroke="none" d="M36.64 63.58Q36.64 65.14 37 65.95Q37.37 66.75 38.55 67.06Q39.72 67.38 42.04 67.38Q42.2 67.38 42.2 67.69Q42.2 68 42.04 68Q40.38 68 38.43 67.95Q36.48 67.9 34.19 67.9Q32.38 67.9 30.72 67.95Q29.07 68 27.74 68Q27.6 68 27.6 67.69Q27.6 67.38 27.74 67.38Q29.46 67.38 30.29 67.12Q31.13 66.86 31.41 66.08Q31.69 65.3 31.69 63.79V39.71Q31.69 38.2 31.41 37.45Q31.13 36.7 30.29 36.41Q29.46 36.12 27.74 36.12Q27.6 36.12 27.6 35.81Q27.6 35.5 27.74 35.5Q29.07 35.5 30.7 35.58Q32.32 35.66 34.14 35.66Q35.41 35.66 37.41 35.5Q39.41 35.34 41.27 35.34Q44.43 35.34 46.9 36.21Q49.37 37.07 50.85 38.95Q52.32 40.82 52.39 43.87Q52.47 46.55 51.48 48.53Q50.5 50.5 48.81 51.8Q47.12 53.09 45.07 53.73Q43.03 54.38 41.01 54.38Q40.45 54.38 39.8 54.32Q39.15 54.27 38.54 54.12Q38.37 54.06 38.43 53.73Q38.49 53.39 38.68 53.44Q39.11 53.54 39.63 53.6Q40.14 53.65 40.48 53.65Q42.2 53.65 43.66 52.71Q45.13 51.78 46.04 49.84Q46.94 47.91 46.94 45.03Q46.94 42.24 46.07 40.32Q45.2 38.4 43.59 37.38Q41.98 36.36 39.73 36.36Q38.54 36.36 37.86 36.6Q37.19 36.84 36.91 37.58Q36.64 38.32 36.64 39.82Z"/><path fill="url(#pvMonoG)" stroke="none" d="M54.23 67.95 47.9 39.82Q47.47 37.79 46.76 36.96Q46.06 36.12 44.7 36.12Q44.58 36.12 44.58 35.81Q44.58 35.5 44.7 35.5Q45.71 35.5 46.85 35.58Q47.99 35.66 48.99 35.66Q50.83 35.66 52.16 35.58Q53.5 35.5 54.61 35.5Q54.79 35.5 54.79 35.81Q54.79 36.12 54.61 36.12Q52.96 36.12 52.12 36.77Q51.28 37.42 51.69 39.3L57.23 63.75L54.71 66.93L68.39 40.36Q69.48 38.22 68.82 37.17Q68.15 36.12 65.8 36.12Q65.64 36.12 65.64 35.81Q65.64 35.5 65.8 35.5Q66.97 35.5 68.08 35.58Q69.19 35.66 70.98 35.66Q72.3 35.66 73.15 35.58Q74 35.5 75.22 35.5Q75.42 35.5 75.42 35.81Q75.42 36.12 75.22 36.12Q74.28 36.12 73.37 36.45Q72.46 36.77 71.55 37.71Q70.64 38.65 69.63 40.6L55.43 67.95Q55.28 68.18 54.78 68.17Q54.28 68.16 54.23 67.95Z"/><path fill="#F7E7BE" stroke="none" d="M50 2.5l1.6 4.2 4.2 1.6-4.2 1.6L50 14.1l-1.6-4.2-4.2-1.6 4.2-1.6z"/></symbol>
+  <defs><linearGradient id="pvMonoD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C99A4E"/><stop offset=".5" stop-color="#A97C35"/><stop offset="1" stop-color="#7A5522"/></linearGradient></defs>
+  <symbol id="i-mono-d" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="url(#pvMonoD)" stroke-width="1.6"/><circle cx="50" cy="50" r="41.5" fill="none" stroke="url(#pvMonoD)" stroke-width=".6" opacity=".7"/><path fill="url(#pvMonoD)" stroke="none" d="M36.64 63.58Q36.64 65.14 37 65.95Q37.37 66.75 38.55 67.06Q39.72 67.38 42.04 67.38Q42.2 67.38 42.2 67.69Q42.2 68 42.04 68Q40.38 68 38.43 67.95Q36.48 67.9 34.19 67.9Q32.38 67.9 30.72 67.95Q29.07 68 27.74 68Q27.6 68 27.6 67.69Q27.6 67.38 27.74 67.38Q29.46 67.38 30.29 67.12Q31.13 66.86 31.41 66.08Q31.69 65.3 31.69 63.79V39.71Q31.69 38.2 31.41 37.45Q31.13 36.7 30.29 36.41Q29.46 36.12 27.74 36.12Q27.6 36.12 27.6 35.81Q27.6 35.5 27.74 35.5Q29.07 35.5 30.7 35.58Q32.32 35.66 34.14 35.66Q35.41 35.66 37.41 35.5Q39.41 35.34 41.27 35.34Q44.43 35.34 46.9 36.21Q49.37 37.07 50.85 38.95Q52.32 40.82 52.39 43.87Q52.47 46.55 51.48 48.53Q50.5 50.5 48.81 51.8Q47.12 53.09 45.07 53.73Q43.03 54.38 41.01 54.38Q40.45 54.38 39.8 54.32Q39.15 54.27 38.54 54.12Q38.37 54.06 38.43 53.73Q38.49 53.39 38.68 53.44Q39.11 53.54 39.63 53.6Q40.14 53.65 40.48 53.65Q42.2 53.65 43.66 52.71Q45.13 51.78 46.04 49.84Q46.94 47.91 46.94 45.03Q46.94 42.24 46.07 40.32Q45.2 38.4 43.59 37.38Q41.98 36.36 39.73 36.36Q38.54 36.36 37.86 36.6Q37.19 36.84 36.91 37.58Q36.64 38.32 36.64 39.82Z"/><path fill="url(#pvMonoD)" stroke="none" d="M54.23 67.95 47.9 39.82Q47.47 37.79 46.76 36.96Q46.06 36.12 44.7 36.12Q44.58 36.12 44.58 35.81Q44.58 35.5 44.7 35.5Q45.71 35.5 46.85 35.58Q47.99 35.66 48.99 35.66Q50.83 35.66 52.16 35.58Q53.5 35.5 54.61 35.5Q54.79 35.5 54.79 35.81Q54.79 36.12 54.61 36.12Q52.96 36.12 52.12 36.77Q51.28 37.42 51.69 39.3L57.23 63.75L54.71 66.93L68.39 40.36Q69.48 38.22 68.82 37.17Q68.15 36.12 65.8 36.12Q65.64 36.12 65.64 35.81Q65.64 35.5 65.8 35.5Q66.97 35.5 68.08 35.58Q69.19 35.66 70.98 35.66Q72.3 35.66 73.15 35.58Q74 35.5 75.22 35.5Q75.42 35.5 75.42 35.81Q75.42 36.12 75.22 36.12Q74.28 36.12 73.37 36.45Q72.46 36.77 71.55 37.71Q70.64 38.65 69.63 40.6L55.43 67.95Q55.28 68.18 54.78 68.17Q54.28 68.16 54.23 67.95Z"/><path fill="#B98A3E" stroke="none" d="M50 2.5l1.6 4.2 4.2 1.6-4.2 1.6L50 14.1l-1.6-4.2-4.2-1.6 4.2-1.6z"/></symbol>
   <symbol id="i-explore" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
   <symbol id="i-plan" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></symbol>
   <symbol id="i-trip" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
@@ -56,7 +61,7 @@
 <div class="app" id="app">
 
   <header class="topbar glass" id="topbar">
-    <div class="brand serif">Plan Voyage</div>
+    <div class="brand serif"><svg class="brand-mono" aria-hidden="true"><use class="mono-l" href="#i-mono"/><use class="mono-d" href="#i-mono-d"/></svg>Plan Voyage</div>
     <div class="topbar-actions">
       <button class="icon-btn" id="langBtn" aria-label="Langue"><svg><use href="#i-globe"/></svg><span id="langLabel">FR</span></button>
       <button class="icon-btn sm-toggle" id="themeBtn" aria-label="Thème"><span class="sm-disc" aria-hidden="true"><span class="sm-sky sm-night"><i style="left:24%;top:22%"></i><i style="left:66%;top:16%"></i><i style="left:80%;top:42%"></i><i style="left:38%;top:58%"></i><i style="left:58%;top:74%"></i><i style="left:14%;top:72%"></i></span><span class="sm-sky sm-day"></span><span class="sm-body sm-moon"><svg><use href="#i-moon"/></svg></span><span class="sm-body sm-sun"><svg><use href="#i-sun"/></svg></span></span></button>
@@ -225,6 +230,7 @@
 <script src="js/services/maps.js"></script>
 <script src="js/services/flights.js"></script>
 <script src="js/services/account.js"></script>
+<script src="js/intro.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

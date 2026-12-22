@@ -206,7 +206,7 @@
     const box = $("#credits"); if (!box || !window.PHOTO_CREDITS) return;
     const a = (href, txt) => '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(txt) + "</a>";
     box.innerHTML = Object.values(PHOTO_CREDITS).map(c =>
-      "<li><b>" + esc(creditPlace(c)) + "</b> · " + esc(c.author) + "<br>" + a(c.source, "Wikimedia Commons") + " · " + a(c.licenseUrl, c.license) + "</li>").join("");
+      "<li><b>" + esc(creditPlace(c)) + "</b> · " + esc(c.author) + "<br>" + a(c.source, c.site || "Wikimedia Commons") + " · " + a(c.licenseUrl, c.license) + "</li>").join("");
   }
 
   /* ---------- Carte 3D intégrée (MapLibre + OpenStreetMap, chargée à la demande) ---------- */
@@ -1025,6 +1025,14 @@
 
   /* ---------- Init ---------- */
   applyTheme(); showStep(); applyLang(); observeReveals(); initAccount();
+  // Animation d'accueil : une fois par jour, jamais si l'appareil demande moins d'animations (géré dans js/intro.js)
+  try {
+    const today = new Date().toISOString().slice(0, 10);
+    if (window.PVIntro && store.get("pv_intro_day") !== today) {
+      store.set("pv_intro_day", today);
+      PVIntro.play({ tagline: t("intro_tag"), skipLabel: t("intro_skip") });
+    }
+  } catch (e) {}
   // Mode hors ligne (PWA) : seulement en http(s), pas en ouvrant le fichier directement.
   // (try : dans un cadre isolé, par ex. une visionneuse, l'accès au service worker peut lever une erreur.)
   try { if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {}); } catch (e) {}

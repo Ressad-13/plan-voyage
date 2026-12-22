@@ -23,6 +23,8 @@ Application mobile-first (iPhone en priorité), HTML/CSS/JS pur, sans build. Lan
 - E-mails : liens construits avec `PV_PUBLIC_URL`, jamais avec l'en-tête Host.
 - Photos : chaque photo a son crédit dans `PHOTO_CREDITS` (`js/data.js`) et `assets/photos/CREDITS.md`. Chaque photo a aussi une miniature (600 px de haut) dans `assets/photos/thumb/`, utilisée par les vignettes et miniatures (mémoire iPhone) ; pas de `backdrop-filter` ni de `filter` répété sur chaque carte (fait planter Safari iOS) ; photos des vignettes chargées à l'approche de l'écran (`lazyRow` dans `js/app.js`, attribut `data-src`).
 
+- Logo : monogramme « PV » (`assets/brand/monogram.svg`, symbole `i-mono` du sprite, icônes dans `assets/icons/`). Animation d'accueil : `js/intro.js` + `css/intro.css` (motion design en code, pas de vidéo), jouée une fois par jour depuis `js/app.js`, jamais avec prefers-reduced-motion ; textes `intro_tag` / `intro_skip`.
+
 ## À faire ensuite
 - Accès Amadeus Enterprise (portail Self-Service fermé le 17/07/2026) ou autre fournisseur de vols : remplacer la classe `Amadeus` de `server/app.py`
 - Mise en ligne réelle : domaine, serveur, SMTP (tout est prêt dans `Dockerfile`, `deploy/`, `server/README.md`)

@@ -416,6 +416,8 @@ window.BUDGET_SPLIT = [
 // Crédits photos (obligatoires pour les licences CC BY-SA). Photos redimensionnées à 1280 px, non retouchées.
 // "dest" : lieu = nom de la destination (DESTINATIONS) ; sinon "place" traduit dans les 6 langues.
 window.PHOTO_CREDITS = {
+  intro_plane: { author: "Daniel Shapiro", license: "Licence Pexels", licenseUrl: "https://www.pexels.com/license/", site: "Pexels",
+               source: "https://www.pexels.com/photo/18129205/", place: { fr: "Avion de l'animation d'accueil", en: "Plane in the welcome animation", es: "Avión de la animación de bienvenida", de: "Flugzeug der Startanimation", it: "Aereo dell'animazione di benvenuto", ar: "الطائرة في رسوم الترحيب المتحركة" } },
   hero:      { author: "C messier", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
                source: "https://commons.wikimedia.org/wiki/File:%CE%9F%CE%AF%CE%B1_1121.jpg", place: { fr: "Oia, Santorin", en: "Oia, Santorini", es: "Oia, Santorini", de: "Oia, Santorin", it: "Oia, Santorini", ar: "أويا، سانتوريني" } },
   santorini: { author: "Anna.Tsolidou", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",

@@ -20,7 +20,10 @@ button{cursor:pointer;border:0;background:none}
 
 .app{max-width:480px;margin:0 auto;min-height:100dvh;position:relative;overflow-x:hidden}
 .topbar{position:fixed;top:max(10px,env(safe-area-inset-top));inset-inline:0;margin-inline:auto;width:min(456px,calc(100% - 24px));z-index:20;display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 18px;height:52px}
-.brand{font-size:24px}
+.brand{font-size:24px;display:flex;align-items:center;gap:9px}
+.brand-mono{width:30px;height:30px;flex:none;stroke:none}
+.brand-mono .mono-d,[data-theme=light] .brand-mono .mono-l{display:none}
+[data-theme=light] .brand-mono .mono-d{display:inline}
 .topbar-actions{display:flex;gap:6px}
 .icon-btn{min-width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600;transition:transform .2s var(--ease),background .2s}
 .icon-btn:active{transform:scale(.92)}

@@ -265,6 +265,12 @@ Object.assign(I18N.es, {"th_to_light": "Cambiar al tema claro", "th_to_dark": "C
 Object.assign(I18N.de, {"th_to_light": "Zum hellen Design wechseln", "th_to_dark": "Zum Nachtdesign wechseln"});
 Object.assign(I18N.it, {"th_to_light": "Passa al tema chiaro", "th_to_dark": "Passa al tema notte"});
 Object.assign(I18N.ar, {"th_to_light": "التبديل إلى الوضع الفاتح", "th_to_dark": "التبديل إلى الوضع الليلي"});
+Object.assign(I18N.fr, {"intro_tag": "le monde vous attend", "intro_skip": "Passer"});
+Object.assign(I18N.en, {"intro_tag": "the world awaits", "intro_skip": "Skip"});
+Object.assign(I18N.es, {"intro_tag": "el mundo te espera", "intro_skip": "Saltar"});
+Object.assign(I18N.de, {"intro_tag": "die Welt wartet", "intro_skip": "Überspringen"});
+Object.assign(I18N.it, {"intro_tag": "il mondo ti aspetta", "intro_skip": "Salta"});
+Object.assign(I18N.ar, {"intro_tag": "العالم بانتظارك", "intro_skip": "تخطَّ"});
 Object.assign(I18N.fr, {"close": "Fermer"});
 Object.assign(I18N.en, {"close": "Close"});
 Object.assign(I18N.es, {"close": "Cerrar"});

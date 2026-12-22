@@ -111,3 +111,11 @@ dans Profil → Crédits photos. Les données sont dans `window.PHOTO_CREDITS` (
 1. Choisir une image sous licence libre (Commons, Unsplash, Pexels) et noter auteur, licence et lien.
 2. La déposer ici en `.jpg` (1280 px de large suffit), changer `photo` dans `js/data.js`.
 3. Ajouter son entrée dans `PHOTO_CREDITS` (même clé que l'`id` de la destination) et dans ce tableau.
+
+## Animation d'accueil
+
+| Fichier | Sujet | Auteur | Licence | Source |
+|---|---|---|---|---|
+| `assets/intro/plane.webp` (et son ombre `plane-shadow.webp`) | Avion de ligne vu de dessous, détouré | Daniel Shapiro | [Licence Pexels](https://www.pexels.com/license/) | [Pexels, photo 18129205](https://www.pexels.com/photo/18129205/) |
+
+Le monogramme « PV » (`assets/brand/monogram.svg`) est dessiné à partir de la police Cormorant Garamond (licence SIL Open Font License).
