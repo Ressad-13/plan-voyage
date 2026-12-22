@@ -1025,12 +1025,12 @@
 
   /* ---------- Init ---------- */
   applyTheme(); showStep(); applyLang(); observeReveals(); initAccount();
-  // Animation d'accueil : une fois par jour, jamais si l'appareil demande moins d'animations (géré dans js/intro.js)
+  // Animation d'accueil (logo 3D) : une fois par jour, jamais si l'appareil demande moins d'animations (js/intro.js)
   try {
     const today = new Date().toISOString().slice(0, 10);
     if (window.PVIntro && store.get("pv_intro_day") !== today) {
       store.set("pv_intro_day", today);
-      PVIntro.play({ tagline: t("intro_tag"), skipLabel: t("intro_skip") });
+      PVIntro.play({ tagline: t("intro_tag"), skipLabel: t("intro_skip"), hint: t("intro_hint") });
     }
   } catch (e) {}
   // Mode hors ligne (PWA) : seulement en http(s), pas en ouvrant le fichier directement.

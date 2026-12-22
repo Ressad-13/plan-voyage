@@ -112,10 +112,11 @@ dans Profil → Crédits photos. Les données sont dans `window.PHOTO_CREDITS` (
 2. La déposer ici en `.jpg` (1280 px de large suffit), changer `photo` dans `js/data.js`.
 3. Ajouter son entrée dans `PHOTO_CREDITS` (même clé que l'`id` de la destination) et dans ce tableau.
 
-## Animation d'accueil
+## Logo 3D
 
-| Fichier | Sujet | Auteur | Licence | Source |
-|---|---|---|---|---|
-| `assets/intro/plane.webp` (et son ombre `plane-shadow.webp`) | Avion de ligne vu de dessous, détouré | Daniel Shapiro | [Licence Pexels](https://www.pexels.com/license/) | [Pexels, photo 18129205](https://www.pexels.com/photo/18129205/) |
+| Fichier | Sujet | Source | Licence |
+|---|---|---|---|
+| `assets/logo3d/textures/globe_lights.jpg` | Lumières des villes la nuit (retravaillées en or) | NASA Earth Observatory, « Black Marble » ([page](https://earthobservatory.nasa.gov/features/NightLights)), via les exemples du module open source three-globe | Domaine public (NASA) |
+| `assets/logo3d/textures/globe_color.jpg` | Continents et océans (masque terres/mers et relief, recolorés) | NASA Visible Earth / Blue Marble, via les exemples du module open source three-globe | Domaine public (NASA) |
 
-Le monogramme « PV » (`assets/brand/monogram.svg`) est dessiné à partir de la police Cormorant Garamond (licence SIL Open Font License).
+Le modèle 3D (`assets/logo3d/plan-voyage-logo.glb`) est construit par le code de `tools/logo3d/` ; Three.js est sous licence MIT (`js/vendor/three/LICENSE`).

@@ -23,7 +23,7 @@ Application mobile-first (iPhone en priorité), HTML/CSS/JS pur, sans build. Lan
 - E-mails : liens construits avec `PV_PUBLIC_URL`, jamais avec l'en-tête Host.
 - Photos : chaque photo a son crédit dans `PHOTO_CREDITS` (`js/data.js`) et `assets/photos/CREDITS.md`. Chaque photo a aussi une miniature (600 px de haut) dans `assets/photos/thumb/`, utilisée par les vignettes et miniatures (mémoire iPhone) ; pas de `backdrop-filter` ni de `filter` répété sur chaque carte (fait planter Safari iOS) ; photos des vignettes chargées à l'approche de l'écran (`lazyRow` dans `js/app.js`, attribut `data-src`).
 
-- Logo : monogramme « PV » (`assets/brand/monogram.svg`, symbole `i-mono` du sprite, icônes dans `assets/icons/`). Animation d'accueil : `js/intro.js` + `css/intro.css` (motion design en code, pas de vidéo), jouée une fois par jour depuis `js/app.js`, jamais avec prefers-reduced-motion ; textes `intro_tag` / `intro_skip`.
+- Logo 3D (globe, orbite dorée, avion, repère) : modèle `assets/logo3d/plan-voyage-logo.glb` fabriqué par `tools/logo3d/` (voir `assets/logo3d/README.md`), affiché par `js/logo3d.js` (Three.js local dans `js/vendor/three/`, chargé à la demande). Intro `js/intro.js` + `css/intro.css` : une fois par jour, jamais avec prefers-reduced-motion, image fixe `assets/brand/logo-3d.webp` si pas de WebGL ; contexte WebGL libéré à la fin (mémoire iPhone). Barre du haut : `assets/brand/logo-mark.png`. Textes `intro_tag` / `intro_skip` / `intro_hint`.
 
 ## À faire ensuite
 - Accès Amadeus Enterprise (portail Self-Service fermé le 17/07/2026) ou autre fournisseur de vols : remplacer la classe `Amadeus` de `server/app.py`
