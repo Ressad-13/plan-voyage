@@ -21,7 +21,7 @@ Application mobile-first (iPhone en priorité), HTML/CSS/JS pur, sans build. Lan
 - Hors ligne : `sw.js` ne met jamais en cache /api/ ni les API externes ; augmenter `VERSION` à chaque mise en production.
 - Sécurité : CSP dans `index.html` (voir `SECURITY.md`). Toute nouvelle API ou nouveau CDN doit y être ajouté ; bibliothèques externes avec empreinte SRI.
 - E-mails : liens construits avec `PV_PUBLIC_URL`, jamais avec l'en-tête Host.
-- Intro vidéo d'ouverture : `js/intro.js` + `assets/intro/` (vidéo fournie par Massi, recadrée et compressée ; une fois par session, bouton « Passer », rien si animations réduites) ; `sw.js` ne passe jamais les .mp4 (requêtes partielles de Safari).
+- Intro vidéo d'ouverture : `js/intro.js` + `assets/intro/` (vidéo fournie par Massi, recadrée et compressée ; version verticale `intro-portrait.mp4` plein écran sur téléphone, cadre qui suit l'action ; une fois par session, bouton « Passer », rien si animations réduites) ; `sw.js` ne passe jamais les .mp4 (requêtes partielles de Safari).
 - Photos : chaque photo a son crédit dans `PHOTO_CREDITS` (`js/data.js`) et `assets/photos/CREDITS.md`.
 
 ## À faire ensuite

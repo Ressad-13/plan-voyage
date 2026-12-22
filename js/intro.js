@@ -12,12 +12,12 @@
   if (seen || reduce) { box.remove(); return; }
   document.documentElement.classList.add("intro-on");
 
-  const video = box.querySelector(".iv-main"), bg = box.querySelector(".iv-bg"), ctx = bg.getContext("2d");
+  const video = box.querySelector(".iv-main");
   const timers = [];
-  let done = false, raf = 0;
+  let done = false;
   function finish(fast) {
     if (done) return; done = true;
-    timers.forEach(clearTimeout); cancelAnimationFrame(raf);
+    timers.forEach(clearTimeout);
     document.documentElement.classList.remove("intro-on");
     box.classList.add("out");
     removeEventListener("keydown", onKey);
@@ -27,20 +27,17 @@
   box.addEventListener("pointerdown", () => finish(true));
   addEventListener("keydown", onKey);
 
-  // Fond flou qui suit la vidéo (écrans en hauteur)
-  function paint() {
-    if (done) return;
-    try { ctx.drawImage(video, 0, 0, bg.width, bg.height); } catch (e) {}
-    raf = requestAnimationFrame(paint);
-  }
   function showEnd() {
     if (done || box.classList.contains("end")) return;
     box.classList.add("end");
     timers.push(setTimeout(() => finish(false), 1900));
   }
 
-  video.src = "assets/intro/intro.mp4";
-  video.addEventListener("playing", () => { box.classList.add("play"); paint(); }, { once: true });
+  // Écran en hauteur (téléphone) : version verticale dont le cadre suit l'action ; sinon version large.
+  const tall = innerHeight > innerWidth * 1.1;
+  video.poster = tall ? "assets/intro/intro-portrait-poster.jpg" : "assets/intro/intro-poster.jpg";
+  video.src = tall ? "assets/intro/intro-portrait.mp4" : "assets/intro/intro.mp4";
+  video.addEventListener("playing", () => box.classList.add("play"), { once: true });
   video.addEventListener("timeupdate", () => { if (video.duration && video.currentTime > video.duration - 0.9) showEnd(); });
   video.addEventListener("ended", showEnd);
   video.addEventListener("error", () => finish(true));
