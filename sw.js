@@ -4,9 +4,10 @@
 //  * API (/api/…), taux, visa, météo, cartes : jamais mis en cache ici (chaque service gère son propre cache
 //    avec la date des données, pour ne jamais présenter une vieille donnée comme actuelle).
 // À chaque mise en production, augmenter VERSION pour vider les anciens caches.
-const VERSION = "pv-2026-12-22i";
+const VERSION = "pv-2026-12-22l";
 const SHELL = [
   "./", "index.html", "manifest.webmanifest", "css/styles.css",
+  "css/intro.css", "js/intro.js", "assets/brand/logo-mark.png", "assets/brand/logo-3d.webp",
   "js/data.js", "js/airports.js", "js/combobox.js", "js/places.js", "js/i18n.js", "js/app.js",
   "js/services/registry.js", "js/services/api.js", "js/services/weather.js", "js/services/fx.js", "js/services/visa.js",
   "js/services/stays.js", "js/services/maps.js", "js/services/flights.js", "js/services/account.js", "presentation.html", "css/landing.css", "js/landing.js",
@@ -47,7 +48,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   if (url.origin === location.origin) {
     if (url.pathname.includes("/api/")) return;                        // données du compte : toujours le réseau
-    if (/\.(jpg|jpeg|png|svg|webp)$/i.test(url.pathname)) return e.respondWith(cacheFirst(req));
+    if (/\.(jpg|jpeg|png|svg|webp|glb)$/i.test(url.pathname)) return e.respondWith(cacheFirst(req));
     return e.respondWith(networkFirst(req));
   }
   if (STATIC_HOSTS.includes(url.hostname)) return e.respondWith(cacheFirst(req));

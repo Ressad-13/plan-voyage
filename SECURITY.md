@@ -12,7 +12,7 @@ avec `server/app.py`, sur un hébergement statique ou derrière Caddy. Le naviga
 | `style-src` | `'self'`, `'unsafe-inline'`, `fonts.googleapis.com`, unpkg (CSS MapLibre) | `'unsafe-inline'` : l'app pose des styles sur les éléments (animations) ; aucun risque d'exécution de code |
 | `font-src` | `fonts.gstatic.com` | Cormorant Garamond et Inter |
 | `img-src` | `'self'`, `data:`, `blob:`, `tile.openstreetmap.org` | photos locales, tuiles de la carte |
-| `connect-src` | `'self'`, `open.er-api.com`, `cdn.jsdelivr.net`, `api.open-meteo.com`, `tile.openstreetmap.org` | backend, taux de change (+ secours), visa, météo, tuiles |
+| `connect-src` | `'self'`, `blob:`, `open.er-api.com`, `cdn.jsdelivr.net`, `api.open-meteo.com`, `tile.openstreetmap.org` | backend, textures du logo 3D décodées en mémoire (`blob:`, jamais un site extérieur), taux de change (+ secours), visa, météo, tuiles |
 | `worker-src` / `child-src` | `'self'`, `blob:` | service worker (hors ligne), workers de la carte |
 | `object-src` | `'none'` | aucun plugin |
 | `base-uri`, `form-action` | `'self'` | empêche le détournement des liens et formulaires |

@@ -265,6 +265,12 @@ Object.assign(I18N.es, {"th_to_light": "Cambiar al tema claro", "th_to_dark": "C
 Object.assign(I18N.de, {"th_to_light": "Zum hellen Design wechseln", "th_to_dark": "Zum Nachtdesign wechseln"});
 Object.assign(I18N.it, {"th_to_light": "Passa al tema chiaro", "th_to_dark": "Passa al tema notte"});
 Object.assign(I18N.ar, {"th_to_light": "التبديل إلى الوضع الفاتح", "th_to_dark": "التبديل إلى الوضع الليلي"});
+Object.assign(I18N.fr, {"intro_tag": "EXPLORER · PLANIFIER · VOYAGER", "intro_skip": "Passer", "intro_hint": "Faites tourner le logo du doigt"});
+Object.assign(I18N.en, {"intro_tag": "EXPLORE · PLAN · TRAVEL", "intro_skip": "Skip", "intro_hint": "Spin the logo with your finger"});
+Object.assign(I18N.es, {"intro_tag": "EXPLORA · PLANIFICA · VIAJA", "intro_skip": "Saltar", "intro_hint": "Gira el logo con el dedo"});
+Object.assign(I18N.de, {"intro_tag": "ENTDECKEN · PLANEN · REISEN", "intro_skip": "Überspringen", "intro_hint": "Drehen Sie das Logo mit dem Finger"});
+Object.assign(I18N.it, {"intro_tag": "ESPLORA · PIANIFICA · VIAGGIA", "intro_skip": "Salta", "intro_hint": "Ruota il logo con il dito"});
+Object.assign(I18N.ar, {"intro_tag": "استكشف · خطّط · سافر", "intro_skip": "تخطَّ", "intro_hint": "أدِر الشعار بإصبعك"});
 Object.assign(I18N.fr, {"close": "Fermer"});
 Object.assign(I18N.en, {"close": "Close"});
 Object.assign(I18N.es, {"close": "Cerrar"});

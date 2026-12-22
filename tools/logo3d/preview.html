@@ -1,0 +1,11 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan Voyage — aperçu du logo 3D</title>
+<style>html,body{margin:0;height:100%;background:#05090F}html.clear,html.clear body{background:transparent}#v{position:fixed;inset:0}</style></head>
+<body><div id="v"></div>
+<script type="module">
+import { mount } from "../../js/logo3d.js";
+const q = new URLSearchParams(location.search);
+if (q.has("clear")) document.documentElement.className = "clear";
+window.__logo = await mount(document.getElementById("v"), { interactive: true, intro: q.has("intro"), still: q.has("still"), transparent: !q.has("opaque"), yaw: +(q.get("yaw") || 0), halo: !q.has("nohalo"), quality: "high" });
+window.__ready = true;
+</script></body></html>

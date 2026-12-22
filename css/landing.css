@@ -49,7 +49,8 @@ img{max-width:100%;display:block}
 /* 1. Navigation */
 .lp-nav{position:fixed;top:0;inset-inline:0;z-index:30;height:72px;display:flex;align-items:center;gap:20px;padding:0 max(20px,calc((100% - var(--wrap))/2));padding-top:env(safe-area-inset-top);border-bottom:1px solid transparent;transition:background .3s,border-color .3s,backdrop-filter .3s}
 .lp-nav.scrolled{background:rgba(10,19,27,.72);border-color:var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.lp-brand{font-size:26px;text-decoration:none}
+.lp-brand{font-size:26px;text-decoration:none;display:inline-flex;align-items:center;gap:9px}
+.lp-brand img{width:40px;height:30px;flex:none;object-fit:contain}
 .lp-links{display:flex;gap:28px;margin-inline:auto}
 .lp-links a{text-decoration:none;font-size:14px;color:#D5DBE0;min-height:44px;display:flex;align-items:center}
 .lp-links a:hover{color:var(--gold)}
