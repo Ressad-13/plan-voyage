@@ -1030,7 +1030,7 @@
     const today = new Date().toISOString().slice(0, 10);
     if (window.PVIntro && store.get("pv_intro_day") !== today) {
       store.set("pv_intro_day", today);
-      PVIntro.play({ tagline: t("intro_tag"), skipLabel: t("intro_skip"), hint: t("intro_hint") });
+      PVIntro.play({ tagline: t("intro_tag"), skipLabel: t("intro_skip") });
     }
   } catch (e) {}
   // Mode hors ligne (PWA) : seulement en http(s), pas en ouvrant le fichier directement.
