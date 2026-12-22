@@ -1027,11 +1027,7 @@
   applyTheme(); showStep(); applyLang(); observeReveals(); initAccount();
   // Animation d'accueil (logo 3D) : une fois par jour, jamais si l'appareil demande moins d'animations (js/intro.js)
   try {
-    const today = new Date().toISOString().slice(0, 10);
-    if (window.PVIntro && store.get("pv_intro_day") !== today) {
-      store.set("pv_intro_day", today);
-      PVIntro.play({ tagline: t("intro_tag"), skipLabel: t("intro_skip") });
-    }
+    if (window.PVIntro && PVIntro.due()) PVIntro.play({ tagline: t("intro_tag"), skipLabel: t("intro_skip") });
   } catch (e) {}
   // Mode hors ligne (PWA) : seulement en http(s), pas en ouvrant le fichier directement.
   // (try : dans un cadre isolé, par ex. une visionneuse, l'accès au service worker peut lever une erreur.)

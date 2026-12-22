@@ -4,16 +4,18 @@
 //  * API (/api/…), taux, visa, météo, cartes : jamais mis en cache ici (chaque service gère son propre cache
 //    avec la date des données, pour ne jamais présenter une vieille donnée comme actuelle).
 // À chaque mise en production, augmenter VERSION pour vider les anciens caches.
-const VERSION = "pv-2026-12-22m";
+const VERSION = "pv-2026-12-23a";
 const SHELL = [
   "./", "index.html", "manifest.webmanifest", "css/styles.css",
   "css/intro.css", "js/intro.js", "assets/brand/logo-mark.png", "assets/brand/logo-3d.webp", "assets/intro/plane.webp", "assets/intro/plane-shadow.webp",
+  "js/logo3d.js", "js/vendor/three/three.module.min.js", "js/vendor/three/GLTFLoader.js", "js/vendor/three/RoomEnvironment.js", "js/vendor/three/BufferGeometryUtils.js", "assets/logo3d/plan-voyage-logo.glb",
+  "assets/fonts/CormorantGaramond-italic-latin-ext-0365c5.woff2", "assets/fonts/CormorantGaramond-italic-latin-fe99e3.woff2", "assets/fonts/CormorantGaramond-normal-latin-e99b45.woff2", "assets/fonts/CormorantGaramond-normal-latin-ext-211149.woff2", "assets/fonts/Inter-normal-latin-85f3b6.woff2", "assets/fonts/Inter-normal-latin-ext-8db985.woff2", "assets/fonts/PinyonScript-normal-latin-a437a4.woff2", "assets/fonts/PinyonScript-normal-latin-ext-d3453f.woff2", "assets/fonts/fonts.css",
   "js/data.js", "js/airports.js", "js/combobox.js", "js/places.js", "js/i18n.js", "js/app.js",
   "js/services/registry.js", "js/services/api.js", "js/services/weather.js", "js/services/fx.js", "js/services/visa.js",
   "js/services/stays.js", "js/services/maps.js", "js/services/flights.js", "js/services/account.js", "presentation.html", "css/landing.css", "js/landing.js",
   "assets/photos/hero.jpg", "assets/icons/icon-192.png"
 ];
-const STATIC_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
+const STATIC_HOSTS = []; // polices désormais dans assets/fonts/
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -48,7 +50,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   if (url.origin === location.origin) {
     if (url.pathname.includes("/api/")) return;                        // données du compte : toujours le réseau
-    if (/\.(jpg|jpeg|png|svg|webp|glb)$/i.test(url.pathname)) return e.respondWith(cacheFirst(req));
+    if (/\.(jpg|jpeg|png|svg|webp|glb|woff2)$/i.test(url.pathname)) return e.respondWith(cacheFirst(req));
     return e.respondWith(networkFirst(req));
   }
   if (STATIC_HOSTS.includes(url.hostname)) return e.respondWith(cacheFirst(req));

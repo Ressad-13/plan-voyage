@@ -20,6 +20,14 @@ async function loadLibs() {
   return libs;
 }
 
+// Préchargement : bibliothèque + modèle téléchargés dès l'ouverture de l'app (avant l'animation)
+let pending = null;
+const GLB = () => asset("assets/logo3d/plan-voyage-logo.glb");
+export function preload() {
+  if (!pending) pending = loadLibs().then(({ GLTFLoader }) => new GLTFLoader().loadAsync(GLB()));
+  return pending;
+}
+
 function glowTexture(THREE, inner, outer) {
   const c = document.createElement("canvas"); c.width = c.height = 256;
   const g = c.getContext("2d"), r = g.createRadialGradient(128, 128, 0, 128, 128, 128);
@@ -58,7 +66,9 @@ export async function mount(el, opts = {}) {
   const fill = new THREE.PointLight(0xFFC27A, 6, 8); fill.position.set(2.2, 1.6, 2.4); scene.add(fill);
 
   // Modèle 3D
-  const gltf = await new GLTFLoader().loadAsync(asset("assets/logo3d/plan-voyage-logo.glb"));
+  let gltf;
+  if (pending) { gltf = await pending.catch(() => null); pending = null; } // un modèle préchargé ne sert qu'une fois
+  if (!gltf) gltf = await new GLTFLoader().loadAsync(GLB());
   const holder = new THREE.Group(); scene.add(holder);
   const logo = gltf.scene; holder.add(logo);
   let globeMat = null;

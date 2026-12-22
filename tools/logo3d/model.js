@@ -22,7 +22,7 @@ export function makeMaterials(tex) {
 
 /* ---------- Globe ---------- */
 function makeGlobe(m) {
-  const g = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), m.globe);
+  const g = new THREE.Mesh(new THREE.SphereGeometry(1, 72, 48), m.globe);
   g.name = "Globe";
   g.rotation.y = -1.9; // Europe et Afrique face à la caméra, comme la référence
   return g;
@@ -113,7 +113,7 @@ function makeAirplane(m) {
   // Hublots et cockpit
   const win = [];
   for (let i = 0; i < 18; i++) for (const side of [1, -1]) {
-    const b = new THREE.SphereGeometry(0.0075, 8, 6); b.scale(1.2, 1.4, 0.5);
+    const b = new THREE.SphereGeometry(0.0075, 6, 4); b.scale(1.2, 1.4, 0.5);
     b.translate(0.28 - i * 0.03, 0.018, side * 0.0605); win.push(b);
   }
   for (const side of [1, -1]) {
@@ -133,7 +133,7 @@ function makePin(m) {
   s.absarc(0, 1.25, 1.0, Math.PI, 0, true);
   s.bezierCurveTo(1.0, 0.65, 0.35, 0.15, 0, -0.45);
   const hole = new THREE.Path(); hole.absarc(0, 1.25, 0.46, 0, Math.PI * 2, false); s.holes.push(hole);
-  const g = new THREE.ExtrudeGeometry(s, { depth: 0.42, bevelEnabled: true, bevelThickness: 0.16, bevelSize: 0.14, bevelSegments: 4, curveSegments: 28 });
+  const g = new THREE.ExtrudeGeometry(s, { depth: 0.42, bevelEnabled: true, bevelThickness: 0.16, bevelSize: 0.14, bevelSegments: 3, curveSegments: 14 });
   g.translate(0, 0, -0.21);
   const pin = new THREE.Mesh(g, m.goldBright); pin.name = "Pin";
   pin.scale.setScalar(0.22);
@@ -152,8 +152,8 @@ export function buildLogo(tex) {
   orbitTilt.rotation.set(0.32, 0, 0.36);
   root.add(orbitTilt);
   const orbitSpin = new THREE.Group(); orbitSpin.name = "OrbitSpin"; orbitTilt.add(orbitSpin);
-  const orbit = new THREE.Mesh(ribbon(1.5, 0.006, 0.16, 0.034, 360, 18, Math.PI * 0.55), m.gold); orbit.name = "Orbit"; orbitSpin.add(orbit);
-  const fine = new THREE.Mesh(ribbon(1.68, 0.004, 0.012, 0.004, 240, 8, Math.PI * 0.2), m.goldBright); fine.name = "OrbitFine"; orbitSpin.add(fine);
+  const orbit = new THREE.Mesh(ribbon(1.5, 0.006, 0.16, 0.034, 220, 12, Math.PI * 0.55), m.gold); orbit.name = "Orbit"; orbitSpin.add(orbit);
+  const fine = new THREE.Mesh(ribbon(1.68, 0.004, 0.012, 0.004, 180, 6, Math.PI * 0.2), m.goldBright); fine.name = "OrbitFine"; orbitSpin.add(fine);
 
   // Avion qui suit l'orbite (pivot = axe de l'orbite)
   const flight = new THREE.Group(); flight.name = "FlightPivot"; orbitTilt.add(flight);

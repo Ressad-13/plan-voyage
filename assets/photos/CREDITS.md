@@ -126,3 +126,7 @@ dans Profil → Crédits photos. Les données sont dans `window.PHOTO_CREDITS` (
 | `assets/logo3d/textures/globe_color.jpg` | Continents et océans (masque terres/mers et relief, recolorés) | NASA Visible Earth / Blue Marble, via les exemples du module open source three-globe | Domaine public (NASA) |
 
 Le modèle 3D (`assets/logo3d/plan-voyage-logo.glb`) est construit par le code de `tools/logo3d/` ; Three.js est sous licence MIT (`js/vendor/three/LICENSE`).
+
+## Polices
+
+Cormorant Garamond, Inter et Pinyon Script (`assets/fonts/`), licence [SIL Open Font License 1.1](https://openfontlicense.org), copiées depuis Google Fonts pour être servies par l'app.

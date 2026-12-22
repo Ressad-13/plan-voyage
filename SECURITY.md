@@ -9,8 +9,8 @@ avec `server/app.py`, sur un hébergement statique ou derrière Caddy. Le naviga
 |---|---|---|
 | `default-src` | `'self'` | par défaut, uniquement les fichiers de l'app |
 | `script-src` | `'self'`, `https://unpkg.com/maplibre-gl@4.7.1/dist/` | code de l'app + bibliothèque de la carte 3D (version figée) ; aucun script en ligne |
-| `style-src` | `'self'`, `'unsafe-inline'`, `fonts.googleapis.com`, unpkg (CSS MapLibre) | `'unsafe-inline'` : l'app pose des styles sur les éléments (animations) ; aucun risque d'exécution de code |
-| `font-src` | `fonts.gstatic.com` | Cormorant Garamond et Inter |
+| `style-src` | `'self'`, `'unsafe-inline'`, unpkg (CSS MapLibre) | `'unsafe-inline'` : l'app pose des styles sur les éléments (animations) ; aucun risque d'exécution de code |
+| `font-src` | `'self'` | Cormorant Garamond, Inter, Pinyon Script hébergées dans `assets/fonts/` (licence OFL) |
 | `img-src` | `'self'`, `data:`, `blob:`, `tile.openstreetmap.org` | photos locales, tuiles de la carte |
 | `connect-src` | `'self'`, `blob:`, `open.er-api.com`, `cdn.jsdelivr.net`, `api.open-meteo.com`, `tile.openstreetmap.org` | backend, textures du logo 3D décodées en mémoire (`blob:`, jamais un site extérieur), taux de change (+ secours), visa, météo, tuiles |
 | `worker-src` / `child-src` | `'self'`, `blob:` | service worker (hors ligne), workers de la carte |
