@@ -1031,6 +1031,25 @@
   } catch (e) {}
   // Mode hors ligne (PWA) : seulement en http(s), pas en ouvrant le fichier directement.
   // (try : dans un cadre isolé, par ex. une visionneuse, l'accès au service worker peut lever une erreur.)
-  try { if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {}); } catch (e) {}
+  // Mise à jour : sur iPhone, une app de l'écran d'accueil est souvent reprise sans être rechargée.
+  // On vérifie donc la version à chaque retour dans l'app ; une nouvelle version est appliquée en rechargeant
+  // la page à ce moment-là (au retour dans l'app, ou tout de suite si elle vient de s'ouvrir), jamais en pleine saisie.
+  try {
+    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+      const hadSW = !!navigator.serviceWorker.controller, opened = Date.now();
+      let pendingReload = false;
+      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(reg => {
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) return;
+          reg.update().catch(() => {});
+          if (pendingReload) location.reload();
+        });
+      }).catch(() => {});
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (!hadSW) return; // première installation : la page est déjà à jour
+        if (Date.now() - opened < 6000 || document.hidden) location.reload(); else pendingReload = true;
+      });
+    }
+  } catch (e) {}
   requestAnimationFrame(moveIndicator);
 })();
