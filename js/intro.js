@@ -9,7 +9,8 @@
 (function(){
 const PLANE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6c.9 0 1.4 1 1.4 2.2v5.1l8.2 4.8v2.1l-8.2-2.5v4.6l2.5 1.9v1.7L12 20.6l-3.9.9v-1.7l2.5-1.9v-4.6l-8.2 2.5v-2.1l8.2-4.8V3.8c0-1.2.5-2.2 1.4-2.2z"/></svg>';;
 const S=1.2; // vitesse globale (1 = rapide, plus grand = plus lent)
-const KEY='pv_intro_day', today=()=>new Date().toISOString().slice(0,10);
+// Jour local du téléphone (pas l'heure de Londres : toISOString() est en UTC)
+const KEY='pv_intro_day', today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function due(){try{return !reduced()&&localStorage.getItem(KEY)!==today()}catch(e){return false}}
 const root=document.documentElement;
@@ -33,7 +34,7 @@ if(due()){
 
 function play(o){
   o=o||{};
-  if(current){if(!current.done&&o.onDone)current.onDone=o.onDone;return current.api}
+  if(current&&!current.done){if(o.onDone)current.onDone=o.onDone;return current.api}
   if(reduced()){root.classList.remove('pvi-wait');o.onDone&&o.onDone();return null}
   try{localStorage.setItem(KEY,today())}catch(e){}
   const el=document.createElement('div');el.className='pvi';
@@ -125,5 +126,8 @@ function play(o){
   const cur=current={api,done:false,onDone:o.onDone};
   return api;
 }
+// Sur iPhone, l'app de l'écran d'accueil est souvent reprise sans rechargement : on rejoue l'ouverture
+// quand on y revient un nouveau jour.
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>{if(!document.hidden&&document.body&&due())play({})},400)});
 window.PVIntro={play,due};
 })();
