@@ -52,10 +52,17 @@ function play(o){
   document.body.appendChild(el);root.classList.remove('pvi-wait');
   // Taille réelle de la couche plein écran (sur iPhone, innerHeight peut être plus petit que la zone affichée)
   const r=el.getBoundingClientRect(), W=Math.max(r.width,innerWidth), H=Math.max(r.height,innerHeight);
-  const cx=W/2, cy=Math.round(H*.42), T=ms=>ms*S;
-  const M=Math.round(Math.min(W*.8,H*.38,330)), MH=Math.round(M/1.1), UP=Math.round(MH*.2);
+  const cx=W/2, cy=Math.round(H*(W>H*1.25?.5:.42)), T=ms=>ms*S;
+  // Paysage : logo à gauche, nom et devise à droite (inversé en arabe) ; portrait : nom sous le logo
+  const land=W>H*1.25, rtlL=lang()==='ar';
+  const M=Math.round(land?Math.min(H*.68,W*.42,340):Math.min(W*.8,H*.38,330)), MH=Math.round(M/1.1), UP=land?0:Math.round(MH*.2), SX=land?Math.round(M*.42)*(rtlL?-1:1):0;
   el.style.setProperty('--cy',cy+'px');el.style.setProperty('--m',M+'px');el.style.setProperty('--mh',MH+'px');el.style.setProperty('--up',UP+'px');
   const $=s=>el.querySelector(s),$$=s=>el.querySelectorAll(s),A=[];
+  if(land){
+    const word=el.querySelector('.pvi-word'), tag=el.querySelector('.pvi-tag'), edge=Math.round(M*.45);
+    [[word,-30],[tag,16]].forEach(([n,y])=>{n.style.top=y+'px';n.style.textAlign='start';n.style.width='max-content';
+      if(rtlL){n.style.left='auto';n.style.right=Math.round(W-(cx-SX-edge))+'px'}else{n.style.right='auto';n.style.left=Math.round(cx-SX+edge)+'px'}});
+  }
   const an=(n,k,t)=>{t=Object.assign({fill:'both'},t);t.duration=T(t.duration);t.delay=T(t.delay||0);const a=n.animate(k,t);A.push(a);return a};
   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
   const ARR=2300, C0=ARR+260, L0=C0+900, t0=L0+2700, dur=1300, mark=$('.pvi-mark');
@@ -108,7 +115,7 @@ function play(o){
     // 3. le logo monte, le nom puis la signature s'écrivent dessous
     setText();setTimeout(setText,T(L0));
     const rtl=lang()==='ar', hid=rtl?'inset(0 0 0 100%)':'inset(0 100% 0 0)';
-    an(mark,[{translate:'0 0'},{translate:'0 '+(-UP)+'px'}],{duration:700,delay:L0,easing:'cubic-bezier(.6,0,.2,1)'});
+    an(mark,[{translate:'0 0'},{translate:(-SX)+'px '+(-UP)+'px'}],{duration:700,delay:L0,easing:'cubic-bezier(.6,0,.2,1)'});
     an($('.pvi-word'),[{clipPath:hid,transform:'translateY(14px)',opacity:0},{clipPath:'inset(0 0 0 0)',transform:'none',opacity:1}],{duration:800,delay:L0+450,easing:'cubic-bezier(.2,.6,.2,1)'});
     an($('.pvi-tag'),[{clipPath:hid},{clipPath:'inset(0 0 0 0)'}],{duration:1300,delay:L0+1000,easing:'cubic-bezier(.4,0,.6,1)'});
     // 4. un vrai avion traverse l'écran et dévoile l'app (caché sous l'écran jusque-là)

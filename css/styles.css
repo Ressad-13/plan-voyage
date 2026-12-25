@@ -509,3 +509,43 @@ button{cursor:pointer;border:0;background:none}
   #s-profile .pad{max-width:980px}
   .toast{top:80px}
 }
+
+/* Téléphone en mode paysage : menu en colonne sur le côté (à droite en arabe), toute la largeur,
+   barre du haut plus basse et cartes moins hautes pour voir plusieurs destinations d'un coup. */
+@media (orientation:landscape) and (max-height:520px){
+  :root{--rail:calc(80px + env(safe-area-inset-left))}
+  .app{max-width:none;padding-inline-start:var(--rail);padding-inline-end:env(safe-area-inset-right)}
+  .topbar{width:auto;inset-inline:var(--rail) 0;margin:0;height:calc(50px + env(safe-area-inset-top));padding-inline:20px calc(10px + env(safe-area-inset-right))}
+  .brand{font-size:22px}
+  .nav{top:0;bottom:0;inset-inline:0 auto;width:var(--rail);height:auto;margin:0;padding:max(6px,env(safe-area-inset-top)) 6px max(6px,env(safe-area-inset-bottom));padding-inline-start:calc(6px + env(safe-area-inset-left));
+    flex-direction:column;justify-content:center;align-items:stretch;gap:2px;border-top:0;border-inline-end:1px solid var(--card-line);border-radius:0}
+  .nav button{flex:none;height:58px;border-radius:14px;font-size:10.5px}
+  .nav button svg{width:22px;height:22px}
+  .nav button.active{background:rgba(216,178,110,.12)}
+  .screens{padding-bottom:24px}
+  .top-pad{padding-top:62px}
+  .screen>.pad{padding-inline:22px}
+  .page-title{font-size:28px;margin-bottom:12px}
+  .section-title{margin-top:22px}
+  .cards .card{width:176px}
+  .card .ph{aspect-ratio:4/5}
+  .card .cap{padding:12px}
+  .card .cap .t{font-size:18px}
+  .hero{height:300px}
+  .trip-hero{height:190px}
+  /* Fiche destination : panneau à droite (à gauche en arabe) au lieu d'un volet plein écran */
+  .sheet{top:0;bottom:0;inset-inline:auto 0;margin:0;width:min(460px,60vw);max-height:none;height:100dvh;border-radius:28px 0 0 28px;transform:translateX(105%)}
+  [dir="rtl"] .sheet{transform:translateX(-105%);border-radius:0 28px 28px 0}
+  .sheet.open,[dir="rtl"] .sheet.open{transform:none}
+  .grab{display:none}
+  .sheet-x{display:flex;position:sticky;top:10px;z-index:3;margin:10px 10px -54px auto;background:rgba(14,26,36,.6);color:#F4EFE6;border-radius:50%;width:44px}
+  [dir="rtl"] .sheet-x{margin:10px auto -54px 10px}
+  .sheet-photo{height:200px;margin:0}
+  /* Budget : jauge à gauche, répartition à droite */
+  #s-budget .pad{display:grid;grid-template-columns:minmax(260px,320px) 1fr;column-gap:22px;align-items:start}
+  #s-budget .pad>*{grid-column:1/-1}
+  #s-budget .budget-card{grid-column:1;grid-row:2/span 2}
+  #s-budget .bars{grid-column:2;grid-row:2;margin-top:0}
+  #s-budget .pad>p.muted.small{grid-column:2;grid-row:3}
+  .toast{top:60px}
+}
