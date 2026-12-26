@@ -53,6 +53,7 @@
   <symbol id="i-int-city" viewBox="0 0 24 24"><path d="M4 21V8l6-3v16M10 21V10h10v11M3 21h18M14 13h2M14 17h2"/></symbol>
   <symbol id="i-int-adventure" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
 </svg>
 
@@ -70,7 +71,20 @@
 
     <!-- EXPLORER -->
     <section class="screen active" id="s-explore" data-screen="explore">
-      <div class="pad top-pad">
+      <div class="feat" id="feat" aria-roledescription="carousel">
+        <div class="feat-bg" aria-hidden="true"><i></i><i></i></div>
+        <div class="feat-shade" aria-hidden="true"></div>
+        <a class="credit feat-credit" id="featCredit" target="_blank" rel="noopener noreferrer"></a>
+        <div class="feat-txt" aria-live="polite">
+          <p class="feat-k" data-i18n="feat_k">Destination à la une</p>
+          <h1 class="feat-name serif" id="featName"></h1>
+          <p class="feat-p" id="featText"></p>
+          <div class="feat-pills" id="featPills"></div>
+          <button type="button" class="btn gold feat-cta" id="featCta"><span data-i18n="feat_cta">Découvrir</span><svg><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="feat-dots" id="featDots"></div>
+      </div>
+      <div class="pad top-pad explore-pad">
         <div class="search cb-host" role="search">
           <svg><use href="#i-search"/></svg>
           <input id="heroSearch" type="search" enterkeyhint="search" data-i18n-ph="search_ph" placeholder="Rechercher une destination" aria-label="Destination">
@@ -123,7 +137,7 @@
     <section class="screen" id="s-trip" data-screen="trip">
       <div class="trip-hero"><div class="hero-bg alt"></div><div class="hero-shade"></div>
         <a class="credit trip-credit" id="tripCredit" target="_blank" rel="noopener noreferrer"></a>
-        <div class="trip-hero-text"><div class="muted small" id="tripMeta">5 jours · 2 voyageurs</div>
+        <div class="trip-hero-text"><p class="feat-k" data-i18n="nav_trip">Mon voyage</p><div class="muted small" id="tripMeta">5 jours · 2 voyageurs</div>
         <h1 class="page-title" id="tripTitle">Votre séjour</h1></div>
       </div>
       <div class="pad trip-body" id="tripBody"></div>
@@ -198,10 +212,11 @@
   <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="grab" id="grab"></div>
     <button type="button" class="icon-btn sheet-x" id="sheetX" aria-label="Fermer"><svg><use href="#i-close"/></svg></button>
-    <div class="sheet-photo" id="sheetPhoto"><a class="credit" id="sheetCredit" target="_blank" rel="noopener noreferrer"></a></div>
+    <div class="sheet-photo" id="sheetPhoto"><a class="credit" id="sheetCredit" target="_blank" rel="noopener noreferrer"></a>
+      <div class="sp-txt"><p class="sp-k" id="sheetKicker"></p><h2 class="serif" id="sheetTitle" tabindex="-1"></h2><p class="sp-p" id="sheetText"></p></div></div>
     <div class="sheet-body">
-      <h2 class="serif" id="sheetTitle" tabindex="-1"></h2>
-      <p class="muted" id="sheetText"></p>
+      <div class="tiles" id="sheetTiles"></div>
+      <div id="sheetSee"></div>
       <div class="sheet-map" id="sheetMap" hidden></div>
       <ul class="info" id="sheetInfo"></ul>
       <p class="muted small fx-note" id="sheetFxNote"></p>

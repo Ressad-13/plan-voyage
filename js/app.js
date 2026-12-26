@@ -41,6 +41,7 @@
     $("#nextBtn").textContent = step === 3 ? t("create") : t("next");
     $$("#interestChips,#planChips").forEach(renderChips);
     renderCards();
+    renderFeat();
     if (sheet.classList.contains("open") && currentDest) openSheet(currentDest);
     if ($("#s-budget").classList.contains("active")) animateBudget();
     if (tripBuilt) renderTrip();
@@ -98,7 +99,9 @@
     $$(".nav button").forEach(b => b.classList.toggle("active", b.dataset.go === name));
     window.scrollTo({ top: 0, behavior: reduceMotion() ? "auto" : "smooth" });
     moveIndicator();
+    onPhoto();
     if (name === "budget") animateBudget();
+    if (name === "trip") renderTripBudget();
     observeReveals();
   }
   function moveIndicator() {
@@ -238,20 +241,81 @@
     } catch (e) { box.hidden = true; }
   }
 
+  /* ---------- À la une : destinations de saison en plein écran (Explorer) ---------- */
+  // Choix du jour : jusqu'à 4 destinations avec photo dont la meilleure période contient le mois en cours.
+  const inSeason = (d, m) => d.months[0] <= d.months[1] ? m >= d.months[0] && m <= d.months[1] : (m >= d.months[0] || m <= d.months[1]);
+  let featList = [], featI = 0, featTimer = null, featLayer = 0;
+  function pickFeat() {
+    const now = new Date(), m = now.getMonth() + 1;
+    let pool = DESTINATIONS.filter(d => d.photo && inSeason(d, m));
+    if (pool.length < 4) pool = DESTINATIONS.filter(d => d.photo);
+    const n = Math.min(4, pool.length), f = Math.max(1, Math.floor(pool.length / 4));
+    const seed = now.getFullYear() * 372 + now.getMonth() * 31 + now.getDate();
+    return Array.from({ length: n }, (_, k) => pool[(seed + k * f) % pool.length]);
+  }
+  function showFeat(i, animate) {
+    if (!featList.length) return;
+    featI = (i + featList.length) % featList.length;
+    const d = featList[featI], lay = $$("#feat .feat-bg i");
+    if (animate) featLayer = 1 - featLayer;
+    lay[featLayer].style.backgroundImage = bgOf(d);
+    lay.forEach((x, k) => x.classList.toggle("on", k === featLayer));
+    $("#featName").textContent = L(d.name);
+    $("#featText").textContent = L(d.text);
+    $("#featPills").innerHTML = '<span class="pill">' + esc(month(d.months[0]) + " – " + month(d.months[1])) + '</span><span class="pill">' + esc(country(d.cc)) + "</span>";
+    setCredit($("#featCredit"), d.id);
+    $$("#featDots button").forEach((b, k) => { b.classList.toggle("on", k === featI); b.setAttribute("aria-current", k === featI ? "true" : "false"); });
+  }
+  function featAuto() {
+    clearInterval(featTimer); featTimer = null;
+    if (reduceMotion() || featList.length < 2) return;
+    featTimer = setInterval(() => {
+      if (document.hidden || !$("#s-explore").classList.contains("active") || window.scrollY > 300 || $("#sheet").classList.contains("open")) return;
+      showFeat(featI + 1, true);
+    }, 7000);
+  }
+  function renderFeat() {
+    featList = pickFeat();
+    $("#featDots").innerHTML = featList.map((d, k) => '<button type="button" aria-label="' + esc(t("feat_dot").replace("{n}", k + 1).replace("{m}", featList.length) + " : " + L(d.name)) + '"><i></i></button>').join("");
+    $$("#featDots button").forEach((b, k) => { b.onclick = () => { if (k !== featI) showFeat(k, true); featAuto(); }; });
+    showFeat(featI, false);
+    featAuto();
+  }
+  $("#featCta").onclick = () => { if (featList[featI]) openSheet(featList[featI]); };
+  // Glisser du doigt sur la photo : destination suivante ou précédente (sens inversé en arabe).
+  (function featSwipe() {
+    const el = $("#feat"); let x0 = null, y0 = 0;
+    el.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    el.addEventListener("touchend", e => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy)) return;
+      showFeat(featI + ((dx < 0) !== (lang === "ar") ? 1 : -1), true); featAuto();
+    }, { passive: true });
+  })();
+  // Barre du haut transparente tant qu'on est sur la photo d'Explorer.
+  const onPhoto = () => document.body.classList.toggle("on-photo", $("#s-explore").classList.contains("active") && window.scrollY < 40);
+  window.addEventListener("scroll", onPhoto, { passive: true });
+
   /* ---------- Fiche destination (bottom sheet) + services ---------- */
   const sheet = $("#sheet"), scrim = $("#scrim");
   let lastFocus = null;
   async function openSheet(d) {
     currentDest = d;
     const token = ++sheetToken, name = L(d.name);
-    $("#sheetTitle").textContent = name + ", " + country(d.cc);
+    $("#sheetTitle").textContent = name;
+    $("#sheetKicker").textContent = country(d.cc);
     $("#sheetText").textContent = L(d.text);
+    const tile = (lab, val) => '<div class="dtile"><span>' + esc(lab) + "</span><b>" + esc(val) + "</b></div>";
+    $("#sheetTiles").innerHTML = tile(t("best_period"), month(d.months[0]) + " – " + month(d.months[1])) + tile(t("tile_air"), d.iata) + tile(t("tile_cur"), d.currency);
+    const sees = ((window.PLACES && PLACES[d.id]) || []).slice(0, 3);
+    $("#sheetSee").innerHTML = sees.length ? '<h3 class="see-h">' + esc(t("see_title")) + '</h3><ol class="see">' + sees.map((p, k) =>
+      '<li><span class="n" aria-hidden="true">' + (k + 1) + "</span><span><b>" + esc(placeName(p)) + "</b><small>" + esc(L(p.t)) + "</small></span></li>").join("") + "</ol>" : "";
     $("#sheetPhoto").style.backgroundImage = bgOf(d);
     setCredit($("#sheetCredit"), d.id);
     const row = (lab, val) => '<li><span class="lab">' + lab + '</span><span class="val">' + val + "</span></li>";
     $("#sheetFxNote").innerHTML = ""; $("#sheetVisaNote").innerHTML = "";
-    $("#sheetInfo").innerHTML = row(t("best_period"), month(d.months[0]) + " – " + month(d.months[1])) +
-      '<li><div class="skeleton" style="height:44px;width:100%;margin:0"></div></li>';
+    $("#sheetInfo").innerHTML = '<li><div class="skeleton" style="height:44px;width:100%;margin:0"></div></li>';
     if (!sheet.classList.contains("open")) lastFocus = document.activeElement;
     sheet.classList.add("open"); scrim.classList.add("open");
     $("#sheetTitle").focus({ preventScroll: true });
@@ -263,7 +327,7 @@
       Services.call("visa", "check", { nationality: plan.nat, cc: d.cc, officialUrl: d.visaUrl })
     ]);
     if (token !== sheetToken) return;
-    let html = row(t("best_period"), esc(month(d.months[0]) + " – " + month(d.months[1])));
+    let html = "";
     if (wx.status === "fulfilled") html += row(t("weather"), wxIcon(wx.value.condition) + wx.value.tempC + "°C · " + t("c_" + wx.value.condition) + tag(wx.value.source));
     if (fx.status === "fulfilled" && fx.value.rate) html += row(t("fx"), esc(t("from_to").replace("{to}", d.currency).replace("{rate}", num(fx.value.rate))) + tag(fx.value.source));
     $("#sheetFxNote").innerHTML = fx.status === "fulfilled" ? fxNote(fx.value) : "";
@@ -408,6 +472,7 @@
     box.classList.toggle("editing", editItin);
     box.innerHTML = itin.map((d, i) => dayHtml(d, i, dest, places, animate)).join("");
     observeReveals();
+    dayPills(box, itin.length);
     const redraw = () => renderItin(dest, false);
     box.onclick = e => {
       const b = e.target.closest("[data-mv]"); if (!b) return;
@@ -443,6 +508,25 @@
     });
   }
 
+  // Jours en pilules au-dessus de l'itinéraire : un appui fait défiler jusqu'au jour, la pilule suit la lecture.
+  let dayIO = null;
+  function dayPills(box, n) {
+    const pills = $("#dayPills"); if (!pills) return;
+    const dw = t("day"), dayWord = dw.charAt(0) + dw.slice(1).toLocaleLowerCase(lang);
+    pills.innerHTML = Array.from({ length: n }, (_, i) => '<button type="button" class="chip' + (i ? "" : " on") + '" data-day="' + i + '">' + esc(dayWord + " " + (i + 1)) + "</button>").join("");
+    const mark = i => $$("button", pills).forEach((b, k) => { const on = k === i; b.classList.toggle("on", on); if (on && pills.scrollWidth > pills.clientWidth) b.scrollIntoView({ block: "nearest", inline: "nearest" }); });
+    pills.onclick = e => {
+      const b = e.target.closest("[data-day]"); if (!b) return;
+      const el = box.children[+b.dataset.day]; if (!el) return;
+      mark(+b.dataset.day);
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - pills.offsetHeight - 70, behavior: reduceMotion() ? "auto" : "smooth" });
+    };
+    if (dayIO) dayIO.disconnect();
+    if (!("IntersectionObserver" in window)) return;
+    dayIO = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) mark([...box.children].indexOf(en.target)); }), { rootMargin: "-40% 0px -55% 0px" });
+    [...box.children].forEach(c => dayIO.observe(c));
+  }
+
   /* ---------- Voyage courant (affiché dans « Mon voyage », suivi dans « Budget ») ---------- */
   let current = null, editItin = false;
   const curTrip = () => { if (!current) return null; const x = loadTrips().find(y => y.id === current); return x && !x.deleted ? x : null; };
@@ -465,17 +549,18 @@
 
   function renderTrip() {
     const dest = destById(plan.dest), name = L(dest.name), days = dayCount();
-    $("#tripMeta").textContent = days + " " + t("days") + " · " + t("n_trav").replace("{n}", plan.trav);
-    $("#tripTitle").textContent = t("trip_to").replace("{d}", name);
+    $("#tripMeta").textContent = days + " " + t("days") + " · " + t("n_trav").replace("{n}", plan.trav) + (plan.from ? " · " + t("dep_from").replace("{c}", plan.from) : "");
+    $("#tripTitle").textContent = name;
     $(".hero-bg.alt").style.backgroundImage = bgOf(dest);
     $("#tripBody").innerHTML = '<div class="itin-head"><h2 class="serif">' + t("itin_title") + '</h2><button type="button" class="btn text" id="itinEdit"><svg><use href="#i-edit"/></svg><span>' + t(editItin ? "itin_done" : "itin_edit") + "</span></button></div>" +
-      '<div id="itin" class="itin"></div>' +
+      '<div class="itin-wrap"><div class="day-pills scroller" id="dayPills" role="group" aria-label="' + esc(t("days_nav")) + '"></div><div id="itin" class="itin"></div></div>' +
       (days > MAX_DAYS ? '<p class="muted small">' + t("it_capped").replace("{n}", MAX_DAYS) + "</p>" : "") +
-      '<p class="muted small">' + t("it_note") + '</p><section id="tripDocs" class="docs glass"></section><div class="links" id="tripLinks"></div>' +
+      '<p class="muted small">' + t("it_note") + '</p><button type="button" class="trip-budget card-box" id="tripBudget"></button><section id="tripDocs" class="docs glass"></section><div class="links" id="tripLinks"></div>' +
       '<div class="fl-head"><svg><use href="#i-plane"/></svg><h2 class="serif">' + t("fl_title") + '</h2></div><div id="tripFlights"></div>';
     setCredit($("#tripCredit"), dest.id);
     $("#itinEdit").onclick = () => { editItin = !editItin; $("#itinEdit span").textContent = t(editItin ? "itin_done" : "itin_edit"); renderItin(dest, false); };
     renderItin(dest, true);
+    renderTripBudget();
     renderDocs(dest);
     renderFlights(dest);
     Promise.all([
@@ -486,6 +571,18 @@
       box.innerHTML = [[fl.google, t("flights")], [st.booking, t("hotels")], [st.airbnb, t("villas")]].map(l =>
         '<a class="link-btn glass" href="' + esc(l[0]) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(l[1]) + '</span><svg><use href="#i-link"/></svg></a>').join("");
     }).catch(() => {});
+  }
+  // Carte budget de « Mon voyage » : budget, dépensé, reste et part dépensée (dépenses réelles saisies).
+  function renderTripBudget() {
+    const box = $("#tripBudget"); if (!box) return;
+    const tr = curTrip(), total = tr ? (+tr.data.budget || 0) : (plan.budget >= 0 ? plan.budget : 0), spent = tr ? spentOf(tr.data) : 0;
+    const pct = total > 0 ? Math.min(100, Math.round(spent / total * 100)) : 0, C = 2 * Math.PI * 24;
+    box.innerHTML = '<span class="tb-txt"><span class="muted small">' + esc(t("trip_budget")) + "</span><b>" + fmt(total) + " DA</b>" +
+      '<span class="muted small">' + esc(t("budget_spent").replace("{s}", fmt(spent) + " DA").replace("{r}", fmt(total - spent) + " DA")) + "</span></span>" +
+      '<svg class="tb-ring" viewBox="0 0 60 60" role="img" aria-label="' + esc(t("trip_spent_pct").replace("{p}", pct)) + '"><circle class="bg" cx="30" cy="30" r="24" stroke-width="6"/>' +
+      '<circle class="fg" cx="30" cy="30" r="24" stroke-width="6" stroke-dasharray="' + (C * pct / 100).toFixed(1) + " " + C.toFixed(1) + '" transform="rotate(-90 30 30)"/>' +
+      '<text x="30" y="35" text-anchor="middle">' + pct + "%</text></svg>" + '<svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>';
+    box.onclick = () => go("budget");
   }
   function buildTrip() {
     $("#tripBody").innerHTML = '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
@@ -1024,7 +1121,7 @@
   function toast(msg) { const el = $("#toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2200); }
 
   /* ---------- Init ---------- */
-  applyTheme(); showStep(); applyLang(); observeReveals(); initAccount();
+  applyTheme(); showStep(); applyLang(); observeReveals(); initAccount(); onPhoto();
   // Animation d'accueil (logo 3D) : une fois par jour, jamais si l'appareil demande moins d'animations (js/intro.js)
   try {
     if (window.PVIntro && PVIntro.due()) PVIntro.play({ tagline: t("intro_tag"), skipLabel: t("intro_skip") });
