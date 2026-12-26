@@ -217,6 +217,49 @@ img{max-width:100%;display:block}
   .lp-ctas .lp-btn{flex:1 1 100%}
 }
 
+/* Vitrine immersive : photo plein écran, logo 3D, destination à la une, ordinateur + téléphone, destinations */
+.lp-hero.photo{background:linear-gradient(180deg,rgba(10,19,27,.72),rgba(10,19,27,.4) 45%,rgba(10,19,27,.92) 88%),url("../assets/photos/hero.jpg") center/cover,var(--bg2)}
+.hero-logo{position:absolute;z-index:0;height:auto;width:min(62%,320px);top:-24%;inset-inline-start:-30%;filter:drop-shadow(0 30px 60px rgba(0,0,0,.45));animation:logoFloat 8s ease-in-out infinite alternate;pointer-events:none}
+@keyframes logoFloat{from{transform:translateY(-8px) rotate(-1.5deg)}to{transform:translateY(12px) rotate(1.5deg)}}
+.lp-hero-visual .phone{position:relative;z-index:1}
+.lp-hero-visual .float-chip{z-index:2}
+.eyebrow.gold{color:var(--gold2)}
+.lp-band{position:relative;min-height:min(92svh,760px);display:flex;align-items:flex-end;overflow:hidden;margin-top:40px}
+.band-bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.lp-band::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,19,27,.85),rgba(10,19,27,.25) 65%),linear-gradient(180deg,var(--bg2),transparent 22%,transparent 70%,var(--bg2))}
+.band-txt{position:relative;z-index:2;padding:120px 0 90px}
+.band-name{font-size:clamp(72px,12vw,150px);line-height:.88;margin:0 0 18px;font-weight:600}
+.band-txt .lp-lead{color:#E4E9EE;max-width:30em}
+.band-pills{display:flex;flex-wrap:wrap;gap:10px}
+.band-pills span{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;background:rgba(14,26,36,.62);border:1px solid rgba(244,239,230,.25);font-size:14px}
+.band-credit{display:inline-block;margin-top:34px;font-size:12px;color:rgba(244,239,230,.72);text-decoration:none}
+.band-credit:hover{color:var(--gold2)}
+.dev-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.devices{position:relative;padding:0 0 40px}
+.laptop{margin:0;border-radius:18px;border:10px solid #05090F;border-bottom-width:16px;background:#05090F;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 50px 90px -30px rgba(0,0,0,.8)}
+.laptop::after{content:"";display:block}
+.laptop img{width:100%;height:auto;border-radius:6px}
+.dev-phone{position:absolute;inset-inline-end:-14px;bottom:0;width:170px}
+.dest-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.dcard{position:relative;display:block;aspect-ratio:3/4.4;border-radius:24px;overflow:hidden;text-decoration:none;color:#fff;background:#152632}
+.dcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.dcard:hover img{transform:scale(1.05)}
+.dcard .cap{position:absolute;inset:auto 0 0;padding:80px 20px 18px;background:linear-gradient(to top,rgba(8,16,24,.94),transparent)}
+.dcard b{display:block;font-size:24px;font-weight:700;letter-spacing:-.01em}
+.dcard span{display:block;font-size:13.5px;color:#DCE3EC}
+.dcard small{display:block;margin-top:6px;font-size:11px;color:rgba(244,239,230,.7)}
+.cta-logo{width:220px;height:auto;margin-bottom:10px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
+@media (max-width:900px){
+  .hero-logo{display:none}
+  .lp-band{min-height:620px}
+  .band-txt{padding:90px 0 60px}
+  .dev-grid{grid-template-columns:1fr;gap:34px}
+  .dev-phone{width:120px;inset-inline-end:-6px}
+  .dest-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .dcard b{font-size:19px}
+  .dcard .cap{padding:60px 14px 14px}
+}
+
 /* Mouvement réduit : rien ne bouge, tout est visible */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

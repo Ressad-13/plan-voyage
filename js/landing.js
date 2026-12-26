@@ -21,6 +21,30 @@
     box.innerHTML = [1, 2, 3, 4, 5, 6].map(n => '<details data-n="' + n + '"' + (open.includes(String(n)) ? " open" : "") + '><summary><span>' + esc(t("lp_q" + n)) +
       '</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>' + esc(t("lp_a" + n)) + "</p></details>").join("");
   }
+  // Destination à la une et grandes photos : noms, textes et périodes de js/data.js, crédit de chaque photo.
+  const L = o => (o && (o[lang] || o.fr)) || "";
+  const country = cc => { try { return new Intl.DisplayNames([lang], { type: "region" }).of(cc); } catch (e) { return cc; } };
+  const month = m => { try { return new Intl.DateTimeFormat(lang, { month: "long" }).format(new Date(2026, m - 1, 1)); } catch (e) { return String(m); } };
+  const dest = id => (window.DESTINATIONS || []).find(d => d.id === id);
+  const credit = id => { const c = window.PHOTO_CREDITS && PHOTO_CREDITS[id]; return c ? t("photo_by").replace("{a}", c.author) + " · " + c.license : ""; };
+  function renderDest() {
+    const d = dest("santorini"), band = $("#bandName");
+    if (d && band) {
+      $("#bandBg").style.backgroundImage = "url('" + encodeURI(d.photo) + "')";
+      band.textContent = L(d.name);
+      $("#bandText").textContent = L(d.text);
+      $("#bandPills").innerHTML = [t("best_period") + " · " + month(d.months[0]) + " – " + month(d.months[1]), country(d.cc), t("tile_air") + " " + d.iata].map(x => "<span>" + esc(x) + "</span>").join("");
+      const a = $("#bandCredit"), c = PHOTO_CREDITS[d.id]; a.textContent = credit(d.id); if (c) a.href = c.source;
+    }
+    const g = $("#destGrid"); if (!g) return;
+    // « Cette saison » : destinations avec photo dont la meilleure période contient le mois en cours.
+    const m = new Date().getMonth() + 1, inSeason = d => d.months[0] <= d.months[1] ? m >= d.months[0] && m <= d.months[1] : (m >= d.months[0] || m <= d.months[1]);
+    let list = (window.DESTINATIONS || []).filter(d => d.photo && inSeason(d));
+    if (list.length < 4) list = ["marrakech", "cappadocia", "chefchaouen", "bali"].map(dest).filter(Boolean);
+    g.innerHTML = list.slice(0, 4).map(d =>
+      '<a class="dcard" href="index.html"><img src="' + esc(d.photo.replace("assets/photos/", "assets/photos/thumb/")) + '" alt="" loading="lazy"><span class="cap"><b>' + esc(L(d.name)) + "</b><span>" +
+      esc(country(d.cc) + " · " + month(d.months[0]) + " – " + month(d.months[1])) + "</span><small>" + esc(credit(d.id)) + "</small></span></a>").join("");
+  }
   function apply() {
     const h = document.documentElement;
     h.lang = lang; h.dir = lang === "ar" ? "rtl" : "ltr";
@@ -31,6 +55,7 @@
     $$("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
     $("#lpLangLabel").textContent = lang.toUpperCase();
     renderFaq();
+    renderDest();
   }
   $("#lpLang").onclick = () => { lang = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]; store.set("pv_lang", lang); apply(); };
 
