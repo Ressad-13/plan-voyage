@@ -172,6 +172,16 @@ export async function mount(el, opts = {}) {
       pinGlow.material.opacity = 0.65 + 0.35 * Math.sin(sec * 1000 / 600);
       renderer.render(scene, camera);
     },
+    // Film au défilement (page vitrine) : la position de défilement fixe l'image, rien ne tourne tout seul.
+    scrub(sec, turn) {
+      running = false; cancelAnimationFrame(raf);
+      for (const a of Object.values(actions)) a.time = sec % a.getClip().duration;
+      mixer.update(0);
+      holder.rotation.y = turn || 0; holder.rotation.x = 0;
+      atmo.material.uniforms.k.value = 1; halo.material.opacity = 1;
+      pinGlow.material.opacity = 0.65 + 0.35 * Math.sin(sec * 1000 / 600);
+      renderer.render(scene, camera);
+    },
     dispose() {
       running = false; cancelAnimationFrame(raf); ro.disconnect(); document.removeEventListener("visibilitychange", vis);
       scene.traverse(n => { if (n.geometry) n.geometry.dispose(); const m = n.material; if (m) [].concat(m).forEach(x => { for (const k in x) if (x[k] && x[k].isTexture) x[k].dispose(); x.dispose(); }); });

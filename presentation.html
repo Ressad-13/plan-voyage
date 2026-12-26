@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Mêmes règles de sécurité (CSP) que l'app : voir SECURITY.md. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E1A24">
 <meta name="description" content="Plan Voyage : destinations, itinéraire, visa Schengen, budget et dépenses, avec des données réelles et datées. Gratuit, pensé pour l'iPhone.">
@@ -19,6 +19,7 @@
 <link rel="preload" href="assets/fonts/CormorantGaramond-italic-latin-fe99e3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="css/landing.css">
+<link rel="stylesheet" href="css/film.css">
 </head>
 <body class="lp">
 
@@ -51,11 +52,66 @@
 </header>
 
 <main id="top">
+  <!-- Film au défilement : la page qui défile fait avancer la caméra (js/film.js) -->
+  <section class="film" id="film" aria-labelledby="filmTitle">
+    <div class="fm-seg">
+      <div class="fm-frame">
+        <div class="fm-layer fm-sky" aria-hidden="true"><div class="fm-globe"><img src="assets/brand/logo-3d.webp" width="720" height="542" alt=""></div></div>
+        <div class="fm-layer" style="background-image:url('assets/photos/santorini.jpg')" aria-hidden="true"></div>
+        <div class="fm-layer" style="background-image:url('assets/photos/marrakech.jpg')" aria-hidden="true"></div>
+        <div class="fm-layer" style="background-image:url('assets/photos/cappadocia.jpg')" aria-hidden="true"></div>
+        <div class="fm-layer" style="background-image:url('assets/photos/chefchaouen.jpg')" aria-hidden="true"></div>
+        <div class="fm-layer fm-last" style="background-image:url('assets/photos/hero.jpg')" aria-hidden="true"></div>
+        <div class="fm-shade" aria-hidden="true"></div>
+        <div class="fm-exposure" aria-hidden="true"></div>
+        <div class="fm-handover" aria-hidden="true"></div>
+
+      <div class="fm-part fm-open" data-beat="t0">
+        <span class="fz"><span class="fz-i fm-k" data-i18n="lp_hero_eyebrow">Planificateur de voyage gratuit</span></span>
+        <h1 class="fm-title serif" id="filmTitle"><span class="fz"><span class="fz-i" data-i18n-em="lp_film_h">Le monde *vous attend*</span></span></h1>
+      </div>
+      <p class="fm-hint"><span data-i18n="lp_scroll">Faites défiler</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></p>
+      <div class="fm-part fm-low" data-beat="t1" data-dest="santorini">
+        <span class="fz"><span class="fz-i fm-k" data-f="k"></span></span>
+        <span class="fz"><span class="fz-i fm-name serif" data-f="name"></span></span>
+        <span class="fz"><span class="fz-i fm-p" data-f="text"></span></span>
+        <span class="fm-credit" data-f="credit"></span>
+      </div>
+      <div class="fm-part fm-low fm-right" data-beat="t2" data-dest="marrakech">
+        <span class="fz"><span class="fz-i fm-k" data-f="k"></span></span>
+        <span class="fz"><span class="fz-i fm-name serif" data-f="name"></span></span>
+        <span class="fz"><span class="fz-i fm-p" data-f="text"></span></span>
+        <span class="fm-credit" data-f="credit"></span>
+      </div>
+      <div class="fm-part fm-low" data-beat="t3" data-dest="cappadocia">
+        <span class="fz"><span class="fz-i fm-k" data-f="k"></span></span>
+        <span class="fz"><span class="fz-i fm-name serif" data-f="name"></span></span>
+        <span class="fz"><span class="fz-i fm-p" data-f="text"></span></span>
+        <span class="fm-credit" data-f="credit"></span>
+      </div>
+      <div class="fm-part fm-low fm-right" data-beat="t4" data-dest="chefchaouen">
+        <span class="fz"><span class="fz-i fm-k" data-f="k"></span></span>
+        <span class="fz"><span class="fz-i fm-name serif" data-f="name"></span></span>
+        <span class="fz"><span class="fz-i fm-p" data-f="text"></span></span>
+        <span class="fm-credit" data-f="credit"></span>
+      </div>
+      <div class="fm-part fm-low fm-end" data-beat="t5">
+        <div>
+          <span class="fz"><span class="fz-i fm-name serif" data-i18n-em="lp_cta_h">Bon voyage, *bien préparé*.</span></span>
+          <span class="fz"><span class="fz-i fm-p" data-i18n="lp_cta_p"></span></span>
+          <span class="fm-credit" data-f="credit-hero"></span>
+        </div>
+        <a class="fm-ring" href="index.html"><svg class="fm-ring-t" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="fmRing" d="M 50,50 m -39,0 a 39,39 0 1,1 78,0 a 39,39 0 1,1 -78,0"/></defs><text><textPath href="#fmRing" id="fmRingText" textLength="243" lengthAdjust="spacing"></textPath></text></svg><svg class="fm-arrow" aria-hidden="true"><use href="#i-arrow"/></svg><span class="fm-sr" data-i18n="lp_open">Ouvrir l’app</span></a>
+      </div>
+      </div>
+    </div>
+  </section>
+
   <section class="lp-hero photo">
     <div class="lp-wrap lp-hero-grid">
       <div class="lp-hero-text">
         <p class="eyebrow lp-reveal" data-i18n="lp_hero_eyebrow">Planificateur de voyage gratuit</p>
-        <h1 class="lp-h1 lp-reveal" data-i18n-em="lp_hero_h">Votre voyage, <em>enfin</em> simple.</h1>
+        <h2 class="lp-h1 lp-reveal" data-i18n-em="lp_hero_h">Votre voyage, <em>enfin</em> simple.</h2>
         <p class="lp-lead lp-reveal" data-i18n="lp_hero_sub"></p>
         <div class="lp-ctas lp-reveal">
           <a class="lp-btn lp-btn-light" href="index.html"><span data-i18n="lp_open">Ouvrir l’app</span><svg><use href="#i-arrow"/></svg></a>
@@ -275,5 +331,6 @@
 <script src="js/data.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/landing.js"></script>
+<script src="js/film.js"></script>
 </body>
 </html>

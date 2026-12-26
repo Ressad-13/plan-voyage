@@ -45,6 +45,18 @@
       '<a class="dcard" href="index.html"><img src="' + esc(d.photo.replace("assets/photos/", "assets/photos/thumb/")) + '" alt="" loading="lazy"><span class="cap"><b>' + esc(L(d.name)) + "</b><span>" +
       esc(country(d.cc) + " · " + month(d.months[0]) + " – " + month(d.months[1])) + "</span><small>" + esc(credit(d.id)) + "</small></span></a>").join("");
   }
+  // Film au défilement : surtitre « 01 · Pays », nom, description et crédit de chaque photo.
+  function renderFilm() {
+    $$("#film [data-dest]").forEach((box, i) => {
+      const d = dest(box.dataset.dest); if (!d) return;
+      $('[data-f="k"]', box).textContent = "0" + (i + 1) + " · " + country(d.cc);
+      $('[data-f="name"]', box).textContent = L(d.name);
+      $('[data-f="text"]', box).textContent = L(d.text);
+      $('[data-f="credit"]', box).textContent = credit(d.id);
+    });
+    const h = $('#film [data-f="credit-hero"]'); if (h) h.textContent = credit("hero");
+    const r = $("#fmRingText"); if (r) r.textContent = (t("lp_open") + " · ").repeat(2);
+  }
   function apply() {
     const h = document.documentElement;
     h.lang = lang; h.dir = lang === "ar" ? "rtl" : "ltr";
@@ -56,12 +68,14 @@
     $("#lpLangLabel").textContent = lang.toUpperCase();
     renderFaq();
     renderDest();
+    renderFilm();
   }
   $("#lpLang").onclick = () => { lang = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]; store.set("pv_lang", lang); apply(); };
 
   // Barre de navigation : fond plus opaque dès qu'on défile.
   const nav = $(".lp-nav");
-  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
+  const film = $("#film");
+  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > (film ? film.offsetHeight - 80 : 8));
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   // Apparition douce des blocs (désactivée si « réduire les animations »).

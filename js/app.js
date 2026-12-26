@@ -260,6 +260,8 @@
     if (animate) featLayer = 1 - featLayer;
     lay[featLayer].style.backgroundImage = bgOf(d);
     lay.forEach((x, k) => x.classList.toggle("on", k === featLayer));
+    // Le texte de la nouvelle destination sort de son masque, ligne après ligne.
+    const tx = $("#feat .feat-txt"); tx.classList.remove("rise"); if (animate) { void tx.offsetWidth; tx.classList.add("rise"); }
     $("#featName").textContent = L(d.name);
     $("#featText").textContent = L(d.text);
     $("#featPills").innerHTML = '<span class="pill">' + esc(month(d.months[0]) + " – " + month(d.months[1])) + '</span><span class="pill">' + esc(country(d.cc)) + "</span>";
@@ -296,6 +298,21 @@
   // Barre du haut transparente tant qu'on est sur la photo d'Explorer.
   const onPhoto = () => document.body.classList.toggle("on-photo", $("#s-explore").classList.contains("active") && window.scrollY < 40);
   window.addEventListener("scroll", onPhoto, { passive: true });
+  // Défilement sur la photo « à la une » : la photo recule et se rapproche un peu, le texte s'efface en montant
+  // (comme une caméra qui avance avec le doigt). Transform et opacity seulement ; rien si mouvement réduit.
+  (function featScroll() {
+    const feat = $("#feat"), bg = $(".feat-bg", feat), txt = $(".feat-txt", feat);
+    let ticking = false;
+    const draw = () => {
+      ticking = false;
+      if (reduceMotion() || !$("#s-explore").classList.contains("active")) return;
+      const h = feat.offsetHeight || 1, p = Math.min(1, Math.max(0, window.scrollY / h));
+      bg.style.transform = p ? "translate3d(0," + (p * h * 0.35).toFixed(1) + "px,0) scale(" + (1 + p * 0.08).toFixed(4) + ")" : "";
+      txt.style.opacity = p ? Math.max(0, 1 - p * 1.6).toFixed(3) : "";
+      txt.style.transform = p ? "translate3d(0," + (-p * 46).toFixed(1) + "px,0)" : "";
+    };
+    window.addEventListener("scroll", () => { if (!ticking && window.scrollY < 1200) { ticking = true; requestAnimationFrame(draw); } }, { passive: true });
+  })();
 
   /* ---------- Fiche destination (bottom sheet) + services ---------- */
   const sheet = $("#sheet"), scrim = $("#scrim");
